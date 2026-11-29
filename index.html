@@ -694,6 +694,14 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <div class="step" id="qstRoot">
     <h2><span class="badge b2">5 탐구하기</span> 스텔라리움 관측 퀘스트</h2>
     <p class="small muted">실제 밤하늘 지도 <a href="https://stellarium-web.org/" target="_blank" rel="noopener">스텔라리움 웹</a>에서 우리은하 속 천체를 직접 찾아 관찰해요. 퀘스트 카드를 누르면 찾는 방법이 나와요. 관찰한 대로 답하면 판정을 받고, 맞게 관찰하면 <b>천체 카드</b>를 얻어요.</p>
+    <div class="tlcard" id="qGrp" style="margin:10px 0">
+     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+      <div><div class="q c" style="margin-top:0">👥 우리 모둠 번호</div><div class="btns predict" data-f="퀘스트-모둠"><button>1모둠</button><button>2모둠</button><button>3모둠</button><button>4모둠</button><button>5모둠</button><button>6모둠</button><button>7모둠</button><button>8모둠</button></div></div>
+      <div><div class="q c" style="margin-top:0">모둠원 이름</div><textarea data-f="퀘스트-모둠원" placeholder="예: 김민준, 이서연, 박지호, 최유나" style="min-height:44px"></textarea></div>
+     </div>
+     <p class="small muted" style="margin:6px 0">퀘스트 카드를 모둠원끼리 나눠 맡아 각자 관찰하고 <b>4차시 제출</b> → <b>모둠 자료 가져오기</b>를 누르면 모둠원들이 모은 카드와 관측 메모가 내 카드첩·과학자 노트에 함께 들어와요.</p>
+     <div class="btns"><button id="qGrpLoad">👥 모둠 자료 가져오기</button><span class="small muted" id="qGrpMsg"></span></div>
+    </div>
     <div class="qtabs"><button class="qtab on" data-t="quest">🔭 관측 퀘스트 <i id="qtabN1"></i></button><button class="qtab" data-t="dex">🗂️ 천체 카드첩 <i id="qtabN2"></i></button><button class="qtab" data-t="note">📓 과학자 노트 <i id="qtabN3"></i></button></div>
     <div id="qp-quest"><div class="tlcard" id="qGoal" style="margin:10px 0"></div><div class="qgrid"></div></div>
     <div id="qp-dex" hidden></div>
@@ -701,6 +709,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
     <div id="qNoteWrap" hidden><textarea data-f="과학자 노트-성단과 성운 정리" placeholder="관찰한 천체들을 떠올리며, 성단과 성운의 차이와 성운이 서로 다른 색으로 보이는 까닭을 내 말로 정리하기" style="min-height:110px"></textarea></div>
     <div class="msg" id="qstCnt" data-f="관측 퀘스트 카드" style="margin-top:8px;color:#9ba6d4"></div>
     <div id="qstSum" data-f="관측 퀘스트 기록" hidden></div>
+    <div id="qstData" data-f="퀘스트-카드 데이터" hidden></div>
     <div id="qOv" class="qov" hidden><div id="qPanel" class="qpanel"></div></div>
   </div>
 
@@ -1381,6 +1390,7 @@ function baseSVG(dest,text){const T=String(text||''),has=re=>re.test(T),W=560,H=
 /* ---------- 다른 기기에서 로그인해도 제출한 결과 불러오기 (빈 칸만 채움) ---------- */
 async function pullServer(){if(PREVIEW||!API_URL||!user||!user.pin||user.legacy)return;let j;try{j=await api({action:'mine'});}catch(e){return;}
  const D=(j&&j.data)||{};let n=0;
+if(D['4']&&D['4']['퀘스트-카드 데이터']&&window.__questImportMine)window.__questImportMine(D['4']['퀘스트-카드 데이터']);
 ['1','2','3','4','5','6'].forEach(L=>{const o=D[L];const sec=$('#m-t'+L);if(!o||!sec)return;
   $$('[data-f]',sec).forEach(el=>{const v=o[el.dataset.f];if(!v)return;
    if(el.classList.contains('predict')){if(el.querySelector('button.sel'))return;const b=[...el.querySelectorAll('button')].find(b=>b.textContent===v);if(b){b.classList.add('sel');n++;}}
@@ -1704,15 +1714,47 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
   {id:'b33',k:'dark',name:'말머리성운',code:'B 33',alt:'Horsehead Nebula',con:'오리온자리',r:'붉은 커튼 앞에 선 검은 말의 그림자',f:'뒤쪽 붉은 방출 성운의 빛을 짙은 먼지 구름이 가려 말 머리 모양 그림자로 보여요.',s:62,o:{shape:'horse'}},
   {id:'coal',k:'dark',name:'석탄 포대',code:'Coalsack',alt:'',con:'남십자자리',south:1,r:'남십자성 옆, 은하수에 뚫린 석탄 자루',f:'약 600광년 떨어진 먼지 구름이에요. 남반구에서는 맨눈으로도 은하수에 구멍이 난 것처럼 보여요.',s:63}];
  const MW={id:'mw',name:'은하수 시간 여행',con:'궁수자리 · 오리온자리',r:'7월 밤과 1월 밤, 은하수를 비교하라'};
- const SK=()=>key()+'_quest';let st={cards:{},tries:{},mw:null,note:''};
- const load=()=>{try{st=Object.assign({cards:{},tries:{},mw:null},JSON.parse(localStorage.getItem(SK())||'{}'));}catch(e){st={cards:{},tries:{},mw:null};}};
+ const SK=()=>key()+'_quest';let st={cards:{},tries:{},mw:null,g:{},gmw:[]};
+ const load=()=>{try{st=Object.assign({cards:{},tries:{},mw:null,g:{},gmw:[]},JSON.parse(localStorage.getItem(SK())||'{}'));}catch(e){st={cards:{},tries:{},mw:null,g:{},gmw:[]};}};
  const sv=()=>{try{localStorage.setItem(SK(),JSON.stringify(st));}catch(e){}sync();};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const nCards=()=>Object.keys(st.cards).length,kinds=()=>new Set(Object.keys(st.cards).map(id=>Q.find(q=>q.id===id).k)).size;
+ const myN=()=>Object.keys(st.cards).length;
+ const has=id=>!!st.cards[id]||!!(st.g[id]&&st.g[id].length);const gOnly=id=>!st.cards[id]&&has(id);
+ const nCards=()=>Q.filter(q=>has(q.id)).length,kinds=()=>new Set(Q.filter(q=>has(q.id)).map(q=>q.k)).size;
+ const mwOk=()=>!!(st.mw&&st.mw.ok)||st.gmw.some(x=>x.ok);
+ const gWho=id=>(st.g[id]||[]).map(x=>x.by).join(', ');
+ const grpOn=()=>Object.keys(st.g).length>0||st.gmw.length>0;
  /* 제출용 요약 (4차시 제출에 함께 들어감) */
  function sync(){const lines=Q.filter(q=>st.cards[q.id]).map(q=>{const c=st.cards[q.id];return `${q.name}(${KN[q.k]}) · ${c.secs}초 · 시도 ${st.tries[q.id]||1}회 · 메모: ${c.memo}`;});
   if(st.mw)lines.push(`은하수 시간 여행 · ${st.mw.ok?'성공':'재도전 필요'} · 메모: ${st.mw.memo}`);
-  $('#qstSum').textContent=lines.join('\n');$('#qstCnt').textContent=`카드 ${nCards()}장 · 종류 ${kinds()}/5`+(st.mw&&st.mw.ok?' · 보너스 ✔':'');}
+  const gl=Q.filter(q=>gOnly(q.id)).map(q=>`${q.name}(${gWho(q.id)})`);if(gl.length)lines.push('모둠원에게서 가져온 카드: '+gl.join(', '));
+  $('#qstSum').textContent=lines.join('\n');
+  const D={c:{}};Q.forEach(q=>{const c=st.cards[q.id];if(c)D.c[q.id]={m:c.memo,s:c.secs,a:c.ans,t:st.tries[q.id]||1};});if(st.mw)D.w={ok:st.mw.ok?1:0,m:st.mw.memo};
+  $('#qstData').textContent=myN()||st.mw?JSON.stringify(D):'';
+  $('#qstCnt').textContent=(grpOn()?`내 카드 ${myN()}장 · 우리 모둠 카드 ${nCards()}장`:`카드 ${nCards()}장`)+` · 종류 ${kinds()}/5`+(mwOk()?' · 보너스 ✔':'');}
+ /* 모둠원 자료 합치기 */
+ function importMember(name,raw){let D;try{D=JSON.parse(raw);}catch(e){return 0;}let n=0;
+  Object.keys(D.c||{}).forEach(id=>{if(!Q.find(q=>q.id===id))return;const x=D.c[id];const arr=st.g[id]=st.g[id]||[];const o={by:name,memo:String(x.m||''),secs:x.s||0,ans:x.a||{},t:x.t||1};
+   const i=arr.findIndex(y=>y.by===name);if(i>=0){if(arr[i].memo!==o.memo){arr[i]=o;n++;}}else{arr.push(o);n++;}});
+  if(D.w){const i=st.gmw.findIndex(y=>y.by===name),o={by:name,ok:!!D.w.ok,memo:String(D.w.m||'')};if(i>=0)st.gmw[i]=o;else{st.gmw.push(o);n++;}}
+  return n;}
+ /* 다른 기기에서 로그인: 내가 제출했던 카드 되살리기 */
+ window.__questImportMine=raw=>{if(myN()||st.mw)return;let D;try{D=JSON.parse(raw);}catch(e){return;}
+  Object.keys(D.c||{}).forEach(id=>{const x=D.c[id];if(!Q.find(q=>q.id===id))return;st.cards[id]={memo:x.m,secs:x.s,ans:x.a||{},at:Date.now()};st.tries[id]=x.t||1;});
+  if(D.w)st.mw={ok:!!D.w.ok,memo:D.w.m||'',secs:0};sv();draw();};
+ const gF=k=>root.querySelector(`[data-f="${k}"]`);
+ $('#qGrpLoad').onclick=async()=>{const m=$('#qGrpMsg'),gb=gF('퀘스트-모둠').querySelector('button.sel'),g=gb?gb.textContent:'';
+  if(!g){m.style.color='#ff7a90';m.textContent='먼저 모둠 번호를 고르기';return;}
+  if(PREVIEW||!user||!user.pin){m.style.color='#ffd166';m.textContent='로그인한 학생 화면에서 가져올 수 있음';return;}
+  m.style.color='#9ba6d4';m.textContent='가져오는 중…';
+  try{const j=await api({action:'groupAll',group:g,lesson:'4'});const ms=j.members||[];
+   if(!ms.length){m.style.color='#ffd166';m.textContent=`아직 ${g}에서 제출한 친구가 없어요. 모둠원이 먼저 4차시를 제출하기`;return;}
+   let n=0;const who=[];ms.forEach(mb=>{const f=mb.fields||{};if(f['퀘스트-카드 데이터']){n+=importMember(mb.name,f['퀘스트-카드 데이터']);who.push(mb.name);}
+    const ta=gF('퀘스트-모둠원'),v=f['퀘스트-모둠원'];if(v){const set=new Set(ta.value.split(/[,，、\s]+/).filter(Boolean));v.split(/[,，、\s]+/).filter(Boolean).forEach(x=>set.add(x));ta.value=[...set].join(', ');}});
+   const ta=gF('퀘스트-모둠원');if(user&&user.name&&!ta.value.split(/[,，、\s]+/).includes(user.name))ta.value=[user.name,...ta.value.split(/[,，、\s]+/).filter(Boolean)].join(', ');
+   sv();save();draw();m.style.color=n?'#63e6a3':'#ffd166';
+   m.textContent=who.length?(n?`✔ ${who.join(', ')}의 카드를 가져왔어요 · 우리 모둠 카드 ${nCards()}장, 종류 ${kinds()}/5`:'이미 모둠원 자료가 모두 들어 있어요'):'모둠원이 아직 카드를 모으지 않았어요';}
+  catch(e){m.style.color='#ff7a90';m.textContent=e.message==='알 수 없는 요청'?'선생님께: 서버 업데이트가 필요해요':'가져오기 실패: 인터넷 연결 확인';}};
  /* ---------- 탭 ---------- */
  let tab='quest';$$('.qtab',root).forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();});
  function draw(){$$('.qtab',root).forEach(b=>b.classList.toggle('on',b.dataset.t===tab));['quest','dex','note'].forEach(t=>$('#qp-'+t).hidden=t!==tab);
@@ -1720,10 +1762,10 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
   if(tab==='quest')drawQuest();if(tab==='dex')drawDex();if(tab==='note')drawNote();}
  const thumb=(c,q,got)=>{const C=U.setup(c);if(got)U.drawObject(C,q.k,q.s,q.o);else{const x=C.x,r=U.rng(q.s);x.fillStyle='#03050d';x.fillRect(0,0,C.w,C.h);for(let i=0;i<60;i++){x.fillStyle=`rgba(210,220,255,${r()*.5+.1})`;x.fillRect(r()*C.w,r()*C.h,1.2,1.2);}U.TS(x,'?',C.w/2,C.h/2,'#ffd16699',30,'center',900,1);}};
  function drawQuest(){const g=$('#qp-quest .qgrid');g.innerHTML='';
-  $('#qGoal').innerHTML=`🎯 목표: 카드 <b>5장 이상</b> 모으고, 카드첩의 <b>5가지 종류</b>를 모두 채우기 <span class="muted">(지금 카드 ${nCards()}장 · 종류 ${kinds()}/5)</span>`;
-  [...Q,MW].forEach(q=>{const got=q.id==='mw'?!!(st.mw&&st.mw.ok):!!st.cards[q.id];const b=document.createElement('button');b.className='qcard'+(got?' got':'')+(q.id==='mw'?' bonus':'');
+  $('#qGoal').innerHTML=`🎯 목표: ${grpOn()?'우리 모둠이 함께 ':''}카드 <b>5장 이상</b> 모으고, 카드첩의 <b>5가지 종류</b>를 모두 채우기 <span class="muted">(지금 ${grpOn()?`모둠 카드 ${nCards()}장 · 내 카드 ${myN()}장`:`카드 ${nCards()}장`} · 종류 ${kinds()}/5)</span>`;
+  [...Q,MW].forEach(q=>{const got=q.id==='mw'?mwOk():has(q.id);const mine=q.id==='mw'?!!(st.mw&&st.mw.ok):!!st.cards[q.id];const b=document.createElement('button');b.className='qcard'+(got?' got':'')+(q.id==='mw'?' bonus':'');
    b.innerHTML=`<canvas data-w="200" data-h="110"></canvas><span class="qc-b"><span class="qc-code">${q.id==='mw'?'⭐ 보너스 퀘스트':esc(q.code)}</span><span class="qc-r">${esc(q.r)}</span>
-    <span class="qc-m"><span class="chip">${esc(q.con)}</span>${q.south?'<span class="chip sth">남쪽 하늘</span>':''}${got?'<span class="chip ok">✔ 획득</span>':(st.tries[q.id]?`<span class="chip">시도 ${st.tries[q.id]}회</span>`:'')}</span></span>`;
+    <span class="qc-m"><span class="chip">${esc(q.con)}</span>${q.south?'<span class="chip sth">남쪽 하늘</span>':''}${mine?'<span class="chip ok">✔ 획득</span>':got?`<span class="chip ok">👥 ${esc(q.id==='mw'?st.gmw.filter(x=>x.ok).map(x=>x.by).join(', '):gWho(q.id))}</span>`:(st.tries[q.id]?`<span class="chip">시도 ${st.tries[q.id]}회</span>`:'')}</span></span>`;
    b.onclick=()=>q.id==='mw'?openMW():openQ(q);g.appendChild(b);
    const c=b.querySelector('canvas');if(q.id==='mw'){const C=U.setup(c),x=C.x;x.fillStyle='#03050d';x.fillRect(0,0,C.w,C.h);const gr=x.createLinearGradient(0,C.h,C.w,0);gr.addColorStop(.3,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(230,215,255,.55)');gr.addColorStop(.7,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,C.w,C.h);}else thumb(c,q,got);});}
  /* ---------- 퀘스트 창 ---------- */
@@ -1736,7 +1778,7 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
  const okFull=q=>{if(ans.see==='star')return q.k===(ans.shape==='ball'?'glob':'open')&&((q.k==='open'&&ans.col==='blue')||(q.k==='glob'&&ans.col==='warm'));return judge()===q.k;};
  const HINT={open:'별들이 일정한 모양 없이 흩어져 있고, 푸르스름한 별이 많은지 다시 확대해 보세요.',glob:'더 크게 확대해 보세요. 가운데로 갈수록 별이 빽빽해지는 공 모양이 보여요. 별 색도 다시 확인!',
   emis:'구름이 스스로 붉게(분홍빛) 빛나고 있는지 다시 보세요.',refl:'밝은 별 주변이 푸르게 빛나는지 다시 보세요.',dark:'밝은 배경 앞에서 빛을 가리는 검은 부분이 있는지 다시 보세요.'};
- function openQ(q){cur=q;ans={};const c=st.cards[q.id];if(c){showCard(q,false);return;}t0=Date.now();
+ function openQ(q,force){cur=q;ans={};if(!force&&has(q.id)){showCard(q,false);return;}t0=Date.now();
   pn.innerHTML=`<div class="qp-h"><div><span class="qc-code">${esc(q.code)}${q.alt?' · '+esc(q.alt):''}</span><h3>${esc(q.r)}</h3></div><button class="qx">✕</button></div>
    <ol class="qhow"><li><a href="https://stellarium-web.org/" target="_blank" rel="noopener">stellarium-web.org</a>를 새 창으로 열기</li><li>왼쪽 위 검색창(🔍)에 <b>${esc(q.code)}</b> 입력${q.alt?` (안 나오면 <b>${esc(q.alt)}</b>)`:''}</li>
     ${q.south?'<li class="warn">우리나라에서는 지평선 아래에 있어요. 아래 메뉴에서 <b>지형(땅)</b>과 <b>대기</b>를 끄세요.</li>':''}<li>마우스 휠이나 두 손가락으로 <b>크게 확대</b>해서 관찰하기 (별자리: ${esc(q.con)})</li>${q.tip?`<li class="warn">${q.tip}</li>`:''}</ol>
@@ -1751,21 +1793,22 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
  function go(){const q=cur,memo=$('#qMemo').value.trim(),secs=Math.round((Date.now()-t0)/1000);st.tries[q.id]=(st.tries[q.id]||0)+1;
   if(okFull(q)){st.cards[q.id]={memo,secs,ans:{...ans},at:Date.now()};sv();showCard(q,true);draw();return;}
   sv();const r=$('#qRes');r.style.color='#ff7a90';r.innerHTML=`🔁 아직 카드를 얻지 못했어요. ${HINT[q.k]}<br><span class="muted">스텔라리움에서 다시 관찰한 뒤 답을 고쳐 판정을 받아 보세요. (시도 ${st.tries[q.id]}회)</span>`;draw();}
- function showCard(q,fresh){const c=st.cards[q.id];
-  pn.innerHTML=`<div class="qp-h"><div><span class="qc-code">${esc(q.code)}</span><h3>${fresh?'🎉 카드 획득!':'🗂️ 내 카드'} ${esc(q.name)}</h3></div><button class="qx">✕</button></div>
+ function showCard(q,fresh){const c=st.cards[q.id],gs=st.g[q.id]||[];
+  const gm=gs.map(x=>`<div class="tlcard">👥 <b>${esc(x.by)}의 관측 메모</b> ${esc(x.memo)}<br><span class="small muted">관찰 ${x.secs}초 · 시도 ${x.t||1}회</span></div>`).join('');
+  pn.innerHTML=`<div class="qp-h"><div><span class="qc-code">${esc(q.code)}</span><h3>${fresh?'🎉 카드 획득!':c?'🗂️ 내 카드':'👥 모둠 카드'} ${esc(q.name)}</h3></div><button class="qx">✕</button></div>
    <canvas data-w="560" data-h="240" id="qBig"></canvas><p class="small muted" style="margin:4px 0 8px">그림은 이해를 돕는 모형 · 실제 모습은 스텔라리움에서</p>
    <div class="concept"><b style="color:#ffd166;font-size:20px">${KN[q.k]}</b><br>${KD[q.k]}</div>
-   <div class="tlcard">📝 <b>내 관측 메모</b> ${esc(c.memo)}<br><span class="small muted">관찰 ${c.secs}초 · 시도 ${st.tries[q.id]||1}회</span></div>
+   ${c?`<div class="tlcard">📝 <b>내 관측 메모</b> ${esc(c.memo)}<br><span class="small muted">관찰 ${c.secs}초 · 시도 ${st.tries[q.id]||1}회</span></div>`:''}${gm}
    <div class="tlcard">💡 <b>알고 있었나요?</b> ${q.f}</div>
-   <div class="btns"><button class="pri qx2">카드첩에 넣기</button><button class="qre">다시 관찰하기</button></div>`;
+   <div class="btns"><button class="pri qx2">카드첩에 넣기</button><button class="qre">${c?'다시 관찰하기':'🔭 나도 직접 관찰하기'}</button></div>`;
   ov.hidden=false;pn.scrollTop=0;U.drawObject(U.setup('qBig'),q.k,q.s,q.o);pn.querySelector('.qx').onclick=close;pn.querySelector('.qx2').onclick=()=>{close();tab=fresh?'dex':tab;draw();};
-  pn.querySelector('.qre').onclick=()=>{delete st.cards[q.id];sv();draw();openQ(q);};}
+  pn.querySelector('.qre').onclick=()=>{delete st.cards[q.id];sv();draw();openQ(q,true);};}
  /* ---------- 보너스: 은하수 시간 여행 ---------- */
  function openMW(){ans={};t0=Date.now();const done=st.mw&&st.mw.ok;
   pn.innerHTML=`<div class="qp-h"><div><span class="qc-code">⭐ 보너스 퀘스트</span><h3>${MW.r}</h3></div><button class="qx">✕</button></div>
    <ol class="qhow"><li><a href="https://stellarium-web.org/" target="_blank" rel="noopener">stellarium-web.org</a> 열기 → 아래 메뉴에서 <b>대기</b>를 끄고, 위치를 우리나라(서울)로</li>
     <li>오른쪽 아래 날짜·시간을 <b>7월 15일 밤 10시</b>로 → 남쪽 하늘(궁수자리) 쪽 은하수 보기</li><li>날짜를 <b>1월 15일 밤 10시</b>로 → 오리온자리 근처 은하수 보기</li></ol>
-   ${done?`<div class="msg" style="color:#63e6a3">✔ 이미 성공한 퀘스트예요. 내 메모: ${esc(st.mw.memo)}</div>`:''}
+   ${done?`<div class="msg" style="color:#63e6a3">✔ 이미 성공한 퀘스트예요. 내 메모: ${esc(st.mw.memo)}</div>`:''}${st.gmw.map(x=>`<div class="msg" style="color:${x.ok?'#63e6a3':'#9ba6d4'}">👥 ${esc(x.by)} (${x.ok?'성공':'재도전 필요'}): ${esc(x.memo)}</div>`).join('')}
    <div class="q c" style="margin-top:6px">관측 메모 — 두 날짜의 은하수를 비교해서</div><textarea id="qMemo" maxlength="200" placeholder="15자 이상"></textarea><div class="small muted" id="qMemoN">0자</div>
    <div class="q c" style="margin-top:8px">① 은하수가 더 두껍고 밝게 보인 때는?</div><div class="btns" data-k="a1"><button data-v="jul">7월 밤</button><button data-v="jan">1월 밤</button></div>
    <div class="q c" style="margin-top:8px">② 그때 밤하늘은 우리은하의 어느 쪽을 향했을까? (2 탐구하기의 지구 공전 모형 참고)</div><div class="btns" data-k="a2"><button data-v="c">은하 중심 쪽</button><button data-v="o">은하 중심 반대쪽</button></div>
@@ -1777,16 +1820,16 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
    r.style.color=ok?'#63e6a3':'#ff7a90';r.innerHTML=ok?'🎉 보너스 카드 획득! 7월 한밤중에는 밤하늘이 별이 많은 은하 중심(궁수자리) 쪽을 향해서 은하수가 두껍고 밝게 보여요.':'🔁 다시 비교해 보세요. 두 날짜의 은하수 폭과 밝기를 나란히 놓고 보고, 2 탐구하기의 지구 공전 모형도 다시 돌려 보세요.';};}
  /* ---------- 카드첩 ---------- */
  function drawDex(){const box=$('#qp-dex');const K=['open','glob','emis','refl','dark'];
-  box.innerHTML=`<p class="small muted" style="margin:0 0 10px">카드를 얻으면 그 천체의 종류 칸이 열려요. 같은 종류 카드끼리 모아 공통점을 찾아보세요.</p>`+K.map(k=>{const got=Q.filter(q=>q.k===k&&st.cards[q.id]);
-   return `<div class="dexrow${got.length?' open':''}"><div class="dexk">${got.length?`<b>${KN[k]}</b><span>${KD[k]}</span>`:'<b>??? </b><span>이 종류의 카드를 얻으면 이름이 밝혀져요</span>'}</div><div class="dexc">${got.map(q=>`<button class="dexcard" data-id="${q.id}"><canvas data-w="150" data-h="90"></canvas><span>${esc(q.name)}</span></button>`).join('')||'<span class="muted small">비어 있음</span>'}</div></div>`;}).join('')+
-   `<div class="dexrow${st.mw&&st.mw.ok?' open':''}"><div class="dexk"><b>⭐ 보너스</b><span>은하수 시간 여행</span></div><div class="dexc">${st.mw&&st.mw.ok?'<span class="chip ok">✔ 성공</span>':'<span class="muted small">아직</span>'}</div></div>`;
+  box.innerHTML=`<p class="small muted" style="margin:0 0 10px">카드를 얻으면 그 천체의 종류 칸이 열려요. 같은 종류 카드끼리 모아 공통점을 찾아보세요.</p>`+K.map(k=>{const got=Q.filter(q=>q.k===k&&has(q.id));
+   return `<div class="dexrow${got.length?' open':''}"><div class="dexk">${got.length?`<b>${KN[k]}</b><span>${KD[k]}</span>`:'<b>??? </b><span>이 종류의 카드를 얻으면 이름이 밝혀져요</span>'}</div><div class="dexc">${got.map(q=>`<button class="dexcard" data-id="${q.id}"><canvas data-w="150" data-h="90"></canvas><span>${esc(q.name)}</span>${gOnly(q.id)?`<span class="small" style="color:#9ba6d4">👥 ${esc(gWho(q.id))}</span>`:''}</button>`).join('')||'<span class="muted small">비어 있음</span>'}</div></div>`;}).join('')+
+   `<div class="dexrow${mwOk()?' open':''}"><div class="dexk"><b>⭐ 보너스</b><span>은하수 시간 여행</span></div><div class="dexc">${mwOk()?'<span class="chip ok">✔ 성공</span>':'<span class="muted small">아직</span>'}</div></div>`;
   $$('.dexcard',box).forEach(b=>{const q=Q.find(z=>z.id===b.dataset.id);U.drawObject(U.setup(b.querySelector('canvas')),q.k,q.s,q.o);b.onclick=()=>{cur=q;showCard(q,false);};});}
  /* ---------- 과학자 노트 (카드 5장 이상이면 열림) ---------- */
  function drawNote(){const box=$('#qp-note'),n=nCards(),w=$('#qNoteWrap');root.appendChild(w);w.hidden=true;
-  if(n<5){box.innerHTML=`<div class="tlcard" style="text-align:center">🔒 카드를 <b>5장</b> 모으면 과학자 노트가 열려요. (지금 ${n}장)<br><span class="small muted">관측 퀘스트에서 서로 다른 모습의 천체를 찾아보세요.</span></div>`;return;}
+  if(n<5){box.innerHTML=`<div class="tlcard" style="text-align:center">🔒 카드를 <b>5장</b> 모으면 과학자 노트가 열려요. (지금 ${n}장)<br><span class="small muted">관측 퀘스트에서 서로 다른 모습의 천체를 찾아보세요.${grpOn()?'':' 모둠 자료를 가져오면 모둠원의 카드도 함께 세요.'}</span></div>`;return;}
   const A={star:'별들이 모여 있음',cloud:'구름처럼 보임',loose:'듬성듬성',ball:'빽빽한 공 모양',blue:'푸른 별',warm:'붉은·노란 별',red:'붉게 빛남',dark:'검게 가림'};
-  const mine=Q.filter(q=>st.cards[q.id]).map(q=>{const a=st.cards[q.id].ans||{};return `<tr><td>${esc(q.name)}</td><td>${[a.see,a.shape,a.col,a.cc].filter(Boolean).map(v=>v==='blue'&&a.cc?'푸르게 빛남':A[v]).join(' · ')}</td><td><b>${KN[q.k]}</b></td></tr>`;}).join('');
-  box.innerHTML=`<h3 style="margin:0 0 6px">① 내 관찰 → 과학자들의 분류</h3><table><tr><th>천체</th><th>내가 관찰한 특징</th><th>과학자들의 분류</th></tr>${mine}</table>
+  const G=grpOn();const mine=Q.filter(q=>has(q.id)).map(q=>{const c=st.cards[q.id],a=(c?c.ans:st.g[q.id][0].ans)||{};const by=[c?'나':'',...(st.g[q.id]||[]).map(x=>x.by)].filter(Boolean).join(', ');return `<tr><td>${esc(q.name)}</td>${G?`<td>${esc(by)}</td>`:''}<td>${[a.see,a.shape,a.col,a.cc].filter(Boolean).map(v=>v==='blue'&&a.cc?'푸르게 빛남':A[v]).join(' · ')}</td><td><b>${KN[q.k]}</b></td></tr>`;}).join('');
+  box.innerHTML=`<h3 style="margin:0 0 6px">① ${G?'우리 모둠의':'내'} 관찰 → 과학자들의 분류</h3><table><tr><th>천체</th>${G?'<th>관찰한 사람</th>':''}<th>${G?'관찰한':'내가 관찰한'} 특징</th><th>과학자들의 분류</th></tr>${mine}</table>
    <h3 style="margin:16px 0 6px">② 성단 — 별들이 모인 무리</h3><table><tr><th></th><th>산개 성단</th><th>구상 성단</th></tr><tr><th>별의 수</th><td>수십~수만 개</td><td>수만~수십만 개</td></tr><tr><th>모양</th><td>일정한 모양 없음</td><td>공 모양, 빽빽함</td></tr><tr><th>별의 색</th><td>푸른색 (젊은 별)</td><td>붉은색 (늙은 별)</td></tr><tr><th>있는 곳</th><td>주로 나선팔</td><td>중심부와 원반을 둘러싼 공 모양 공간</td></tr></table>
    <h3 style="margin:16px 0 6px">③ 성운 — 성간 물질(가스·먼지)이 모인 구름</h3><table><tr><th></th><th>방출 성운</th><th>반사 성운</th><th>암흑 성운</th></tr><tr><th>보이는 색</th><td>붉은색</td><td>푸른색</td><td>검은색</td></tr><tr><th>그렇게 보이는 까닭</th><td>뜨거운 별의 에너지를 받아 스스로 빛을 냄</td><td>주변 별빛을 반사</td><td>뒤에서 오는 빛을 가림</td></tr><tr><th>있는 곳</th><td colspan="3">주로 나선팔</td></tr></table>
    <h3 style="margin:16px 0 6px">④ 내 말로 정리하기</h3>`;

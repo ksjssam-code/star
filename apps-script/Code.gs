@@ -314,13 +314,14 @@ function mine_(d) {
   return { ok: true, data: out };
 }
 
-/* 6차시: 같은 반·같은 모둠 번호 모둠원 전원의 계획 (나는 빼고, 대표 먼저) */
+/* 모둠원 전원의 자료 (나는 빼고, 대표 먼저) — 6차시: 탐사 계획 / 4차시: 관측 퀘스트 */
 function groupAll_(d) {
-  const g = String(d.group || '');
-  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(sheetName_('6'));
+  const g = String(d.group || ''), L = String(d.lesson || '6') === '4' ? '4' : '6';
+  const P = L === '4' ? '퀘스트-' : '계획-';
+  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(sheetName_(L));
   if (!g || !s || s.getLastRow() < 2) return { ok: true, members: [] };
   const v = s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues();
-  const h = v[0].map(String), gi = h.indexOf('계획-모둠'), li = h.indexOf('계획-모둠 대표');
+  const h = v[0].map(String), gi = h.indexOf(P + '모둠'), li = h.indexOf(P + '모둠 대표');
   if (gi < 0) return { ok: true, members: [] };
   const out = [];
   for (let i = 1; i < v.length; i++) {
@@ -328,7 +329,7 @@ function groupAll_(d) {
     if (Number(v[i][2]) === Number(d.num)) continue;
     const o = {}; let len = 0;
     for (let j = 5; j < h.length; j++) {
-      if (h[j].indexOf('계획-') !== 0) continue;
+      if (h[j].indexOf(P) !== 0) continue;
       const x = String(v[i][j] === null ? '' : v[i][j]).replace(/^'/, '');
       if (x) { o[h[j]] = x; len += x.length; }
     }
@@ -366,7 +367,7 @@ function submit_(d) {
   const L = String(d.lesson);
   if (LESSONS.indexOf(L) < 0) return { ok: false, error: '차시 오류' };
   const s = sheet_(sheetName_(L), ['최종 제출', '반', '번호', '이름', '제출 횟수']);
-  const fields = (d.fields || []).slice(0, 40).map(function (f) { return [clip_(f[0], 60), clip_(f[1], MAXLEN)]; });
+  const fields = (d.fields || []).slice(0, 40).map(function (f) { return [clip_(f[0], 60), clip_(f[1], f[0] === '퀘스트-카드 데이터' ? 8000 : MAXLEN)]; });
   let headers = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String);
   fields.forEach(function (f) {
     if (f[0] && headers.indexOf(f[0]) < 0) {
