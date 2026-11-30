@@ -184,6 +184,15 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 .baseph img{width:100%;border-radius:8px;display:block}.basecap{font-size:13px;color:#7a83a6;text-align:center}.basebtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .basebtn button,.basebtn .bbtn{font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid #c9cfe6;background:#f4f6fd;color:#2e3f8f;cursor:pointer;font-weight:700}
 @media print{.noprint{display:none!important}}
+.quiz{display:none!important}
+#liveOv{position:fixed;inset:0;z-index:90;background:#050814ee;display:none;align-items:center;justify-content:center;padding:14px}#liveOv.on{display:flex}
+.lvCard{background:var(--panel);border:2px solid #ff7a90;border-radius:20px;padding:20px 22px;width:min(720px,100%);max-height:94vh;overflow:auto;position:relative}
+.lvTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.lvTop b{color:#ffb3c0;font-size:18px}#lvTime{font-size:34px;font-weight:900;color:var(--gold);min-width:60px;text-align:right}
+.lvBar{height:10px;background:#1c2650;border-radius:99px;overflow:hidden;margin:8px 0 14px}.lvBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff7a90,#ffd166);transition:width .25s linear}
+.lvQ{font-size:22px;font-weight:700;line-height:1.5;margin-bottom:14px}.lvOpts{display:grid;gap:10px}.lvOpts button{font-size:19px;padding:14px 16px;text-align:left;border-radius:14px;border:2px solid var(--line);background:#111934;color:var(--ink)}
+.lvOpts button.sel{border-color:var(--gold);background:#2a2410}.lvOpts button.ok{border-color:#63e6a3;background:#10301f}.lvOpts button.no{border-color:#ff7a90;background:#3a1420}.lvOpts button:disabled{cursor:default}
+.lvShort{display:flex;gap:8px}.lvShort input{flex:1;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#111934;color:var(--ink)}.lvShort button{font-size:18px;padding:10px 18px}
+.lvState{margin-top:14px;font-size:19px;font-weight:700;text-align:center;min-height:28px}.lvX{position:absolute;top:10px;right:12px;font-size:14px}
 #presOv{position:fixed;inset:0;z-index:80;background:#05081499;backdrop-filter:blur(6px);display:none;flex-direction:column}
 #presOv.on{display:flex}#presBar{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#0b1229;border-bottom:1px solid #2a3666;flex-wrap:wrap}
 #presBar b{color:#ffd166}#presBar .sp{flex:1}#presBody{flex:1;overflow:auto;padding:18px}
@@ -217,6 +226,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
       <a href="#t4" data-m="t4">④ 우리은하</a>
       <a href="#t5" data-m="t5">⑤ 팽창하는 우주</a>
       <a href="#t6" data-m="t6">⑥ 우주 탐사</a>
+      <a href="#live" data-m="live" style="border-color:#ff7a90;color:#ffb3c0">⚡ 실시간 평가</a>
       <a href="#t7" data-m="t7">📝 총괄평가</a>
       <a href="#qa" data-m="qa">🔭 호기심 은하</a>
     </nav>
@@ -240,6 +250,9 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <div class="btns"><button class="au" id="lgGo" style="width:100%;font-size:18px">입장하기</button></div>
   <p class="small muted" style="margin:6px 0 0">※ 게시판에는 닉네임만 표시됨. PIN을 잊으면 선생님께 말하기.</p>
 </div></div>
+<div id="liveOv"><div class="lvCard"><div class="lvTop"><b id="lvTitle">⚡ 실시간 평가</b><span id="lvTime">20</span></div><div class="lvBar"><i id="lvBarI"></i></div>
+ <div id="lvQ" class="lvQ"></div><div id="lvOpts" class="lvOpts"></div><div id="lvShort" class="lvShort" style="display:none"><input id="lvIn" autocomplete="off" placeholder="답 쓰기"><button id="lvSend" class="pri">제출</button></div>
+ <div id="lvState" class="lvState"></div><button id="lvClose" class="lvX" style="display:none">✕ 닫기</button></div></div>
 <div id="presOv"><div id="presBar"><b id="presTitle">발표 자료</b><span class="small muted">글자를 눌러 고칠 수 있음</span><span class="sp"></span><button id="presPrev" style="display:none">◀</button><span id="presPg" class="small"></span><button id="presNext" style="display:none">▶</button><button id="presFull">⛶ 전체 화면</button><button id="presPrint">🖨 인쇄</button><button id="presClose">✕ 닫기</button></div><div id="presBody"></div></div>
 <div id="lvHelp" class="ovl2"><div class="card">
   <h2 style="margin:0 0 6px">⭐ 별 등급 안내</h2>
@@ -977,6 +990,11 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 </section>
 
 <!-- ======================= 질문 게시판 ======================= -->
+<section class="module" id="m-live">
+  <div class="mhead"><div class="tag">⚡ 다 함께 동시에 풀기</div><h1>실시간 평가</h1><span class="goal">선생님이 문제를 열면 어느 화면에 있든 문제가 바로 떠요. 20초 안에 답하기!</span></div>
+  <div class="step"><div id="lvWait" class="notice" style="font-size:18px">⏳ 선생님이 문제를 열기를 기다리는 중…</div>
+    <div class="q c" style="margin-top:14px">오늘 내 결과</div><div id="lvMine" class="small muted">아직 푼 문제가 없음</div></div>
+</section>
 <section class="module" id="m-qa">
   <div class="mhead"><div class="tag">🔭 함께 묻고, 상상하고, 탐구하기</div><h1>호기심 은하</h1><span class="goal">궁금한 점 · 해 보고 싶은 탐구 · 오늘의 발견을 자유롭게! 친구 글에 답도 달아 보기</span></div>
   <div class="step">
@@ -996,6 +1014,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 </main>
 <footer>✦ 별 탐구실 · 중학교 과학 2 Ⅷ. 별과 우주 · 시뮬레이션의 거리·크기는 이해를 돕기 위해 과장됨 · 성단·성운·은하 그림은 사진이 아닌 모형</footer>
 <script src="u2.js"></script>
+<script src="fa.js"></script>
 
 <script>
 document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('#mcIn input,#hbIn input')&&/[−–—ㅡ－]/.test(t.value))t.value=t.value.replace(/[−–—ㅡ－]/g,'-');});
@@ -1068,7 +1087,7 @@ else if(!PREVIEW&&user&&user.pin)setTimeout(pullServer,800);
 showWho();
 
 /* ---------- routing ---------- */
-const MODS=['t1','t2','t3','t4','t5','t6','t7','qa'];
+const MODS=['t1','t2','t3','t4','t5','t6','t7','qa','live'];
 /* 차시 공개(잠금): 선생님이 교사 화면에서 공개한 차시만 보임. 서버 응답 전에는 마지막 상태(처음엔 1~3차시) */
 const ALL_L=['1','2','3','4','5','6','7'];let OPEN=['1','2','3'];try{const o=JSON.parse(localStorage.getItem('starlab_open')||'null');if(Array.isArray(o))OPEN=o.map(String);}catch(e){}
 function isOpen(h){if(PREVIEW)return true;const m=String(h).match(/^t(\d)$/);return !m||OPEN.includes(m[1]);}
@@ -1102,43 +1121,7 @@ function addRow(v){v=v||['','','',''];const tr=document.createElement('tr');
 function tableVals(){return [...$('#pxIn').querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('select,input')].map(e=>e.value.trim()));}
 $('#pxAddRow').onclick=()=>{addRow();save();};
 /* ---------- 형성평가 (5문항: 객관식 2 + 두 단계 1 + 단답형 1 + 서술형 1) ---------- */
-const FA_DATA={
-'1':[
- {t:'mc',q:'별까지의 거리가 멀수록 연주 시차는?',o:['작아진다','커진다','변하지 않는다','별의 밝기에 따라 다르다'],a:0,h:'가상 천문대 표에서 거리가 2배일 때 이동 칸 수가 어떻게 변했는지 떠올려 보기'},
- {t:'mc',q:'연주 시차가 0.25″인 별까지의 거리는?',o:['0.25 pc','2.5 pc','4 pc','25 pc'],a:2,h:'거리(pc) = 1 ÷ 연주 시차(″)'},
- {t:'two',q:'별 A의 연주 시차는 0.5″, 별 B는 0.1″이다. 지구에서 더 가까운 별은?',o:['별 A','별 B','같다'],a:0,rq:'그렇게 생각한 까닭은?',ro:['연주 시차가 클수록 가깝기 때문','연주 시차가 작을수록 가깝기 때문','연주 시차와 거리는 관계가 없기 때문'],ra:0,h:'엄지 실험: 눈에 가까운 엄지가 더 크게 움직였음'},
- {t:'short',q:'연주 시차가 1″인 별까지의 거리를 1 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 한다.',acc:['pc','파섹','1pc','1파섹','parsec'],h:'영어 약자 두 글자의 거리 단위'},
- {t:'essay',q:'별의 시차를 측정할 때 6개월 간격으로 관측하는 까닭을 쓰시오.',model:'6개월 간격이면 지구가 공전 궤도의 양 끝에 있어 두 관측 지점 사이가 가장 멀다. 그래서 시차가 가장 크게 측정되어 정확하게 잴 수 있다.'}],
-'2':[
- {t:'mc',q:'1등급 별은 6등급 별보다 약 몇 배 밝은가?',o:['약 5배','약 20배','약 100배','약 2.5배'],a:2,h:'히파르코스의 등급: 5등급 차이의 밝기 비'},
- {t:'mc',q:'2등급 별은 5등급 별보다 약 몇 배 밝은가?',o:['약 2.5배','약 6.3배','약 16배','약 40배'],a:2,h:'등급 차가 3이면 2.5를 3번 곱하기'},
- {t:'two',q:'별 A(겉보기 등급 1, 절대 등급 3)와 별 B(겉보기 등급 2, 절대 등급 −1) 중 실제로 더 밝은 별은?',o:['별 A','별 B','같다'],a:1,rq:'그렇게 생각한 까닭은?',ro:['절대 등급이 더 작기 때문','겉보기 등급이 더 작기 때문','지구에서 더 가까이 있기 때문'],ra:0,h:'실제 밝기는 같은 거리(10 pc)에 놓고 비교한 등급으로 판단'},
- {t:'short',q:'겉보기 등급과 절대 등급이 같은 별은 지구로부터 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) pc 떨어져 있다.',acc:['10','10pc','십'],h:'절대 등급의 기준 거리'},
- {t:'essay',q:'전구에서 2배 멀어지면 빛의 세기는 몇 배가 되는지 쓰고, 그 까닭을 빛이 퍼지는 넓이로 설명하시오.',model:'¼배가 된다. 거리가 2배가 되면 같은 양의 빛이 4배 넓은 면적에 퍼지므로 단위 면적이 받는 빛의 세기는 ¼이 된다.'}],
-'4':[
- {t:'mc',q:'우리은하를 옆에서 본 모양으로 옳은 것은?',o:['완전한 공 모양','중심부가 볼록한 원반 모양','중심부가 오목한 원반 모양','길쭉한 막대 모양'],a:1,h:'옆에서 본 우리은하 모형을 떠올리기'},
- {t:'mc',q:'태양계의 위치로 옳은 것은?',o:['우리은하의 중심','중심에서 약 8500 pc 떨어진 나선팔','우리은하 바깥','중심에서 약 30000 pc 떨어진 곳'],a:1,h:'눈금으로 잰 은하 중심~태양계 거리'},
- {t:'two',q:'수만~수십만 개의 별이 공 모양으로 빽빽하게 모여 있고 붉은색 별이 많은 천체는?',o:['산개 성단','구상 성단','방출 성운'],a:1,rq:'그렇게 생각한 까닭은?',ro:['별들이 공 모양으로 빽빽하게 모인 성단이기 때문','별들이 일정한 모양 없이 엉성하게 모인 성단이기 때문','성간 물질이 구름처럼 모인 천체이기 때문'],ra:0,h:'무리 짓기 활동에서 별이 빽빽한 공 모양 무리'},
- {t:'short',q:'별과 별 사이의 공간에 퍼져 있는 기체와 먼지를 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 한다.',acc:['성간물질','성간 물질'],h:'성운을 이루는 재료, ‘별 사이’를 뜻하는 말'},
- {t:'essay',q:'은하수가 밤하늘에 띠 모양으로 보이는 까닭을 우리은하의 모양과 태양계의 위치를 이용하여 쓰시오.',model:'우리은하의 별들은 대부분 납작한 원반 면에 모여 있고, 태양계도 그 원반 면 안에 있다. 그래서 원반 면 방향을 바라보면 많은 별이 겹쳐 띠 모양의 은하수로 보인다.'}],
-'5':[
- {t:'mc',q:'우리은하 밖에 있는 은하를 무엇이라고 하는가?',o:['외부 은하','성단','성운','은하수'],a:0,h:'우리은하의 ‘밖’'},
- {t:'mc',q:'팽창하는 우주에 대한 설명으로 옳은 것은?',o:['외부 은하들은 서로 가까워지고 있다','우주는 모든 방향으로 팽창하고 있다','팽창하는 우주의 중심에는 우리은하가 있다','과거의 우주는 현재보다 컸다'],a:1,h:'팽창 모형에서 기준 은하를 바꿔 본 결과, 시간을 되돌린 결과'},
- {t:'two',q:'풍선에 붙인 붙임딱지 사이의 거리가 1~2는 2 cm, 1~3은 4 cm이다. 풍선을 더 크게 불면 거리가 더 많이 늘어나는 것은?',o:['1~2','1~3','똑같이 늘어난다'],a:1,rq:'그렇게 생각한 까닭은?',ro:['풍선 표면 전체가 고르게 늘어나 처음 거리가 먼 쌍일수록 더 많이 늘어나기 때문','붙임딱지 3이 풍선의 중심이기 때문','붙임딱지가 스스로 움직이기 때문'],ra:0,h:'풍선을 2배로 불었을 때 측정표의 ‘늘어난 거리’'},
- {t:'short',q:'과학자들은 우주가 약 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)억 년 전에 탄생하여 팽창해 왔다고 설명한다.',acc:['138','138억','138억년'],h:'시간을 되돌렸을 때 우주가 한 점에 모이는 때'},
- {t:'essay',q:'외부 은하들이 서로 멀어지는 까닭을 풍선 모형에 빗대어 설명하시오.',model:'풍선 표면이 팽창하면 붙임딱지 사이의 거리가 멀어지는 것처럼, 우주 공간이 팽창하기 때문에 은하들 사이의 거리가 멀어진다.'}],
-'6':[
- {t:'mc',q:'인류 최초의 인공위성은?',o:['스푸트니크 1호','아폴로 11호','보이저 1호','허블 우주 망원경'],a:0,h:'1957년, 우주 탐사 시대를 연 위성'},
- {t:'mc',q:'우주 탐사 기술과 일상생활에서의 쓰임을 옳게 짝 지은 것은?',o:['형상 기억 합금 – 안경테','폴리카보네이트 – 종이컵','위성 항법 시스템(GPS) – 연필','기능성 옷감 – 유리창'],a:0,h:'우주선 안테나로 개발된 소재가 쓰이는 곳'},
- {t:'two',q:'2022년에 발사되어 달 궤도에 진입한 우리나라의 탐사선은?',o:['누리호','다누리호','우리별 1호'],a:1,rq:'그렇게 생각한 까닭은?',ro:['달 궤도를 돌며 달을 관측하는 탐사선이기 때문','위성을 쏘아 올리는 우주 발사체(로켓)이기 때문','우리나라 최초의 과학 위성이기 때문'],ra:0,h:'연표의 ‘우리나라’ 사례'},
- {t:'short',q:'우주에 쏘아 올린 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)을/를 이용해 우리는 길을 찾아가거나 화상 통화를 할 수 있다.',acc:['인공위성','위성'],h:'GPS와 통신에 쓰이는 것'},
- {t:'essay',q:'우주 탐사의 의의와 우주 탐사가 인류에게 미치는 영향을 설명하시오.',model:'우주 탐사로 우주에 대한 지식과 이해를 넓힐 수 있고, 탐사를 위해 개발된 기술을 GPS·위성 통신·신소재처럼 일상생활과 산업에 활용하여 삶이 편리해졌다. 또 지구 환경 연구와 국가 간 협력에도 도움이 된다.'}],
-'3':[
- {t:'mc',q:'표면 온도가 가장 높은 별의 색은?',o:['적색','황색','백색','청색'],a:3,h:'용암이 식을 때 색 변화와 시뮬레이션 결과 떠올리기'},
- {t:'mc',q:'표면 온도가 약 6000 ℃인 태양의 색은?',o:['청백색','백색','황색','적색'],a:2,h:'교과서 개념 정리의 태양'},
- {t:'two',q:'오리온자리의 베텔게우스(적색)와 리겔(청백색) 중 표면 온도가 더 높은 별은?',o:['베텔게우스','리겔','같다'],a:1,rq:'그렇게 생각한 까닭은?',ro:['푸른색을 띨수록 표면 온도가 높기 때문','붉은색을 띨수록 표면 온도가 높기 때문','더 밝게 보이기 때문'],ra:0,h:'별의 색은 무엇에 따라 달라지는지 떠올리기'},
- {t:'short',q:'별의 색은 별의 표면 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)에 따라 달라진다.',acc:['온도','표면온도'],h:'용암의 색을 바꾼 것'},
- {t:'essay',q:'약 50억 년 뒤 태양의 표면 온도가 훨씬 낮아지면 태양의 색은 어떻게 변할지 쓰고, 그 까닭을 설명하시오.',model:'황색에서 주황색, 적색으로 변할 것이다. 별의 색은 표면 온도에 따라 달라지며, 표면 온도가 낮을수록 붉은색을 띠기 때문이다.'}]};
+/* FA_DATA → fa.js */
 const FA={};
 function faKey(L){return key()+'_fa'+L;}
 function faLoad(L){let d=null;try{d=JSON.parse(localStorage.getItem(faKey(L))||'null');}catch(e){}return d||{ans:{},first:null,attempts:0,passed:false};}
@@ -1273,6 +1256,44 @@ function baseSVG(dest,text){const T=String(text||''),has=re=>re.test(T),W=560,H=
   if(want.robot){const x=want.ice?505:470,y=H-42;g+=`<rect x="${x-24}" y="${y-18}" width="48" height="16" rx="4" fill="#e6e9f2" stroke="#5a6c96"/><circle cx="${x-14}" cy="${y}" r="7" fill="#3a4766"/><circle cx="${x+14}" cy="${y}" r="7" fill="#3a4766"/><line x1="${x+12}" y1="${y-18}" x2="${x+20}" y2="${y-32}" stroke="#5a6c96" stroke-width="3"/><circle cx="${x+20}" cy="${y-34}" r="4" fill="#ff7a90"/>`;tag(x-10,y+26>H-6?y-48:y+24,'탐사 로봇');}
   if(want.rocket){g+=`<path d="M520 ${gy-60} q10 18 10 60 h-20 q0-42 10-60z" fill="#f1f3f8" stroke="#8090b0"/><path d="M510 ${gy} l-8 12 h8z M530 ${gy} l8 12 h-8z" fill="#ff7a90"/>`;tag(505,gy-80,'우주선');}}
  return g+L.join('')+'</svg>';}
+/* ---------- 실시간 평가 (학생) ---------- */
+(function(){const ov=$('#liveOv');if(!ov)return;
+ const NUM=['①','②','③','④','⑤'];let cur=null,deadline=0,tick=null,polling=false;
+ const ST=()=>{try{return JSON.parse(localStorage.getItem('starlab_live')||'{}');}catch(e){return {};}};
+ const SV=o=>{try{localStorage.setItem('starlab_live',JSON.stringify(o));}catch(e){}};
+ const q=(L,i)=>(window.FA_DATA&&FA_DATA[L]||[])[i];
+ function mine(){const o=ST(),ks=Object.keys(o).filter(k=>o[k].day===new Date().toDateString());const el=$('#lvMine');if(!el)return;
+  if(!ks.length){el.textContent='아직 푼 문제가 없음';return;}
+  const ok=ks.filter(k=>o[k].res==='O').length;el.innerHTML=`맞힌 문제 <b style="color:var(--gold)">${ok}</b> / ${ks.length} · `+ks.map(k=>`${o[k].L}차시 ${o[k].qi+1}번 ${o[k].res==='O'?'⭕':o[k].res==='X'?'❌':'⏳'}`).join(' · ');}
+ function state(t,c){$('#lvState').innerHTML=t;$('#lvState').style.color=c||'var(--ink)';}
+ function lock(){$$('#lvOpts button').forEach(b=>b.disabled=true);$('#lvIn').disabled=true;$('#lvSend').disabled=true;}
+ function render(lv){const it=q(lv.lesson,lv.qi);cur={id:lv.id,L:lv.lesson,qi:lv.qi,it};
+  $('#lvTitle').textContent=`⚡ ${lv.lesson}차시 평가 · ${lv.qi+1}번`;$('#lvQ').innerHTML=it?it.q:'문제를 불러오지 못함 (새로고침하기)';
+  const opts=$('#lvOpts');opts.innerHTML='';$('#lvShort').style.display='none';$('#lvClose').style.display='none';state('');
+  if(it&&it.t==='short'){$('#lvShort').style.display='flex';$('#lvIn').value='';$('#lvIn').disabled=false;$('#lvSend').disabled=false;setTimeout(()=>$('#lvIn').focus(),100);}
+  else if(it)(it.o||[]).forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${NUM[i]||i+1}</b> ${t}`;b.onclick=()=>send(i,b);opts.appendChild(b);});
+  const a=ST()[lv.id];if(a){mark(a);}ov.classList.add('on');}
+ function mark(a){if(a.v==null)return;if(cur.it&&cur.it.t==='short'){$('#lvIn').value=a.v;}else{const b=$$('#lvOpts button')[a.v];if(b)b.classList.add('sel');}lock();state('✔ 제출 완료! 정답 공개를 기다리는 중','#63e6a3');}
+ async function send(v,btn){if(!cur)return;const o=ST();if(o[cur.id])return;lock();if(btn)btn.classList.add('sel');state('보내는 중…');
+  try{await api({action:'liveAns',id:cur.id,v},2);o[cur.id]={v,L:cur.L,qi:cur.qi,day:new Date().toDateString(),res:'?'};SV(o);state('✔ 제출 완료! 정답 공개를 기다리는 중','#63e6a3');mine();}
+  catch(e){if(/시간이 끝/.test(e.message)){state('⏰ 시간이 끝났어요','#ff7a90');}else{state('다시 눌러 주세요: '+e.message,'#ff7a90');$$('#lvOpts button').forEach(b=>{b.disabled=false;b.classList.remove('sel');});$('#lvIn').disabled=false;$('#lvSend').disabled=false;}}}
+ $('#lvSend').onclick=()=>{const v=$('#lvIn').value.trim();if(v)send(v);};$('#lvIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#lvSend').click();}});
+ $('#lvClose').onclick=()=>{ov.classList.remove('on');};
+ function countdown(){clearInterval(tick);tick=setInterval(()=>{const r=Math.max(0,deadline-Date.now()),dur=(cur&&cur.dur)||20000;$('#lvTime').textContent=Math.ceil(r/1000);$('#lvBarI').style.width=(r/dur*100)+'%';
+  if(r<=0){clearInterval(tick);if(cur&&!ST()[cur.id]){lock();state('⏰ 시간이 끝났어요','#ff7a90');}}},200);}
+ function reveal(lv){const a=lv.ans||{},o=ST(),my=o[lv.id];if(!cur||cur.id!==lv.id)render(lv);clearInterval(tick);$('#lvTime').textContent='';$('#lvBarI').style.width='0';lock();
+  let ok=false;if(a.t==='short'){const n=t=>String(t||'').replace(/\s+/g,'').toLowerCase();ok=!!my&&(a.acc||[]).some(x=>n(x)===n(my.v));state(`정답: <b style="color:var(--gold)">${esc((a.acc||[])[0]||'')}</b> · `+(my?(ok?'⭕ 맞혔어요!':'❌ 아쉬워요'):'제출하지 않았어요'),ok?'#63e6a3':'#ffb3c0');}
+  else{$$('#lvOpts button').forEach((b,i)=>{if(i===a.a)b.classList.add('ok');else if(my&&my.v===i)b.classList.add('no');});ok=!!my&&my.v===a.a;state(my?(ok?'⭕ 맞혔어요!':'❌ 아쉬워요'):'제출하지 않았어요',ok?'#63e6a3':'#ffb3c0');}
+  if(my&&my.res!==(ok?'O':'X')){my.res=ok?'O':'X';SV(o);mine();}$('#lvClose').style.display='';}
+ async function poll(){if(polling)return;if(PREVIEW||!API_URL||!user||!user.pin||document.hidden)return;polling=true;
+  try{const j=await apiGet({action:'live',cls:user.cls});const lv=j&&j.live;
+   if(!lv){if(cur&&ov.classList.contains('on')&&!$('#lvClose').style.display){ov.classList.remove('on');}$('#lvWait')&&($('#lvWait').textContent='⏳ 선생님이 문제를 열기를 기다리는 중…');return;}
+   if(lv.reveal){if(!cur||cur.id!==lv.id||$('#lvClose').style.display==='none'||!ov.classList.contains('on'))reveal(lv);return;}
+   if(lv.open){if(!cur||cur.id!==lv.id||!ov.classList.contains('on')){render(lv);}cur.dur=lv.dur||20000;deadline=Date.now()+lv.remain;countdown();$('#lvWait')&&($('#lvWait').textContent='⚡ 지금 문제가 열려 있어요!');return;}
+   if(cur&&cur.id===lv.id&&ov.classList.contains('on')){clearInterval(tick);$('#lvTime').textContent='0';$('#lvBarI').style.width='0';if(!ST()[lv.id]){lock();state('⏰ 시간이 끝났어요','#ff7a90');}}
+  }catch(e){}finally{polling=false;}}
+ setInterval(poll,3000);setTimeout(poll,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});mine();
+})();
 /* ---------- 6차시: 모둠 계획 불러오기 · 발표 자료 만들기 ---------- */
 (function(){const sec=$('#m-t6');if(!sec||!$('#presMake'))return;
  const F=k=>sec.querySelector(`[data-f="${k}"]`);

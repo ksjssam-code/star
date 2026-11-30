@@ -1904,6 +1904,32 @@ const TEACHER_HASH='1fa58357';
 .rkRow .pt{text-align:right;white-space:nowrap}.rkRow .pt b{font-size:17px;color:#ffd166}.rkRow .pt small{display:block;color:#9ba6d4;font-size:12px}
 @media print{body>*{display:none!important}#rkOv{display:flex!important;position:static;background:#fff}#rkOv>div:first-child{display:none!important}#rkBody{overflow:visible;grid-template-columns:repeat(2,1fr)}.rkCol{background:#fff;border-color:#999;break-inside:avoid}.rkCol h3,.rkRow{color:#000}.rkRow{background:#fff;border-color:#ccc}.rkRow.top{background:#fff6d6}.rkRow .pt b{color:#b07a00}#rkLegend{color:#333}}
 </style>
+<div id="lvOv" style="position:fixed;inset:0 0 52px 0;z-index:28;background:#0a0f1f;display:none;flex-direction:column;font-family:'Noto Sans KR',sans-serif;color:#eef1ff">
+ <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid #2a3666;background:#0c1328;flex-wrap:wrap">
+  <b style="color:#ff7a90;font-size:17px">⚡ 실시간 평가</b>
+  <select id="lvCls"><option>2-1</option><option>2-2</option><option>2-3</option><option>2-4</option></select>
+  <select id="lvL"><option value="1">1차시 별까지의 거리</option><option value="2">2차시 별의 등급과 밝기</option><option value="3">3차시 별의 표면 온도와 색</option><option value="4">4차시 우리은하</option><option value="5">5차시 팽창하는 우주</option><option value="6">6차시 우주 탐사</option></select>
+  <label style="color:#9ba6d4;font-size:14px">시간 <select id="lvDur"><option>10</option><option selected>20</option><option>30</option><option>45</option></select>초</label>
+  <span id="lvMsg" style="color:#9ba6d4;font-size:14px"></span>
+  <span id="lvKeyBox" style="display:none;align-items:center;gap:6px"><input id="lvKey" type="password" placeholder="교사용 페이지 비밀번호"><button id="lvKeyGo">확인</button></span>
+  <button id="lvEnd" style="margin-left:auto">■ 평가 끝내기</button>
+  <button id="lvX" style="background:#ffd166;color:#1a1300;border-color:#ffd166;font-weight:700">✕ 수업 화면으로</button>
+ </div>
+ <div style="flex:1;display:grid;grid-template-columns:300px 1fr 340px;gap:12px;padding:12px;min-height:0">
+  <div class="lvPane"><h3>문항 <small>보기를 누르면 학생 화면에 열림</small></h3><div id="lvList"></div></div>
+  <div class="lvPane" id="lvStage"><div style="color:#9ba6d4;font-size:20px;margin:auto;text-align:center">왼쪽에서 문항의 <b style="color:#ffd166">▶ 보기</b>를 누르면<br>선택한 반 학생 화면에 문제가 동시에 열려요</div></div>
+  <div class="lvPane"><h3>🏆 순위 <small id="lvRankSub"></small></h3><div id="lvRank"></div></div>
+ </div>
+</div>
+<style>
+#lvOv select,#lvOv input{font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid #2a3666;background:#18224a;color:#eef1ff}#lvOv button{font-size:14px;padding:6px 11px}
+.lvPane{background:#111934;border:1px solid #2a3666;border-radius:14px;padding:10px 12px;overflow:auto;display:flex;flex-direction:column;min-height:0}.lvPane h3{margin:2px 0 10px;font-size:17px}.lvPane h3 small{color:#9ba6d4;font-weight:500;font-size:12px}
+.lvItem{border:1px solid #2a3666;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#050913}.lvItem.cur{border-color:#ff7a90;background:#2a1420}.lvItem .t{font-size:14px;line-height:1.45}.lvItem .r{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:#9ba6d4}.lvItem .r button{margin-left:auto}
+.lvBig{font-size:30px;font-weight:800;line-height:1.45;margin:6px 0 14px}.lvOpt{font-size:24px;padding:10px 14px;border-radius:12px;border:2px solid #2a3666;margin-bottom:8px}.lvOpt.ok{border-color:#63e6a3;background:#10301f}
+.lvNums{display:flex;gap:14px;align-items:stretch;margin:12px 0}.lvNums div{flex:1;background:#050913;border:1px solid #2a3666;border-radius:12px;padding:10px;text-align:center}.lvNums b{display:block;font-size:38px;color:#ffd166}.lvNums span{color:#9ba6d4;font-size:14px}
+.lvTimer{font-size:64px;font-weight:900;color:#ffd166;text-align:right;line-height:1}.lvRow{display:grid;grid-template-columns:30px 1fr auto;gap:6px;align-items:center;padding:6px 8px;border-radius:9px;margin-bottom:4px;background:#050913;border:1px solid #1c2650;font-size:14px}
+.lvRow.top{border-color:#ffd166;background:#2a2410}.lvRow small{color:#9ba6d4}.lvRow b.p{color:#ffd166;font-size:16px}
+</style>
 <div id="grBig" style="position:fixed;inset:0;z-index:60;background:#03060fee;display:none;align-items:center;justify-content:center;padding:20px;font-family:'Noto Sans KR',sans-serif">
  <div style="background:#111934;border:1px solid #ffd166;border-radius:16px;padding:16px 18px;width:min(1200px,96vw);max-height:94vh;overflow:auto">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><b id="grBigT" style="font-size:22px;color:#ffd166"></b><button id="grBigX" style="margin-left:auto;font-size:15px;padding:6px 12px">✕ 닫기</button></div>
@@ -1947,12 +1973,14 @@ const TEACHER_HASH='1fa58357';
   <button id="bStu" style="color:#6ad1ff">🧑‍🎓 학생 탐구</button>
   <button id="bGraph" style="color:#63e6a3">📊 학생 그래프</button>
   <button id="bRank" style="color:#ffb86b">⭐ 학생 등급</button>
+  <button id="bLive" style="color:#ff7a90">⚡ 실시간 평가</button>
   <button id="bOpen" style="color:#ffd166">🔒 차시 공개</button>
   <a id="bWatch" href="watch.html" target="_blank" rel="noopener" style="font-size:15px;padding:7px 12px;border:1px solid #ff7a90;border-radius:10px;color:#ff7a90;text-decoration:none;white-space:nowrap" title="휴대폰에서 열면 학생 이름이 화면에 비치지 않아요">👀 이탈 감지</a>
   <button id="bHelp">?</button>
 </div>
 
 <script src="u2.js"></script>
+<script src="fa.js"></script>
 <script>
 function __boot(){
 const $=s=>document.querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -2012,7 +2040,7 @@ tb.addEventListener('pointerup',()=>{if(tPress){clearTimeout(tPress);tToggle();}
 $('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bNotes').onclick=toggleNotes;$('#bMenu').onclick=toggleMenu;$('#bFull').onclick=full;
 $('#bHelp').onclick=()=>$('#help').classList.toggle('on');$('#helpClose').onclick=()=>$('#help').classList.remove('on');
 $$('#bar .les button').forEach(b=>b.onclick=()=>show(b.dataset.l,0,'fwd'));
-document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;const so=document.getElementById('stuOv');if(so&&so.style.display==='flex')return;const go=document.getElementById('grOv');if(go&&go.style.display==='flex')return;const ro=document.getElementById('rkOv');if(ro&&ro.style.display==='flex')return;
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;const so=document.getElementById('stuOv');if(so&&so.style.display==='flex')return;const go=document.getElementById('grOv');if(go&&go.style.display==='flex')return;const ro=document.getElementById('rkOv');if(ro&&ro.style.display==='flex')return;const lo=document.getElementById('lvOv');if(lo&&lo.style.display==='flex')return;
  if(['ArrowRight','PageDown','Enter'].includes(e.key)||(e.key===' '&&t!=='BUTTON')){e.preventDefault();next();}
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
  else if(e.key==='n'||e.key==='N'||e.key==='ㅜ')toggleNotes();
@@ -2610,6 +2638,53 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
  document.getElementById('stuClose').onclick=()=>{ov.style.display='none';};})();
 </script>
 <script>
+/* ---------- 교사용: 실시간 평가 ---------- */
+(function(){const API_URL='https://script.google.com/macros/s/AKfycbwVO_lDia_o3fxS-EMlgSYQ-qIsqAYlu4HZzlGGnp0u9xTUz_CLxq8wp8zPSaR3stmY/exec';const $=s=>document.querySelector(s);const ov=$('#lvOv');if(!ov)return;
+ const NUM=['①','②','③','④','⑤'],TYPES=['mc','two','short'];let st=null,stat=null,timer=null,busy=false,openedAt=0;
+ const key=()=>{try{return localStorage.getItem('starlab_tkey')||'';}catch(e){return '';}};
+ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const items=L=>(window.FA_DATA&&FA_DATA[L]||[]).map((it,i)=>({it,i})).filter(x=>TYPES.includes(x.it.t));
+ const strip=h=>String(h).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+ function ansOf(it){return it.t==='short'?{t:'short',acc:it.acc}:{t:it.t,a:it.a};}
+ async function call(p){const k=key();if(!k){$('#lvKeyBox').style.display='inline-flex';$('#lvMsg').textContent='교사용 페이지 비밀번호 입력';throw new Error('key');}
+  const j=await (await fetch(API_URL+'?'+new URLSearchParams(Object.assign({key:k},p)))).json();
+  if(!j.ok){if(j.badKey){try{localStorage.removeItem('starlab_tkey');}catch(e){}$('#lvKeyBox').style.display='inline-flex';}$('#lvMsg').textContent=j.error==='알 수 없는 요청'?'서버 업데이트가 필요해요':(j.error||'오류');throw new Error(j.error);}
+  $('#lvKeyBox').style.display='none';return j;}
+ function list(){const L=$('#lvL').value,box=$('#lvList'),per={};
+  (stat&&stat.list||[]).forEach(p=>Object.keys(p.q||{}).forEach(k=>{per[k]=per[k]||{n:0,c:0};per[k].n++;if(p.q[k]==='O')per[k].c++;}));
+  box.innerHTML=items(L).map(({it,i},n)=>{const c=st&&st.lesson===L&&st.qi===i,pq=per[i+1];
+   return `<div class="lvItem${c?' cur':''}"><div class="t"><b>${n+1}.</b> ${esc(strip(it.q))}</div><div class="r">${it.t==='short'?'단답형':'객관식'}${pq?` · 제출 ${pq.n}명 · 정답 ${pq.c}명`:''}<button data-qi="${i}">▶ 보기</button></div></div>`;}).join('')||'<p style="color:#9ba6d4">이 차시에는 문항이 없어요</p>';
+  box.querySelectorAll('button[data-qi]').forEach(b=>b.onclick=()=>openQ(+b.dataset.qi));}
+ function stage(){const box=$('#lvStage');if(!st||st.lesson!==$('#lvL').value){box.innerHTML='<div style="color:#9ba6d4;font-size:20px;margin:auto;text-align:center">왼쪽에서 문항의 <b style="color:#ffd166">▶ 보기</b>를 누르면<br>선택한 반 학생 화면에 문제가 동시에 열려요</div>';return;}
+  const it=(FA_DATA[st.lesson]||[])[st.qi];if(!it)return;const rem=Math.max(0,st.end-Date.now()),open=st.open&&rem>0;
+  const cur=stat&&stat.cur||{submitted:0,correct:0},tot=stat&&stat.total||0;
+  const opts=it.t==='short'?`<div class="lvOpt" style="color:#9ba6d4">✍ 학생이 답을 직접 써요${st.reveal?` · 정답: <b style="color:#63e6a3">${esc(it.acc[0])}</b>`:''}</div>`:(it.o||[]).map((t,i)=>`<div class="lvOpt${st.reveal&&i===it.a?' ok':''}"><b>${NUM[i]}</b> ${t}</div>`).join('');
+  box.innerHTML=`<div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1;color:#ff7a90;font-weight:700">${st.lesson}차시 ${items(st.lesson).findIndex(x=>x.i===st.qi)+1}번 · ${$('#lvCls').value}반</div><div class="lvTimer">${open?Math.ceil(rem/1000):(st.reveal?'✅':'⏹')}</div></div>
+   <div class="lvBig">${it.q}</div>${opts}
+   <div class="lvNums"><div><b>${cur.submitted}<small style="font-size:20px;color:#9ba6d4"> / ${tot}</small></b><span>제출한 학생</span></div><div><b>${open?'?':cur.correct}</b><span>맞힌 학생${open?' (시간이 끝나면 공개)':''}</span></div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">${open?'<button id="lvStop">⏹ 지금 닫기</button>':''}${!st.reveal?'<button id="lvRev" style="background:#63e6a3;color:#04210f;border-color:#63e6a3;font-weight:700">✅ 정답 공개</button>':''}<button id="lvNext">⏭ 다음 문항 보기</button></div>`;
+  const b1=$('#lvStop'),b2=$('#lvRev');if(b1)b1.onclick=()=>cmd('close');if(b2)b2.onclick=()=>cmd('reveal');
+  $('#lvNext').onclick=()=>{const its=items(st.lesson),k=its.findIndex(x=>x.i===st.qi);if(its[k+1])openQ(its[k+1].i);else $('#lvMsg').textContent='마지막 문항이에요';};}
+ function rank(){const box=$('#lvRank');const l=(stat&&stat.list||[]);const nq=items($('#lvL').value).length;
+  $('#lvRankSub').textContent=`${$('#lvCls').value}반 · ${$('#lvL').value}차시 · 맞힌 수 → 빠르기 순`;
+  let rk=0,prev='';box.innerHTML=l.filter(p=>p.answered>0).map((p,i)=>{const key=p.correct+'|'+p.time;if(key!==prev){rk=i+1;prev=key;}const md=rk===1?'🥇':rk===2?'🥈':rk===3?'🥉':rk;
+   return `<div class="lvRow${rk===1&&p.correct>0?' top':''}"><div style="text-align:center">${md}</div><div><b>${p.num}. ${esc(p.name)}</b> <small>${esc(p.nick||'')}</small><br><small>${Object.keys(p.q).sort().map(k=>k+'번 '+(p.q[k]==='O'?'⭕':'❌')).join(' ')}</small></div><div style="text-align:right"><b class="p">${p.correct}</b>/${nq}<br><small>${p.time}초</small></div></div>`;}).join('')||'<p style="color:#9ba6d4">아직 제출한 학생이 없어요</p>';
+  const not=l.filter(p=>p.answered===0).length;if(not)box.insertAdjacentHTML('beforeend',`<p style="color:#9ba6d4;font-size:13px">아직 한 문제도 안 푼 학생 ${not}명</p>`);}
+ async function refresh(){if(busy)return;busy=true;try{const j=await call({action:'livestat',cls:$('#lvCls').value,lesson:$('#lvL').value});stat=j;
+   if(j.live&&j.live.lesson===$('#lvL').value){st={lesson:j.live.lesson,qi:j.live.qi,open:j.live.open,reveal:j.live.reveal,end:Date.now()+j.live.remain};}else if(st&&Date.now()-openedAt>4000)st=null;
+   $('#lvMsg').textContent='실시간 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});list();stage();rank();}catch(e){}finally{busy=false;}}
+ async function openQ(i){const L=$('#lvL').value,it=FA_DATA[L][i];try{await call({action:'setlive',cmd:'open',cls:$('#lvCls').value,lesson:L,qi:i,dur:$('#lvDur').value,ans:JSON.stringify(ansOf(it))});
+   openedAt=Date.now();st={lesson:L,qi:i,open:true,reveal:false,end:Date.now()+(+$('#lvDur').value)*1000};list();stage();setTimeout(refresh,800);}catch(e){}}
+ async function cmd(c){try{await call({action:'setlive',cmd:c});if(st){if(c!=='open')st.open=false;if(c==='reveal')st.reveal=true;}stage();setTimeout(refresh,500);}catch(e){}}
+ function tickF(){if(st&&st.open){const r=st.end-Date.now();const t=document.querySelector('.lvTimer');if(t)t.textContent=r>0?Math.ceil(r/1000):'⏹';if(r<=0){st.open=false;stage();}}}
+ $('#bLive').onclick=()=>{const m=location.hash.match(/[Ll](\d)/);if(m&&+m[1]<=6)$('#lvL').value=m[1];try{const c=localStorage.getItem('starlab_lvcls');if(c)$('#lvCls').value=c;}catch(e){}
+  ov.style.display='flex';list();stage();refresh();clearInterval(timer);timer=setInterval(()=>{tickF();},250);ov._p=setInterval(refresh,2500);};
+ $('#lvX').onclick=()=>{ov.style.display='none';clearInterval(timer);clearInterval(ov._p);};
+ $('#lvEnd').onclick=()=>{if(confirm('평가를 끝낼까요? 학생 화면의 문제 창이 닫혀요.'))cmd('end').then(()=>{st=null;stage();});};
+ $('#lvCls').onchange=()=>{try{localStorage.setItem('starlab_lvcls',$('#lvCls').value);}catch(e){}stat=null;st=null;list();stage();refresh();};
+ $('#lvL').onchange=()=>{stat=null;list();stage();refresh();};
+ $('#lvKeyGo').onclick=()=>{const v=$('#lvKey').value.trim();if(!v)return;try{localStorage.setItem('starlab_tkey',v);}catch(e){}refresh();};
+})();
 /* ---------- 교사용: 반별 학생 등급 ---------- */
 (function(){const API_URL='https://script.google.com/macros/s/AKfycbwVO_lDia_o3fxS-EMlgSYQ-qIsqAYlu4HZzlGGnp0u9xTUz_CLxq8wp8zPSaR3stmY/exec';const $=s=>document.querySelector(s);const ov=$('#rkOv');if(!ov)return;let data=null,sort='pts';
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
