@@ -1270,19 +1270,57 @@ const TEACHER_HASH='1fa58357';
   <aside class="notes" data-time="3분"><p>학생 화면 ‘4 탐구하기’에서 눈금(1칸 = 5000 pc)으로 지름과 태양계까지의 거리를 직접 재 보게 하세요.</p><p class="say">“30000 pc를 광년으로 바꾸면? (1 pc ≈ 3.26 광년) → 약 10만 광년. 빛의 속도로 10만 년!”</p><p>1차시의 pc 단위와 연결해 주세요.</p></aside>
 </section>
 
-<section class="slide" data-title="발문 · 별은 어떻게 태어날까?">
-  <div class="sh"><span class="ph p1">발문</span><h2>성운에서 별이 태어난다?</h2><span class="pg">296쪽</span></div>
+<section class="slide" data-title="심화 · 오리온 대성운 확대하기">
+  <div class="sh"><span class="ph p3">심화</span><h2>오리온 대성운 속으로 — 성운은 왜 빛날까?</h2><span class="pg">297쪽</span></div>
   <div class="sb">
-    <div class="q" style="font-size:36px;margin-bottom:16px">🤔 성운은 그냥 구름일 뿐일까? 밤하늘의 별은 <span class="gold">처음부터</span> 빛나고 있었을까?</div>
-    <div class="col" style="gap:14px">
-      <div class="box frag" style="font-size:32px;margin:0">☁️ <b>성운</b>: 수소 가스와 먼지 구름</div>
-      <div class="box frag" style="font-size:32px;margin:0">🌀 <b>중력</b>으로 뭉치며 수축 → 중심 온도 ↑</div>
-      <div class="box frag" style="font-size:32px;margin:0">✨ 중심 약 <b class="gold">1000만 ℃</b> → 수소 <b>핵융합</b> → 별 탄생</div>
+    <div class="row" style="gap:18px;align-items:stretch">
+      <div style="width:700px;flex:none">
+        <div id="orV" style="position:relative;width:700px;height:470px;overflow:hidden;border-radius:12px;background:#02040a"></div>
+        <div class="btns" style="margin-top:6px;align-items:center;gap:6px"><button class="pri" id="orP" style="font-size:20px;padding:5px 12px">▶ 확대</button>
+          <button class="orS" data-f="3" style="font-size:18px;padding:5px 10px">오리온자리</button><button class="orS" data-f="0.9" style="font-size:18px;padding:5px 10px">성운 전체</button><button class="orS" data-f="0.08" style="font-size:18px;padding:5px 10px">성운 한가운데</button><button class="orS" data-f="0.024" style="font-size:18px;padding:5px 10px">사다리꼴 성단</button>
+          <input type="range" id="orR" min="0" max="1000" value="0" style="flex:1;min-width:80px"></div>
+      </div>
+      <div class="col" style="flex:1;gap:10px">
+        <div class="q" style="font-size:28px;margin:0">🤔 오리온 대성운은 어떻게 스스로 빛을 낼까? 성운 한가운데로 들어가 보자!</div>
+        <div class="box frag" style="font-size:22px;margin:0">💡 한가운데에 <b class="gold">사다리꼴 성단</b>(트라페지움): 사다리꼴로 모인 4개의 밝은 별을 중심으로, 태어난 지 얼마 안 된 <b>고온의 청백색 별</b>들</div>
+        <div class="box frag" style="font-size:22px;margin:0">☀️ 이 별들의 강한 빛이 성운의 <b>수소 기체를 자극</b> → 기체가 <b class="pink">붉은빛</b>을 냄<br>+ 티끌이 별빛을 반사 → <b class="cyan">청백색</b></div>
+        <div class="box frag" style="font-size:22px;margin:0">✨ 이렇게 스스로 빛을 내는 성운 = <b class="gold">발광 성운</b>(방출 성운) · 은하수를 따라 많이 관측돼요</div>
+        <div class="box frag" style="font-size:20px;margin:0">🔭 <b>스텔라리움 검색</b>: <b class="gold">M42</b> (= NGC 1976) → 성운 한가운데를 확대하면 사다리꼴 성단의 별 4개</div>
+      </div>
     </div>
   </div>
-  <aside class="notes" data-time="3분"><p>정의는 짧게 소개하고, 다음 탐구(스텔라리움 관측 퀘스트)에서 학생들이 직접 천체를 관찰하며 종류를 찾게 합니다.</p>
-    <p class="say">“구름이 어떻게 스스로 빛나는 별이 될까요? 무엇이 구름을 뭉치게 할까요?”</p>
-    <p>원시별은 수축하며 뜨거워져 빛을 내지만 아직 핵융합 전. 중심이 약 1000만 ℃를 넘으면 수소 원자핵이 합쳐져 헬륨이 되며(핵융합) 막대한 에너지를 내어 ‘별’이 됨. 관측 퀘스트의 오리온 대성운(M42)이 바로 지금 별이 태어나는 곳이라고 연결해 주세요. 교과서 범위를 넘는 심화 내용이라 시간이 없으면 넘어가도 돼요.</p></aside>
+  <aside class="notes" data-time="5분">
+    <ol style="padding-left:18px;margin:0"><li>[▶ 확대]를 누르거나 막대를 밀어 오리온자리 → 칼 부분 → 오리온 대성운 → 성운 한가운데 → 사다리꼴 성단으로 들어가요. 버튼으로 바로 갈 수도 있어요.</li>
+    <li>“성운 한가운데에 무엇이 있을까?”를 묻고 확대 → 별 4개가 보이면 → <kbd>→</kbd>로 설명 공개.</li>
+    <li>사진은 실제 하늘 사진(CDS hips2fits로 받아 저장소에 넣어 둠)이에요. 넓은 곳은 Mellinger·DSS2 가시광선 컬러 사진, 0.3° 안쪽은 성운 중심이 너무 밝아 하얗게 포화되므로 <b>2MASS 적외선(흑백) 사진</b>으로 바꿔 별을 보여 줘요(화면 아래에 표시됨).</li>
+    <li>사다리꼴 성단의 별 A~D 표시는 실제 위치(좌표)로 그린 것이에요.</li></ol>
+    <h4>참고</h4><p>사다리꼴 성단(Trapezium, θ¹ Orionis)은 오리온 대성운 속에서 태어난 젊은 산개 성단의 중심부예요. 가장 밝은 θ¹ Ori C는 표면 온도가 약 4만 K인 무거운 별로, 성운을 빛나게 하는 자외선의 대부분을 내요. 성단 나이는 교과서·자료에 따라 ‘수백만 년 이하’, ‘수십만~100만 년’ 등으로 소개돼요. 오리온 대성운 바로 위(북쪽)의 작은 성운은 M43(NGC 1982)이에요.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="심화 · 발광 성운은 얼마나 희박할까?">
+  <div class="sh"><span class="ph p3">심화</span><h2>오리온 대성운을 숫자로 보면</h2><span class="pg">297쪽</span></div>
+  <div class="sb">
+    <div class="row" style="gap:14px">
+      <div class="box" style="flex:1;margin:0;font-size:26px">📏 <b>거리</b> 약 <b class="gold">1,600광년</b><br><span class="sm muted">(최근 측정 약 1,300~1,400광년)</span></div>
+      <div class="box frag" style="flex:1;margin:0;font-size:26px">⭕ <b>지름</b> 약 <b class="gold">30광년</b><br><span class="sm muted">빛이 가로지르는 데 30년! (거리 1,600광년 기준)</span></div>
+      <div class="box frag" style="flex:1.2;margin:0;font-size:26px">⚖️ <b>질량비</b> 기체(수소 등) : 티끌 = <b class="gold">99 : 1</b>
+        <div id="orMass" style="display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin-top:6px"></div></div>
+    </div>
+    <div class="q" style="font-size:30px;margin:16px 0 10px">🤔 성운은 구름처럼 보이지만, 1cm³ 안에 원자가 몇 개나 있을까? (교실 공기는 약 10<sup>19</sup>개)</div>
+    <div class="row" style="gap:14px;align-items:stretch">
+      <div class="box frag" style="flex:1;margin:0;font-size:24px">🌬️ <b>지표 부근 공기</b> 1cm³<br><b class="cyan" style="font-size:30px">약 10<sup>19</sup>개</b><br><span class="sm">= 10,000,000,000,000,000,000개</span>
+        <div style="height:22px;background:linear-gradient(90deg,#6ecbff,#6ecbffaa);border-radius:6px;margin-top:6px"></div><div class="sm muted">1 다음에 0이 19개</div></div>
+      <div class="box frag" style="flex:1;margin:0;font-size:24px">☁️ <b>오리온 대성운</b> 1cm³<br><b class="pink" style="font-size:30px">수소 원자 약 100개</b><br><span class="sm">= 10<sup>2</sup>개</span>
+        <div style="height:22px;margin-top:6px"><div style="width:2px;height:22px;background:#ff8fb0"></div></div><div class="sm muted">1 다음에 0이 2개 · 같은 축척이면 막대가 거의 안 보여요</div></div>
+      <div class="box frag" style="flex:1;margin:0;font-size:24px">💡 공기가 성운보다 약 <b class="gold" style="font-size:30px">10<sup>17</sup>배</b>(10경 배) 빽빽!<br>성운은 지구의 실험실에서 만드는 아주 좋은 진공보다도 희박해요. 그래도 크기가 <b>수십 광년</b>이나 되어 엄청난 양의 기체가 모여 빛나요.</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="4분">
+    <p>교과서(참고 도서) 수치를 그대로 쓰고, 최근 측정값은 괄호로만 보여 줘요. 오리온 대성운까지의 거리는 최근 전파 관측(VLBA 연주시차)으로 약 1,340광년(약 410 pc)이 많이 쓰이고, 이 거리로 계산하면 지름은 약 24광년이에요. 성운 밀도는 곳마다 달라서(가장자리 수십 개 ~ 중심부 수천 개 이상) 1cm³당 약 100개는 ‘대략적인 대푯값’이에요.</p>
+    <p class="say">“구름처럼 보이는데 공기보다 10경 배나 묽다면, 왜 우리 눈에 보일까요?” → 크기가 어마어마해서(빛이 30년 걸려 가로지름) 빛을 내는 기체의 총량이 많기 때문.</p>
+    <p>질량비 99:1 그림은 100칸 중 기체 99칸(파랑), 티끌 1칸(갈색). 티끌은 양이 적어도 빛을 가리고 반사하는 데 큰 역할을 해요 → 반사 성운·암흑 성운과 연결.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="탐구 · 천체의 목록 번호 · 관측 퀘스트">
@@ -1415,59 +1453,6 @@ const TEACHER_HASH='1fa58357';
     <p><b>① 방출 성운은 왜 붉은색일까?</b> 성운은 대부분 수소(원자 수로 약 90%, 질량으로 약 70%)로 이루어져 있어요. 근처의 젊고 뜨거운 O·B형 별이 강한 자외선을 쏘면 수소 원자가 전자를 잃고(이온화), 다시 전자를 붙잡아 원래 상태로 돌아올 때 빛을 내요. 이때 가시광선에서 가장 강한 빛이 파장 656.3 nm의 붉은빛(Hα선)이라 붉게 보여요. 단, 망원경으로 눈으로 직접 보면 눈이 어두운 붉은빛에 둔해서 희뿌옇거나 초록빛으로 보이는 경우가 많고, 붉은색은 주로 사진에서 잘 드러나요.</p>
     <p><b>② 반사 성운은 왜 빛을 내지 않고 파랗게 보일까?</b> 주변 별이 수소를 이온화할 만큼 뜨겁지 않아 성운이 스스로 빛을 내지 못해요. 대신 성운 속 먼지가 별빛을 반사(산란)해서 보여요. 먼지는 붉은빛보다 파란빛을 더 잘 흩뜨려서 파랗게 보여요. 낮 하늘이 파란 것과 <b>비슷한</b> 까닭이에요(엄밀히는 공기 분자에 의한 레일리 산란과 달리, 성간 먼지는 빛의 파장과 크기가 비슷해요). 비추는 별 자체가 파랗거나 흰 B·A형 별인 경우가 많은 것도 한몫해요.</p>
     <p><b>③ 왜 세 성운 모두 주로 나선팔에 있을까?</b> 성운의 재료인 성간 물질(가스와 먼지)이 주로 나선팔에 모여 있기 때문이에요(대표적 설명: 밀도파 이론). 같은 재료라도 가까이에 아주 뜨거운 별이 있으면 방출 성운, 별빛을 반사하면 반사 성운, 먼지가 짙어서 <b>뒤에서 오는 빛을 가리면</b> 암흑 성운으로 보여요. 암흑 성운은 ‘주변에 별이 없어서’가 아니라 ‘뒤의 빛을 가려서’ 검게 보이는 것이고, 말머리성운처럼 밝은 방출 성운 바로 앞에 있는 경우도 많아요.</p></aside>
-</section>
-
-<section class="slide" data-title="심화 · 오리온 대성운 확대하기">
-  <div class="sh"><span class="ph p3">심화</span><h2>오리온 대성운 속으로 — 성운은 왜 빛날까?</h2><span class="pg">297쪽</span></div>
-  <div class="sb">
-    <div class="row" style="gap:18px;align-items:stretch">
-      <div style="width:700px;flex:none">
-        <div id="orV" style="position:relative;width:700px;height:470px;overflow:hidden;border-radius:12px;background:#02040a"></div>
-        <div class="btns" style="margin-top:6px;align-items:center;gap:6px"><button class="pri" id="orP" style="font-size:20px;padding:5px 12px">▶ 확대</button>
-          <button class="orS" data-f="3" style="font-size:18px;padding:5px 10px">오리온자리</button><button class="orS" data-f="0.9" style="font-size:18px;padding:5px 10px">성운 전체</button><button class="orS" data-f="0.08" style="font-size:18px;padding:5px 10px">성운 한가운데</button><button class="orS" data-f="0.024" style="font-size:18px;padding:5px 10px">사다리꼴 성단</button>
-          <input type="range" id="orR" min="0" max="1000" value="0" style="flex:1;min-width:80px"></div>
-      </div>
-      <div class="col" style="flex:1;gap:10px">
-        <div class="q" style="font-size:28px;margin:0">🤔 오리온 대성운은 어떻게 스스로 빛을 낼까? 성운 한가운데로 들어가 보자!</div>
-        <div class="box frag" style="font-size:22px;margin:0">💡 한가운데에 <b class="gold">사다리꼴 성단</b>(트라페지움): 사다리꼴로 모인 4개의 밝은 별을 중심으로, 태어난 지 얼마 안 된 <b>고온의 청백색 별</b>들</div>
-        <div class="box frag" style="font-size:22px;margin:0">☀️ 이 별들의 강한 빛이 성운의 <b>수소 기체를 자극</b> → 기체가 <b class="pink">붉은빛</b>을 냄<br>+ 티끌이 별빛을 반사 → <b class="cyan">청백색</b></div>
-        <div class="box frag" style="font-size:22px;margin:0">✨ 이렇게 스스로 빛을 내는 성운 = <b class="gold">발광 성운</b>(방출 성운) · 은하수를 따라 많이 관측돼요</div>
-        <div class="box frag" style="font-size:20px;margin:0">🔭 <b>스텔라리움 검색</b>: <b class="gold">M42</b> (= NGC 1976) → 성운 한가운데를 확대하면 사다리꼴 성단의 별 4개</div>
-      </div>
-    </div>
-  </div>
-  <aside class="notes" data-time="5분">
-    <ol style="padding-left:18px;margin:0"><li>[▶ 확대]를 누르거나 막대를 밀어 오리온자리 → 칼 부분 → 오리온 대성운 → 성운 한가운데 → 사다리꼴 성단으로 들어가요. 버튼으로 바로 갈 수도 있어요.</li>
-    <li>“성운 한가운데에 무엇이 있을까?”를 묻고 확대 → 별 4개가 보이면 → <kbd>→</kbd>로 설명 공개.</li>
-    <li>사진은 실제 하늘 사진(CDS hips2fits로 받아 저장소에 넣어 둠)이에요. 넓은 곳은 Mellinger·DSS2 가시광선 컬러 사진, 0.3° 안쪽은 성운 중심이 너무 밝아 하얗게 포화되므로 <b>2MASS 적외선(흑백) 사진</b>으로 바꿔 별을 보여 줘요(화면 아래에 표시됨).</li>
-    <li>사다리꼴 성단의 별 A~D 표시는 실제 위치(좌표)로 그린 것이에요.</li></ol>
-    <h4>참고</h4><p>사다리꼴 성단(Trapezium, θ¹ Orionis)은 오리온 대성운 속에서 태어난 젊은 산개 성단의 중심부예요. 가장 밝은 θ¹ Ori C는 표면 온도가 약 4만 K인 무거운 별로, 성운을 빛나게 하는 자외선의 대부분을 내요. 성단 나이는 교과서·자료에 따라 ‘수백만 년 이하’, ‘수십만~100만 년’ 등으로 소개돼요. 오리온 대성운 바로 위(북쪽)의 작은 성운은 M43(NGC 1982)이에요.</p>
-  </aside>
-</section>
-
-<section class="slide" data-title="심화 · 발광 성운은 얼마나 희박할까?">
-  <div class="sh"><span class="ph p3">심화</span><h2>오리온 대성운을 숫자로 보면</h2><span class="pg">297쪽</span></div>
-  <div class="sb">
-    <div class="row" style="gap:14px">
-      <div class="box" style="flex:1;margin:0;font-size:26px">📏 <b>거리</b> 약 <b class="gold">1,600광년</b><br><span class="sm muted">(최근 측정 약 1,300~1,400광년)</span></div>
-      <div class="box frag" style="flex:1;margin:0;font-size:26px">⭕ <b>지름</b> 약 <b class="gold">30광년</b><br><span class="sm muted">빛이 가로지르는 데 30년! (거리 1,600광년 기준)</span></div>
-      <div class="box frag" style="flex:1.2;margin:0;font-size:26px">⚖️ <b>질량비</b> 기체(수소 등) : 티끌 = <b class="gold">99 : 1</b>
-        <div id="orMass" style="display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin-top:6px"></div></div>
-    </div>
-    <div class="q" style="font-size:30px;margin:16px 0 10px">🤔 성운은 구름처럼 보이지만, 1cm³ 안에 원자가 몇 개나 있을까? (교실 공기는 약 10<sup>19</sup>개)</div>
-    <div class="row" style="gap:14px;align-items:stretch">
-      <div class="box frag" style="flex:1;margin:0;font-size:24px">🌬️ <b>지표 부근 공기</b> 1cm³<br><b class="cyan" style="font-size:30px">약 10<sup>19</sup>개</b><br><span class="sm">= 10,000,000,000,000,000,000개</span>
-        <div style="height:22px;background:linear-gradient(90deg,#6ecbff,#6ecbffaa);border-radius:6px;margin-top:6px"></div><div class="sm muted">1 다음에 0이 19개</div></div>
-      <div class="box frag" style="flex:1;margin:0;font-size:24px">☁️ <b>오리온 대성운</b> 1cm³<br><b class="pink" style="font-size:30px">수소 원자 약 100개</b><br><span class="sm">= 10<sup>2</sup>개</span>
-        <div style="height:22px;margin-top:6px"><div style="width:2px;height:22px;background:#ff8fb0"></div></div><div class="sm muted">1 다음에 0이 2개 · 같은 축척이면 막대가 거의 안 보여요</div></div>
-      <div class="box frag" style="flex:1;margin:0;font-size:24px">💡 공기가 성운보다 약 <b class="gold" style="font-size:30px">10<sup>17</sup>배</b>(10경 배) 빽빽!<br>성운은 지구의 실험실에서 만드는 아주 좋은 진공보다도 희박해요. 그래도 크기가 <b>수십 광년</b>이나 되어 엄청난 양의 기체가 모여 빛나요.</div>
-    </div>
-  </div>
-  <aside class="notes" data-time="4분">
-    <p>교과서(참고 도서) 수치를 그대로 쓰고, 최근 측정값은 괄호로만 보여 줘요. 오리온 대성운까지의 거리는 최근 전파 관측(VLBA 연주시차)으로 약 1,340광년(약 410 pc)이 많이 쓰이고, 이 거리로 계산하면 지름은 약 24광년이에요. 성운 밀도는 곳마다 달라서(가장자리 수십 개 ~ 중심부 수천 개 이상) 1cm³당 약 100개는 ‘대략적인 대푯값’이에요.</p>
-    <p class="say">“구름처럼 보이는데 공기보다 10경 배나 묽다면, 왜 우리 눈에 보일까요?” → 크기가 어마어마해서(빛이 30년 걸려 가로지름) 빛을 내는 기체의 총량이 많기 때문.</p>
-    <p>질량비 99:1 그림은 100칸 중 기체 99칸(파랑), 티끌 1칸(갈색). 티끌은 양이 적어도 빛을 가리고 반사하는 데 큰 역할을 해요 → 반사 성운·암흑 성운과 연결.</p>
-  </aside>
 </section>
 
 <section class="slide" data-title="사고력 · 성단과 성운의 분포">
