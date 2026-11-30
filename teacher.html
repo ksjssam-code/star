@@ -139,6 +139,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padd
 .pgal .gtag{position:absolute;top:9px;left:9px;font-size:24px;font-weight:900;min-width:38px;height:38px;border-radius:19px;display:none;align-items:center;justify-content:center;color:#06122a}
 .pgal .ty{font-size:19px;font-weight:900;color:var(--gold);margin:0 2px;visibility:hidden}.pgal.rev .ty{visibility:visible}
 .pgal .pc.bad{outline:4px solid #ff7a90}
+table.tcat td{font-size:22px;padding:7px 10px;line-height:1.3}table.tcat th{font-size:19px}table.tcat td:nth-child(2){white-space:nowrap}
 .tgal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .tgal .gc{background:#040812;border:2px solid var(--line);border-radius:12px;padding:6px}
 .tgal canvas{width:100%;border:0}
@@ -1257,22 +1258,17 @@ const TEACHER_HASH='1fa58357';
   <aside class="notes" data-time="2분"><p>정의는 짧게 소개하고, 다음 탐구(스텔라리움 관측 퀘스트)에서 학생들이 직접 천체를 관찰하며 종류를 찾게 합니다.</p></aside>
 </section>
 
-<section class="slide" data-title="탐구 · 스텔라리움 관측 퀘스트">
-  <div class="sh"><span class="ph p2">탐구</span><h2>스텔라리움 관측 퀘스트</h2><span class="pg">296쪽</span></div>
-  <div class="sb row" style="gap:20px">
-    <div class="col">
-      <div class="box" style="font-size:27px">🔭 <b class="gold">관측 퀘스트</b>: 수수께끼 카드 → 스텔라리움에서 검색·확대 → 관측 메모 + 관찰 질문 → 판정</div>
-      <div class="box" style="font-size:27px">🗂️ <b class="gold">천체 카드첩</b>: 얻은 카드가 종류별로 모임 (??? 칸이 하나씩 열림)</div>
-      <div class="box" style="font-size:27px">📓 <b class="gold">과학자 노트</b>: 카드 5장이면 열림 → 내 관찰과 과학자들의 분류 비교</div>
-      <div class="box" style="font-size:27px">👥 <b class="gold">모둠</b>: 모둠 번호·모둠원 입력 → 카드를 나눠 맡아 관찰 → <b>제출</b> → <b>모둠 자료 가져오기</b></div>
-      <p class="sm muted">🎯 목표: 모둠이 함께 카드 5장 이상, 5가지 종류 모두 · 남쪽 하늘 천체는 <b>지형·대기 끄기</b></p>
-    </div>
-    <div style="width:520px"><table class="tsm" style="font-size:21px"><tr><th>종류</th><th>검색어</th></tr>
-      <tr><td>산개 성단</td><td>M44 · M45 · NGC 4755</td></tr><tr><td>구상 성단</td><td>M13 · NGC 5139 · NGC 104</td></tr>
-      <tr><td>방출 성운</td><td>M42 · NGC 2237 · NGC 6888</td></tr><tr><td>반사 성운</td><td>NGC 7023 · NGC 1973</td></tr><tr><td>암흑 성운</td><td>B 33 · Coalsack</td></tr>
-      <tr><td>보너스</td><td>날짜 7월·1월 밤 10시 비교</td></tr></table></div>
+<section class="slide" data-title="탐구 · 천체의 목록 번호 · 관측 퀘스트">
+  <div class="sh"><span class="ph p2">탐구</span><h2>천체의 ‘학번’ — 목록 번호</h2><span class="pg">296쪽</span></div>
+  <div class="sb">
+    <div class="box" style="font-size:34px;line-height:1.35">🤔 혜성을 찾던 프랑스 천문학자 메시에는 왜 혜성이 <b class="gold">아닌</b> 천체들의 목록을 만들었을까?</div>
+    <div class="box frag" style="font-size:27px">💡 망원경으로 보면 혜성처럼 <b>희뿌연 천체</b>가 많아서 헷갈렸어요 → “이건 혜성이 아님” 목록 = <b class="gold">메시에 목록 (M)</b></div>
+    <div class="box frag" style="font-size:27px">🔎 그런데 벌집 성단은 스텔라리움에서 <b>M44</b>로도, <b>NGC 2632</b>로도 찾을 수 있어요. 왜 번호가 두 개일까?</div>
+    <div class="box frag" style="font-size:27px">💡 여러 천문학자가 시대마다 <b>각자 목록</b>을 만들었고, 한 천체가 여러 목록에 실렸기 때문 → 목록 번호는 천체의 <b class="gold">‘학번’</b> 같은 것!</div>
   </div>
   <aside class="notes" data-time="15분">
+    <h4>도입 발문</h4><ol style="padding-left:18px;margin:0"><li>첫 질문만 띄우고 예상을 받아요. (혜성을 찾는 데 방해가 됐다 → 헷갈리지 않으려고)</li><li>다음 → 답 공개 → “벌집 성단은 왜 번호가 두 개?” 질문 → 표 공개로 목록마다 만든 사람과 까닭을 소개해요.</li><li>목록 번호는 이름이라기보다 ‘학번·주소’ 같은 것이라는 점을 짚고, 관측 퀘스트로 넘어가요.</li></ol>
+
     <h4>진행</h4><ol style="padding-left:18px;margin:0"><li>학생 화면 ④ 우리은하 → ‘5 탐구하기 · 스텔라리움 관측 퀘스트’. 기기 한 대에 스텔라리움(stellarium-web.org)과 별 탐구실을 두 창(또는 두 탭)으로 띄우게 해요.</li>
     <li>카드에는 천체 종류가 적혀 있지 않아요. 학생은 본 대로 “별들이 모였나 / 구름처럼 보이나 → 모양·색”에 답하고, 맞게 관찰하면 카드를 얻어요. 틀리면 다시 볼 곳 힌트가 나오고 몇 번이든 재도전할 수 있어요.</li>
     <li>모둠 활동: 학생마다 모둠 번호와 모둠원 이름을 넣고, 퀘스트 카드를 나눠 맡아요(예: 성단 담당, 성운 담당). 각자 관찰한 뒤 4차시를 <b>제출</b>하고 ‘👥 모둠 자료 가져오기’를 누르면 같은 반·같은 모둠 번호 친구들의 카드와 관측 메모가 내 카드첩·과학자 노트에 들어와요. 친구 카드는 ‘👥 이름’으로 표시되고, ‘나도 직접 관찰하기’로 다시 볼 수 있어요. 늦게 제출한 친구가 있으면 한 번 더 누르면 돼요.</li>
@@ -1280,6 +1276,20 @@ const TEACHER_HASH='1fa58357';
     <h4>주의</h4><ul><li>스텔라리움과 별 탐구실은 연동되지 않아요. 학생이 직접 관찰하고 답을 입력하는 방식이에요.</li><li>확대 사진은 인터넷으로 내려받아 보여 줘요. 교실 와이파이가 느리면 흐릿하게 보일 수 있으니 미리 M44, M13, M42, NGC 1973, B 33을 확인해 보세요.</li>
     <li>교과서의 C 번호(C 100, C 4, C 99)는 스텔라리움에서 잘 안 찾아져서 IC 2944, NGC 7023, Coalsack으로 바꿔 넣었어요.</li><li>M45(좀생이성단)는 별 주변에 푸른 먼지 구름이 보여 반사 성운으로 헷갈릴 수 있어요. 카드에 ‘별들이 모인 모양에 주목’ 안내를 넣었어요.</li></ul>
   </aside>
+</section>
+
+<section class="slide" data-title="탐구 · 천체 목록 한눈에">
+  <div class="sh"><span class="ph p3">발견</span><h2>누가, 왜 천체 목록을 만들었을까?</h2><span class="pg">296쪽</span></div>
+  <div class="sb">
+    <table class="tsm tcat" style="margin-top:4px"><tr><th>기호</th><th>목록</th><th>누가 · 언제</th><th>왜 만들었나</th><th>관측 퀘스트에서</th></tr>
+      <tr><td><b class="gold">M</b></td><td>메시에 목록</td><td>샤를 메시에 (프랑스) · 1700년대 후반</td><td>혜성과 헷갈리는 희뿌연 천체를 피하려고 · 약 110개</td><td>M44 · M45 · M13 · M42</td></tr>
+      <tr><td><b class="gold">NGC</b></td><td>신 일반 목록</td><td>J. L. E. 드레이어 · 1888년</td><td>허셜 가족 등이 관측한 성단·성운·은하를 모두 모아 정리 · 약 7800개</td><td>NGC 4755 · 5139 · 104 · 2237 · 6888 · 7023 · 1973</td></tr>
+      <tr><td><b class="gold">IC</b></td><td>색인 목록</td><td>드레이어 · 1890~1900년대</td><td>그 뒤 새로 발견된 천체를 NGC에 덧붙인 보충판</td><td>IC 2944 (달리는 닭 성운)</td></tr>
+      <tr><td><b class="gold">C</b></td><td>콜드웰 목록</td><td>패트릭 무어 (영국) · 1995년</td><td>메시에 목록에 빠진 볼 만한 천체 109개를 모은 아마추어 관측자용 목록 (무어의 본래 성 ‘콜드웰’)</td><td>교과서의 C 99 = 석탄 포대</td></tr>
+      <tr><td><b class="gold">B</b></td><td>바너드 목록</td><td>E. E. 바너드 (미국) · 1900년대 초</td><td>사진으로 찾은 암흑 성운 목록</td><td>B 33 (말머리성운)</td></tr></table>
+    <p class="frag" style="font-size:25px;margin:12px 0 0">👉 벌집 성단 = M44 = NGC 2632. 이제 이 번호로 스텔라리움에서 천체를 찾아봐요!</p>
+  </div>
+  <aside class="notes" data-time="3분"><p>목록마다 만든 사람과 까닭을 짧게 소개해요. 마지막 줄의 ‘관측 퀘스트에서’ 칸은 학생들이 스텔라리움 검색창에 넣을 번호예요. 교과서의 C 번호는 스텔라리움에서 잘 검색되지 않아 퀘스트에는 NGC·IC·Coalsack을 넣었어요.</p></aside>
 </section>
 
 <section class="slide" data-title="탐구 · 관측한 천체 사진 분류하기">
