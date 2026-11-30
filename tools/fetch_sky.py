@@ -10,7 +10,7 @@ for k,ra,de,fov,h in [('m44',130.10,19.67,1.4,D),('m45',56.75,24.12,2.0,D),('n47
     J.append((k,dict(hips=h,width=600,height=600,fov=fov,ra=ra,dec=de)))
 # 오리온 대성운 확대 (사다리꼴 성단 중심)
 K='CDS/P/2MASS/K';KX={'stretch':'asinh','min_cut':'0.5%','max_cut':'99.9%'}
-for i,(fov,h) in enumerate([(14,M),(3.2,M),(1.0,D),(0.3,K),(0.1,K),(0.035,K)]):
+for i,(fov,h) in enumerate([(14,M),(3.2,D),(1.0,D),(0.3,K),(0.1,K),(0.035,K)]):
     J.append((f'orion{i}',dict(hips=h,width=1400,height=940,fov=fov,ra=83.81840,dec=-5.38753,**(KX if h==K else {}))))
 bad=[]
 for name,p in J:

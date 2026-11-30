@@ -1713,8 +1713,7 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
  /* 실제 하늘 사진 (DSS2 컬러 / 넓은 곳은 Mellinger 사진, CDS hips2fits): [적경°, 적위°, 시야°, 서베이] */
  const PH={m44:[130.10,19.67,1.4],m45:[56.75,24.12,2.0],n4755:[193.40,-60.37,0.35],m13:[250.42,36.46,0.35],n5139:[201.70,-47.48,0.8],n104:[6.02,-72.08,0.7],
   m42:[83.82,-5.39,0.9],n2237:[97.98,4.94,1.7],n6888:[303.03,38.35,0.5],n7023:[315.40,68.17,0.45],n1973:[83.80,-4.78,0.4],b33:[85.25,-2.46,0.35],coal:[192.7,-62.5,10,'M']};
- const photo=(id,w,h)=>{const p=PH[id];if(!p)return'';const hips=p[3]==='M'?'CDS/P/Mellinger/color':'CDS/P/DSS2/color';
-  return 'https://alasky.cds.unistra.fr/hips-image-services/hips2fits?'+new URLSearchParams({hips,width:w,height:h,fov:p[2],projection:'TAN',coordsys:'icrs',ra:p[0],dec:p[1],format:'jpg'});};
+ const photo=(id,w,h)=>PH[id]?'img/sky/'+id+'.jpg':'';
  const PCR='실제 하늘 사진: DSS2 · Mellinger (CDS hips2fits)';
  const MW={id:'mw',name:'은하수 시간 여행',con:'궁수자리 · 오리온자리',r:'7월 밤과 1월 밤, 은하수를 비교하라'};
  const SK=()=>key()+'_quest';let st={cards:{},tries:{},mw:null,g:{},gmw:[]};
@@ -1799,7 +1798,7 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
  function showCard(q,fresh){const c=st.cards[q.id],gs=st.g[q.id]||[];
   const gm=gs.map(x=>`<div class="tlcard">👥 <b>${esc(x.by)}의 관측 메모</b> ${esc(x.memo)}<br><span class="small muted">관찰 ${x.secs}초 · 시도 ${x.t||1}회</span></div>`).join('');
   pn.innerHTML=`<div class="qp-h"><div><span class="qc-code">${esc(q.code)}</span><h3>${fresh?'🎉 카드 획득!':c?'🗂️ 내 카드':'👥 모둠 카드'} ${esc(q.name)}</h3></div><button class="qx">✕</button></div>
-   <div class="qphoto"><img src="${photo(q.id,700,420)}" alt="${esc(q.name)} 실제 사진" onerror="this.parentNode.innerHTML='<div class=&quot;small muted&quot; style=&quot;padding:30px;text-align:center&quot;>사진을 불러오지 못했어요 (인터넷 연결 확인)</div>'"><span>📷 실제 사진 · ${esc(q.name)}</span></div>
+   <div class="qphoto"><img src="${photo(q.id,700,420)}" alt="${esc(q.name)} 실제 사진" onerror="this.parentNode.innerHTML='<div class=&quot;small muted&quot; style=&quot;padding:30px;text-align:center&quot;>사진을 불러오지 못했어요</div>'"><span>📷 실제 사진 · ${esc(q.name)}</span></div>
    <p class="small muted" style="margin:4px 0 8px">${PCR}</p>
    <details style="margin:0 0 8px"><summary class="small" style="cursor:pointer">🎨 이해를 돕는 모형 그림 보기</summary><canvas data-w="560" data-h="240" id="qBig"></canvas></details>
    <div class="concept"><b style="color:#ffd166;font-size:20px">${KN[q.k]}</b><br>${KD[q.k]}</div>
