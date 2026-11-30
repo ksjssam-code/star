@@ -199,6 +199,8 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 .slide16 .k{color:#ffd166;font-size:18px;font-weight:800;letter-spacing:1px}.slide16 h1{font-size:44px;margin:8px 0 16px;line-height:1.25}.slide16 p,.slide16 li{font-size:24px;line-height:1.6}.slide16 .n{opacity:.6;font-size:15px;margin-top:auto}
 .slide16 [contenteditable]:focus{background:#ffffff22;outline:none}.slide16 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:20px}
 @media print{body *{visibility:hidden}#presOv,#presOv *{visibility:visible}#presOv{position:absolute;inset:0;background:#fff;display:block}#presBar{display:none}#presBody{padding:0;overflow:visible}.paper,.slide16{box-shadow:none}.slide16{break-after:page;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.qphoto{position:relative;border-radius:12px;overflow:hidden;background:#03050d;min-height:120px}.qphoto img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover}.qphoto span{position:absolute;left:8px;bottom:8px;background:#000a;color:#fff;font-size:13px;padding:3px 8px;border-radius:8px}
+.dexph{display:block;width:150px;height:90px;object-fit:cover;border-radius:8px;background:#03050d}
 </style>
 </head>
 <body>
@@ -714,32 +716,6 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   </div>
 
   <div class="step">
-    <h2><span class="badge b2">6 분류하기</span> 우리은하를 구성하는 천체 관측하기 (296쪽)</h2>
-    <p class="small muted">우리은하에는 별 말고도 여러 천체가 있어요. 아래 10개 천체(그림 모형)를 관찰하고, <b>비슷한 것끼리 5개 무리(ㄱ~ㅁ)</b>로 나눠 보기. 실제 사진은 천체 관측 프로그램(예: 스텔라리움)에서 이름을 검색해 확인하기.</p>
-    <div class="ogal" id="objGal"></div>
-    <div class="btns"><button class="pri" id="objChk">무리 확인</button><button id="objReset">다시</button></div>
-    <div class="msg" id="objMsg" data-f="활동-천체 무리 짓기 결과"></div>
-    <div class="q c">내가 나눈 기준은? 각 무리에 어울리는 이름을 붙여 보자.</div>
-    <textarea data-f="분류 기준과 무리 이름" placeholder="예: 별이 하나하나 보이는가 / 구름처럼 보이는가 → 다시 모양·색으로 나눔 …" style="min-height:90px"></textarea>
-    <table class="intab"><thead><tr><th>구분</th><th>천체 이름</th><th>관측된 천체의 공통된 특징</th><th>천체의 종류</th></tr></thead>
-      <tbody id="objTb" data-f="관측 기록표(구분/이름/특징/종류)">
-        <tr><td>별 무리 ①</td><td><input maxlength="30"></td><td><input maxlength="40"></td><td><input maxlength="10"></td></tr>
-        <tr><td>별 무리 ②</td><td><input maxlength="30"></td><td><input maxlength="40"></td><td><input maxlength="10"></td></tr>
-        <tr><td>구름 ①</td><td><input maxlength="30"></td><td><input maxlength="40"></td><td><input maxlength="10"></td></tr>
-        <tr><td>구름 ②</td><td><input maxlength="30"></td><td><input maxlength="40"></td><td><input maxlength="10"></td></tr>
-        <tr><td>구름 ③</td><td><input maxlength="30"></td><td><input maxlength="40"></td><td><input maxlength="10"></td></tr>
-      </tbody></table>
-    <div class="q g">① 성단과 성운의 차이점은?</div>
-    <textarea data-f="정리-성단과 성운의 차이" placeholder="내 생각"></textarea>
-    <div class="btns"><button class="rv" data-t="r44">정리 확인</button></div>
-    <div class="reveal" id="r44"><b>성단</b>: 많은 별이 좁은 공간에 모여 집단을 이룬 천체 · <b>성운</b>: 성간 물질(기체와 먼지)이 모여 구름처럼 보이는 천체</div>
-    <div class="q g">② 두 종류의 성단은 각각 어떤 특징이 있나?</div>
-    <textarea data-f="정리-두 종류의 성단 비교" placeholder="별의 수, 모양, 색"></textarea>
-    <div class="btns"><button class="rv" data-t="r45">정리 확인</button></div>
-    <div class="reveal" id="r45"><b>산개 성단</b>: 수십~수만 개 별이 일정한 모양 없이 모임, 주로 파란색(젊은) 별 · <b>구상 성단</b>: 수만~수십만 개 별이 공 모양으로 빽빽하게 모임, 주로 붉은색(늙은) 별</div>
-  </div>
-
-  <div class="step">
     <h2><span class="badge b3">사고력</span> 성단과 성운은 우리은하 어디에 있을까?</h2>
     <div class="grid2"><div><canvas id="gMapT" data-w="520" data-h="400"></canvas></div><div><canvas id="gMapS" data-w="520" data-h="240"></canvas>
       <div class="btns"><button class="gMap" data-k="oc" style="color:#6ad1ff">● 산개 성단</button><button class="gMap" data-k="gc" style="color:#ffd166">○ 구상 성단</button><button class="gMap" data-k="neb" style="color:#ff5a8c">● 성운</button></div>
@@ -751,7 +727,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">7 개념 확인 · 형성평가</span> 우리은하</h2>
+    <h2><span class="badge b4">6 개념 확인 · 형성평가</span> 우리은하</h2>
     <div class="concept"><ul>
       <li><b>은하</b>: 수천억 개의 별, 성단, 성운 등으로 이루어진 천체 집단 · <b>우리은하</b>: 태양계가 속한 은하</li>
       <li>위에서 보면 중심부에 <b>막대 구조</b>, 그 끝에 소용돌이 모양의 <b>나선팔</b> · 옆에서 보면 중심부가 <b>볼록한 원반</b> 모양</li>
@@ -1713,6 +1689,12 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
   {id:'n1973',k:'refl',name:'런닝맨 성운',code:'NGC 1973',alt:'Running Man',con:'오리온자리',r:'오리온 대성운 바로 위를 달리는 사람',f:'어두운 먼지 줄무늬가 달리는 사람 모양을 만들어요. 바로 아래 붉은 오리온 대성운과 색을 비교해 보세요.',s:61,tip:'바로 아래의 크고 붉은 성운(M42)이 아니라, <b>그 위쪽 작은 성운</b>을 보세요.'},
   {id:'b33',k:'dark',name:'말머리성운',code:'B 33',alt:'Horsehead Nebula',con:'오리온자리',r:'붉은 커튼 앞에 선 검은 말의 그림자',f:'뒤쪽 붉은 방출 성운의 빛을 짙은 먼지 구름이 가려 말 머리 모양 그림자로 보여요.',s:62,o:{shape:'horse'}},
   {id:'coal',k:'dark',name:'석탄 포대',code:'Coalsack',alt:'',con:'남십자자리',south:1,r:'남십자성 옆, 은하수에 뚫린 석탄 자루',f:'약 600광년 떨어진 먼지 구름이에요. 남반구에서는 맨눈으로도 은하수에 구멍이 난 것처럼 보여요.',s:63}];
+ /* 실제 하늘 사진 (DSS2 컬러 / 넓은 곳은 Mellinger 사진, CDS hips2fits): [적경°, 적위°, 시야°, 서베이] */
+ const PH={m44:[130.10,19.67,1.4],m45:[56.75,24.12,2.0],n4755:[193.40,-60.37,0.35],m13:[250.42,36.46,0.35],n5139:[201.70,-47.48,0.8],n104:[6.02,-72.08,0.7],
+  m42:[83.82,-5.39,0.9],n2237:[97.98,4.94,1.7],n6888:[303.03,38.35,0.5],n7023:[315.40,68.17,0.45],n1973:[83.80,-4.78,0.4],b33:[85.25,-2.46,0.35],coal:[192.7,-62.5,10,'M']};
+ const photo=(id,w,h)=>{const p=PH[id];if(!p)return'';const hips=p[3]==='M'?'CDS/P/Mellinger/color':'CDS/P/DSS2/color';
+  return 'https://alasky.cds.unistra.fr/hips-image-services/hips2fits?'+new URLSearchParams({hips,width:w,height:h,fov:p[2],projection:'TAN',coordsys:'icrs',ra:p[0],dec:p[1],format:'jpg'});};
+ const PCR='실제 하늘 사진: DSS2 · Mellinger (CDS hips2fits)';
  const MW={id:'mw',name:'은하수 시간 여행',con:'궁수자리 · 오리온자리',r:'7월 밤과 1월 밤, 은하수를 비교하라'};
  const SK=()=>key()+'_quest';let st={cards:{},tries:{},mw:null,g:{},gmw:[]};
  const load=()=>{try{st=Object.assign({cards:{},tries:{},mw:null,g:{},gmw:[]},JSON.parse(localStorage.getItem(SK())||'{}'));}catch(e){st={cards:{},tries:{},mw:null,g:{},gmw:[]};}};
@@ -1796,7 +1778,9 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
  function showCard(q,fresh){const c=st.cards[q.id],gs=st.g[q.id]||[];
   const gm=gs.map(x=>`<div class="tlcard">👥 <b>${esc(x.by)}의 관측 메모</b> ${esc(x.memo)}<br><span class="small muted">관찰 ${x.secs}초 · 시도 ${x.t||1}회</span></div>`).join('');
   pn.innerHTML=`<div class="qp-h"><div><span class="qc-code">${esc(q.code)}</span><h3>${fresh?'🎉 카드 획득!':c?'🗂️ 내 카드':'👥 모둠 카드'} ${esc(q.name)}</h3></div><button class="qx">✕</button></div>
-   <canvas data-w="560" data-h="240" id="qBig"></canvas><p class="small muted" style="margin:4px 0 8px">그림은 이해를 돕는 모형 · 실제 모습은 스텔라리움에서</p>
+   <div class="qphoto"><img src="${photo(q.id,700,420)}" alt="${esc(q.name)} 실제 사진" onerror="this.parentNode.innerHTML='<div class=&quot;small muted&quot; style=&quot;padding:30px;text-align:center&quot;>사진을 불러오지 못했어요 (인터넷 연결 확인)</div>'"><span>📷 실제 사진 · ${esc(q.name)}</span></div>
+   <p class="small muted" style="margin:4px 0 8px">${PCR}</p>
+   <details style="margin:0 0 8px"><summary class="small" style="cursor:pointer">🎨 이해를 돕는 모형 그림 보기</summary><canvas data-w="560" data-h="240" id="qBig"></canvas></details>
    <div class="concept"><b style="color:#ffd166;font-size:20px">${KN[q.k]}</b><br>${KD[q.k]}</div>
    ${c?`<div class="tlcard">📝 <b>내 관측 메모</b> ${esc(c.memo)}<br><span class="small muted">관찰 ${c.secs}초 · 시도 ${st.tries[q.id]||1}회</span></div>`:''}${gm}
    <div class="tlcard">💡 <b>알고 있었나요?</b> ${q.f}</div>
@@ -1820,8 +1804,8 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
    r.style.color=ok?'#63e6a3':'#ff7a90';r.innerHTML=ok?'🎉 보너스 카드 획득! 7월 한밤중에는 밤하늘이 별이 많은 은하 중심(궁수자리) 쪽을 향해서 은하수가 두껍고 밝게 보여요.':'🔁 다시 비교해 보세요. 두 날짜의 은하수 폭과 밝기를 나란히 놓고 보고, 2 탐구하기의 지구 공전 모형도 다시 돌려 보세요.';};}
  /* ---------- 카드첩 ---------- */
  function drawDex(){const box=$('#qp-dex');const K=['open','glob','emis','refl','dark'];
-  box.innerHTML=`<p class="small muted" style="margin:0 0 10px">카드를 얻으면 그 천체의 종류 칸이 열려요. 같은 종류 카드끼리 모아 공통점을 찾아보세요.</p>`+K.map(k=>{const got=Q.filter(q=>q.k===k&&has(q.id));
-   return `<div class="dexrow${got.length?' open':''}"><div class="dexk">${got.length?`<b>${KN[k]}</b><span>${KD[k]}</span>`:'<b>??? </b><span>이 종류의 카드를 얻으면 이름이 밝혀져요</span>'}</div><div class="dexc">${got.map(q=>`<button class="dexcard" data-id="${q.id}"><canvas data-w="150" data-h="90"></canvas><span>${esc(q.name)}</span>${gOnly(q.id)?`<span class="small" style="color:#9ba6d4">👥 ${esc(gWho(q.id))}</span>`:''}</button>`).join('')||'<span class="muted small">비어 있음</span>'}</div></div>`;}).join('')+
+  box.innerHTML=`<p class="small muted" style="margin:0 0 10px">카드를 얻으면 그 천체의 종류 칸이 열리고 <b>실제 하늘 사진</b>이 들어와요. 카드를 누르면 크게 볼 수 있어요. 같은 종류 카드끼리 모아 공통점을 찾아보세요.</p>`+K.map(k=>{const got=Q.filter(q=>q.k===k&&has(q.id));
+   return `<div class="dexrow${got.length?' open':''}"><div class="dexk">${got.length?`<b>${KN[k]}</b><span>${KD[k]}</span>`:'<b>??? </b><span>이 종류의 카드를 얻으면 이름이 밝혀져요</span>'}</div><div class="dexc">${got.map(q=>`<button class="dexcard" data-id="${q.id}"><img class="dexph" loading="lazy" src="${photo(q.id,300,180)}" alt="${esc(q.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display=''"><canvas data-w="150" data-h="90" style="display:none"></canvas><span>${esc(q.name)}</span>${gOnly(q.id)?`<span class="small" style="color:#9ba6d4">👥 ${esc(gWho(q.id))}</span>`:''}</button>`).join('')||'<span class="muted small">비어 있음</span>'}</div></div>`;}).join('')+
    `<div class="dexrow${mwOk()?' open':''}"><div class="dexk"><b>⭐ 보너스</b><span>은하수 시간 여행</span></div><div class="dexc">${mwOk()?'<span class="chip ok">✔ 성공</span>':'<span class="muted small">아직</span>'}</div></div>`;
   $$('.dexcard',box).forEach(b=>{const q=Q.find(z=>z.id===b.dataset.id);U.drawObject(U.setup(b.querySelector('canvas')),q.k,q.s,q.o);b.onclick=()=>{cur=q;showCard(q,false);};});}
  /* ---------- 과학자 노트 (카드 5장 이상이면 열림) ---------- */
