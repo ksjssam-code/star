@@ -2644,18 +2644,27 @@ document.addEventListener('click',e=>{const td=e.target.closest('td.clk');if(td)
  (function(){const V=document.getElementById('orV');if(!V)return;const RA=83.81840,DE=-5.38753,W=700,H=470;
   const L=[[14,'CDS/P/Mellinger/color','가시광선 사진 (Mellinger)'],[3.2,'CDS/P/Mellinger/color','가시광선 사진 (Mellinger)'],[1.0,'CDS/P/DSS2/color','가시광선 사진 (DSS2)'],[0.3,'CDS/P/DSS2/color','가시광선 사진 (DSS2)'],[0.1,'CDS/P/2MASS/color','적외선 사진 (2MASS) — 너무 밝아 하얗게 타는 중심부를 적외선으로'],[0.035,'CDS/P/2MASS/color','적외선 사진 (2MASS) — 너무 밝아 하얗게 타는 중심부를 적외선으로']];
   const FMAX=14,FMIN=0.012;let f=FMAX,play=0;
-  const url=(fov,h)=>'https://alasky.cds.unistra.fr/hips-image-services/hips2fits?'+new URLSearchParams({hips:h,width:W*2,height:H*2,fov,projection:'TAN',coordsys:'icrs',ra:RA,dec:DE,format:'jpg'});
+  const url=(fov,h)=>'https://alasky.cds.unistra.fr/hips-image-services/hips2fits?'+new URLSearchParams({hips:h,width:W,height:H,fov,projection:'TAN',coordsys:'icrs',ra:RA,dec:DE,format:'jpg'});
   const imgs=L.map((l,i)=>{const im=document.createElement('img');im.style.cssText='position:absolute;left:0;top:0;width:700px;height:470px;transform-origin:350px 235px;opacity:0;will-change:transform';im.dataset.ok='0';im.onload=()=>{im.dataset.ok='1';draw();};im.onerror=()=>{im.dataset.ok='-1';draw();};V.appendChild(im);return im;});
   const cv=document.createElement('canvas');cv.dataset.w=W;cv.dataset.h=H;cv.style.cssText='position:absolute;left:0;top:0;width:700px;height:470px;pointer-events:none';V.appendChild(cv);
-  let C=null,loaded=false;const S=[['A',8.9,0.8],['B',4.3,8.3],['C',-0.7,-7.7],['D',-12.5,-1.5]];
-  function load(){if(loaded)return;loaded=true;imgs.forEach((im,i)=>{im.src=url(L[i][0],L[i][1]);});C=window.U2?window.U2.setup(cv):null;draw();}
+  let C=null,loaded=false,t0=0,nb=null;const S=[['A',8.9,0.8],['B',4.3,8.3],['C',-0.7,-7.7],['D',-12.5,-1.5]];
+  function load(){if(loaded)return;loaded=true;t0=performance.now();C=window.U2?window.U2.setup(cv):null;
+   let k=0;const next=()=>{if(k>=imgs.length)return;const im=imgs[k],i=k++;const done=()=>{next();};im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true});im.src=url(L[i][0],L[i][1]);};next();next();
+   setTimeout(draw,8000);setTimeout(draw,16000);draw();}
   function tx(x,t,X,Y,c,sz,al){x.font='800 '+sz+'px '+getComputedStyle(document.body).fontFamily;x.textAlign=al||'left';x.textBaseline='middle';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.8)';x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y);}
   function draw(){let cap='';let any=false;
    imgs.forEach((im,i)=>{const F=L[i][0];const sc=F/f;im.style.transform='scale('+sc+')';let op=0;
     if(im.dataset.ok==='1'){if(i===0)op=1;else op=Math.max(0,Math.min(1,(F-f)/(F*0.25)));}
     im.style.opacity=op;if(op>0.5){cap=L[i][2];any=true;}});
    if(!C)return;const x=C.x;x.clearRect(0,0,W,H);const pxd=W/f;// px per degree
-   if(!any){x.fillStyle='#9ba6d4';x.font='600 18px sans-serif';x.textAlign='center';x.fillText(loaded?'사진을 불러오는 중… (인터넷 연결 필요)':'',W/2,H/2);}
+   if(!any&&window.U2){/* 사진이 없을 때: 모형 그림으로 대신 보여 주기 */
+    if(!nb){nb=document.createElement('canvas');nb.dataset.w=360;nb.dataset.h=360;const S=window.U2.setup(nb);window.U2.drawObject(S,'emis',23);const q=S.x;q.globalCompositeOperation='destination-in';const g=q.createRadialGradient(180,180,40,180,180,180);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,360,360);}
+    const R=1.1*pxd;x.save();x.globalAlpha=Math.min(1,R/40);if(R<W*3)x.drawImage(nb,W/2-R/2,H/2-R/2,R,R);else{const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.8);g.addColorStop(0,'rgba(255,150,170,.55)');g.addColorStop(1,'rgba(200,60,90,.35)');x.fillStyle=g;x.fillRect(0,0,W,H);}x.restore();
+    const rb=window.U2.rng(5);for(let i=0;i<120;i++){x.fillStyle=`rgba(220,230,255,${rb()*.6})`;x.fillRect(rb()*W,rb()*H,1.4,1.4);}
+    if(f<0.12){S.forEach((s,j)=>{const X=W/2+s[1]/3600*pxd,Y=H/2-s[2]/3600*pxd;window.U2.glow(x,X,Y,j===2?9:6,'200,220,255',1);});}
+    const late=performance.now()-t0>12000||imgs.every(im=>im.dataset.ok==='-1');
+    x.fillStyle='rgba(5,9,19,.75)';x.fillRect(W/2-250,H-86,500,30);x.fillStyle='#ffd166';x.font='700 16px '+getComputedStyle(document.body).fontFamily;x.textAlign='center';x.textBaseline='middle';
+    x.fillText(late?'실제 사진 서버(CDS)에 연결되지 않아 모형 그림으로 보여 줘요':'실제 사진을 불러오는 중… (모형 그림 먼저)',W/2,H-71);}
    const ly=1344/57.2958;// 1° ≈ 23.5광년 (거리 약 1,340광년)
    let st='';
    if(f>5){st='오리온자리 — 세 별(허리띠) 아래 ‘칼’ 부분';const cx=W/2,cy=H/2;x.strokeStyle='#ffd166';x.lineWidth=2;x.beginPath();x.arc(cx,cy,Math.max(10,0.9*pxd/2),0,7);x.stroke();tx(x,'오리온 대성운 M42',cx+Math.max(10,0.9*pxd/2)+8,cy,'#ffd166',18);}
