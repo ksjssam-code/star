@@ -1248,14 +1248,26 @@ const TEACHER_HASH='1fa58357';
 <section class="slide" data-title="발문 · 우리은하에는 무엇이 있을까?">
   <div class="sh"><span class="ph p1">발문</span><h2>우리은하는 어떤 천체로 이루어져 있을까?</h2><span class="pg">296쪽</span></div>
   <div class="sb">
-    <div class="q">은하수를 망원경으로 자세히 보면<br>별 말고 또 무엇이 보일까?</div>
-    <div class="concept frag"><b>성간 물질</b>: 별과 별 사이 공간에 희박하게 퍼져 있는 <b>기체와 먼지</b></div>
-    <div class="row frag" style="gap:18px">
-      <div class="col box">⭐ 많은 별이 좁은 공간에 모여 집단을 이룬 천체 → <b class="gold">성단</b></div>
-      <div class="col box">☁️ 성간 물질이 모여 구름처럼 보이는 천체 → <b class="gold">성운</b></div>
+    <div class="q" style="font-size:34px;margin-bottom:10px">은하수를 망원경으로 자세히 보면 별 말고 또 무엇이 보일까?</div>
+    <div class="row" style="gap:12px">
+      <div class="concept frag" style="flex:1.2;margin:0;font-size:23px"><b>성간 물질</b>: 별과 별 사이 공간에 희박하게 퍼져 있는 <b>기체와 먼지</b></div>
+      <div class="box frag" style="flex:1;margin:0;font-size:23px">⭐ 많은 별이 좁은 공간에 모여 집단을 이룬 천체 → <b class="gold">성단</b></div>
+      <div class="box frag" style="flex:1;margin:0;font-size:23px">☁️ 성간 물질이 모여 구름처럼 보이는 천체 → <b class="gold">성운</b></div>
+    </div>
+    <div class="frag" style="margin-top:12px">
+      <div class="q" style="font-size:30px;margin:0 0 8px">🤔 성운은 그냥 구름일 뿐일까? 밤하늘의 별은 <span class="gold">처음부터</span> 빛나고 있었을까?</div>
+      <canvas id="t4birthC" data-w="1168" data-h="215" style="width:1176px;border-radius:12px;cursor:pointer" title="클릭: 다음 단계"></canvas>
+    </div>
+    <div class="row" style="gap:12px;margin-top:8px">
+      <div class="box frag" style="flex:1;font-size:23px;margin:0">☁️ <b>성운</b>: 수소 가스와 먼지 구름</div>
+      <div class="box frag" style="flex:1;font-size:23px;margin:0">🌀 <b>중력</b>으로 뭉치며 수축 → 중심 온도 ↑</div>
+      <div class="box frag" style="flex:1;font-size:23px;margin:0">✨ 중심 약 <b class="gold">1000만 ℃</b> → 수소 <b>핵융합</b> → 별 탄생</div>
     </div>
   </div>
-  <aside class="notes" data-time="2분"><p>정의는 짧게 소개하고, 다음 탐구(스텔라리움 관측 퀘스트)에서 학생들이 직접 천체를 관찰하며 종류를 찾게 합니다.</p></aside>
+  <aside class="notes" data-time="5분"><p>정의는 짧게 소개하고, 다음 탐구(스텔라리움 관측 퀘스트)에서 학생들이 직접 천체를 관찰하며 종류를 찾게 합니다.</p>
+    <h4>별의 탄생 (3차시 심화 슬라이드와 같은 내용)</h4><ol style="padding-left:18px;margin:0"><li>성운 정의 뒤 발문 → <b>그림을 클릭</b>할 때마다 한 단계씩: 성운 → 뭉침 → 원시별 → 별 탄생</li><li><kbd>→</kbd>로 아래 설명 상자 3개를 하나씩 공개</li></ol>
+    <p class="say">“구름이 어떻게 스스로 빛나는 별이 될까요? 무엇이 구름을 뭉치게 할까요?”</p>
+    <p>원시별은 수축하며 뜨거워져 빛을 내지만 아직 핵융합 전. 중심이 약 1000만 ℃를 넘으면 수소 원자핵이 합쳐져 헬륨이 되며(핵융합) 막대한 에너지를 내어 ‘별’이 됨. 관측 퀘스트의 오리온 대성운(M42)이 바로 지금 별이 태어나는 곳이라고 연결해 주세요. 교과서 범위를 넘는 심화 내용이라 시간이 없으면 성운 정의까지만 하고 넘어가도 돼요.</p></aside>
 </section>
 
 <section class="slide" data-title="탐구 · 천체의 목록 번호 · 관측 퀘스트">
@@ -2232,7 +2244,7 @@ draw();})();
  W.c?W.c.addEventListener('click',()=>{st=(st+1)%3;draw();}):document.getElementById('winterC').addEventListener('click',()=>{st=(st+1)%3;draw();});draw();})();
 
 // [심화] 별의 탄생 (클릭으로 단계)
-(function(){const B=cv('birthC');if(!B)return;const x=B.x;let st=0;
+['birthC','t4birthC'].forEach(function(ID){if(!document.getElementById(ID))return;const B=cv(ID);const x=B.x;let st=0;
  const X=[150,440,730,1010],Y=132,lab=['성운','중력으로 뭉침','원시별','별 탄생!'],sub=['가스·먼지 구름','수축 · 회전','뜨거워짐 (아직 핵융합 전)','수소 핵융합 시작'];
  function cloud(cx,cy,R,a,seed){const r=rng(seed);for(let i=0;i<70;i++){const t=r()*7,d=Math.sqrt(r())*R;x.fillStyle=`rgba(${150+r()*60},${120+r()*60},${200+r()*40},${a*(0.25+r()*0.3)})`;x.beginPath();x.arc(cx+Math.cos(t)*d,cy+Math.sin(t)*d*0.7,6+r()*14,0,7);x.fill();}}
  function draw(){x.fillStyle='#050913';x.fillRect(0,0,B.w,B.h);bgStars(x,B.w,B.h,90,77,.4);
@@ -2245,7 +2257,7 @@ draw();})();
    if(i>0){x.fillStyle='#6a78b5';const ax=(X[i-1]+cx)/2;x.beginPath();x.moveTo(ax-14,Y-10);x.lineTo(ax+10,Y);x.lineTo(ax-14,Y+10);x.fill();}}
   if(st===2)txt(x,'중심 온도 ↑↑',X[2],34,'#ff9a6a',11,'center',900);if(st===3)txt(x,'중심 약 1000만 ℃',X[3],30,'#ffd166',11,'center',900);
   txt(x,st<3?'클릭 ▶ 다음 단계':'클릭 ▶ 처음으로',14,22,'#6a78b5',9,'left',700);}
- (B.c||document.getElementById('birthC')).addEventListener('click',()=>{st=(st+1)%4;draw();});draw();})();
+ B.c.addEventListener('click',()=>{st=(st+1)%4;draw();});draw();});
 // [심화] 별의 일생
 (function(){const C=cv('lifeC');if(!C)return;const x=C.x;x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);bgStars(x,C.w,C.h,110,91,.4);
  const rows=[{y:98,t:'태양 정도의 별',c:'#ffe17a',s:[['성운','',0],['주계열성','황색 (지금 태양)',1],['적색 거성','적색 · 크게 부풂',2],['행성상 성운','바깥층이 퍼짐',3],['백색 왜성','작고 흰 별',4]]},
