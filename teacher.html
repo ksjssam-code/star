@@ -1390,9 +1390,9 @@ const TEACHER_HASH='1fa58357';
   <div class="sh"><span class="ph p2">탐구</span><h2>우리가 관측한 천체 — 같은 종류끼리 무리 짓기</h2><span class="pg">296쪽</span></div>
   <div class="sb">
     <div class="pgal" id="t4pg"></div>
-    <div class="btns t4pgB" style="margin-top:6px;align-items:center"><button id="t4pgSort">🧺 같은 무리끼리 모으기</button><button id="t4pgN">⭐ 이름 모두</button><button class="pri" id="t4pgK">종류 공개</button><button id="t4pgO">↩ 관측 순서</button><button id="t4pgR">처음부터</button>
+    <div class="btns t4pgB" style="margin-top:6px;align-items:center"><button id="t4pgSort">🧺 같은 무리끼리 모으기</button><button id="t4pgN">⭐ 이름 모두</button><button class="pri" id="t4pgK">종류 공개</button><button id="t4pgO">↩ 처음 순서</button><button id="t4pgR">처음부터</button>
       <span class="sm" id="t4pgMsg" style="color:var(--muted)">사진을 누를 때마다 무리 ㄱ → ㄴ → ㄷ → ㄹ → ㅁ → 없음</span></div>
-    <p class="sm muted" style="margin:4px 0 0">실제 하늘 사진: DSS2 · Mellinger (CDS hips2fits) · 학생 관측 퀘스트와 같은 순서</p>
+    <p class="sm muted" style="margin:4px 0 0">실제 하늘 사진: DSS2 · Mellinger (CDS hips2fits) · 종류가 섞이도록 순서를 섞어 둠</p>
   </div>
   <aside class="notes" data-time="8분">
     <h4>진행</h4><ol style="padding-left:18px;margin:0"><li>관측 퀘스트에서 학생들이 스텔라리움으로 본 13개 천체를 실제 사진으로 함께 봐요.</li>
@@ -2529,6 +2529,7 @@ document.addEventListener('click',e=>{const td=e.target.closest('td.clk');if(td)
    ['m42','오리온 대성운','M42','emis',83.82,-5.39,0.9],['n2237','장미 성운','NGC 2237','emis',97.98,4.94,1.7],['n6888','초승달 성운','NGC 6888','emis',303.03,38.35,0.5],
    ['n7023','아이리스 성운','NGC 7023','refl',315.40,68.17,0.45],['n1973','런닝맨 성운','NGC 1973','refl',83.80,-4.78,0.4],['b33','말머리성운','B 33','dark',85.25,-2.46,0.35],['coal','석탄 포대','Coalsack','dark',192.7,-62.5,10,'M']];
   const url=p=>'img/sky/'+p[0]+'.jpg';
+  {const ORD=['m42','m45','b33','m13','n7023','n4755','n2237','coal','n5139','n1973','m44','n6888','n104'];P.sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));}
   const GL=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ'],GC=['#ffd166','#63e6a3','#6ecbff','#ff9ec4','#c3a6ff'];let g={};
   const RD={"m44": "게자리 한가운데서 벌들이 붕붕! 벌집을 찾아라", "m45": "겨울밤 황소의 어깨 위, 푸른 자매들이 모여 사는 곳", "n4755": "남십자성 옆에 놓인 보석함을 열어라", "m13": "헤르쿨레스가 품은 별 공 — 인류가 전파 편지를 띄운 주소", "n5139": "별 1000만 개가 뭉친 우리은하 최대의 별 공", "n104": "큰부리새 곁에 숨은 거대한 별 공", "m42": "오리온의 칼 끝, 별이 태어나는 붉은 요람", "n2237": "외뿔소자리에 핀 우주의 장미 한 송이", "n6888": "백조의 날개 아래 떠오른 초승달", "n7023": "세페우스 왕의 정원에 핀 푸른 붓꽃", "n1973": "오리온 대성운 바로 위를 달리는 사람", "b33": "붉은 커튼 앞에 선 검은 말의 그림자", "coal": "남십자성 옆, 은하수에 뚫린 석탄 자루"};const els={};P.forEach(p=>{const d=document.createElement('div');d.className='pc';d.innerHTML=`<span class="gtag"></span><img loading="lazy" src="${url(p)}" alt="${p[1]}"><div class="rd">${RD[p[0]]||''}</div><div class="nmw"><div class="nmq">⭐ 누구일까?</div><div class="nmr"><div class="nm">${p[1]}</div><div class="cd">${p[2]}</div></div></div><div class="ty">${KN[p[3]]}</div>`;
    d.querySelector('img').onerror=function(){this.replaceWith(Object.assign(document.createElement('div'),{style:'aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;font-size:15px;color:#9ba6d4;text-align:center;border-radius:8px;background:#03050d',textContent:'사진을 불러오지 못함'}));};
