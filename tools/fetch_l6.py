@@ -3,12 +3,8 @@ OUT='img/l6';os.makedirs(OUT,exist_ok=True)
 UA={'User-Agent':'starlab-edu/1.0 (classroom; github ksjssam-code/star)'}
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60) as r:return r.read()
-Q={'sputnik':['Sputnik 1 replica','Sputnik asm'],'apollo11':['Apollo 11 Lunar Module Eagle lunar orbit','Apollo 11 lunar module'],
- 'mariner10':['Mariner 10 spacecraft','Mariner 10'],'viking1':['Viking 1 lander first image Mars surface','Viking lander model'],
- 'voyager1':['Voyager spacecraft','Voyager 1 spacecraft'],'uribyol':['KITSAT-1 satellite','Uribyol 1'],'cassini':['Cassini Saturn orbit insertion','Cassini spacecraft'],
- 'iss':['International Space Station after undocking STS-132','International Space Station'],'naro':['Naro-1 rocket launch','Naro space launch vehicle'],
- 'philae':['Philae lander comet 67P','Philae lander'],'newhorizons':['Pluto New Horizons color image','New Horizons spacecraft'],
- 'perseverance':['Perseverance rover selfie Mars','Perseverance rover'],'nuri':['Nuri rocket launch','Nuri KSLV-II'],'danuri':['Danuri lunar orbiter','Korea Pathfinder Lunar Orbiter']}
+Q={'naro':['Naro-1','KSLV-I Naro','Naro rocket Naro Space Center'],'uribyol':['Uribyol-1','KITSAT-1','KITSAT'],'danuri':['Danuri','KPLO lunar orbiter','Korea Pathfinder Lunar Orbiter'],'nuri2':['Nuri rocket second launch 2022','Nuri launch']}
+import time
 log={}
 for k,qs in Q.items():
   log[k]=[]
@@ -21,9 +17,9 @@ for k,qs in Q.items():
         ii=p['imageinfo'][0];
         if 'image' not in ii.get('mime',''):continue
         m=ii.get('extmetadata',{});lic=m.get('LicenseShortName',{}).get('value','');art=re.sub('<[^>]+>','',m.get('Artist',{}).get('value',''))[:80]
-        data=get(ii['thumburl']);open(f'{OUT}/{k}.jpg','wb').write(data)
-        log[k].append({'q':q,'file':p['title'],'license':lic,'artist':art,'size':len(data)});got=True;break
-      if got:break
+        time.sleep(1.5);data=get(ii['thumburl']);n=len(log[k]);open(f'{OUT}/cand_{k}_{n}.jpg','wb').write(data)
+        log[k].append({'n':n,'q':q,'file':p['title'],'license':lic,'artist':art,'size':len(data)})
+      time.sleep(2)
       log[k].append({'q':q,'none':True})
     except Exception as e: log[k].append({'q':q,'err':str(e)[:150]})
-open(f'{OUT}/log.json','w').write(json.dumps(log,ensure_ascii=False,indent=1))
+open(f'{OUT}/log2.json','w').write(json.dumps(log,ensure_ascii=False,indent=1))
