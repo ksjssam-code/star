@@ -156,6 +156,11 @@ table.tcat td{font-size:22px;padding:7px 10px;line-height:1.3}table.tcat th{font
 .tgal .nm{font-size:20px;font-weight:700;margin:4px 2px 0;line-height:1.2}
 .tgal .ty{font-size:21px;font-weight:900;color:var(--gold);visibility:hidden;margin:0 2px}
 .tgal.rev .ty{visibility:visible}
+.mtch{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.mh{font-size:22px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.mclues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mc{position:relative;background:#040812;border:2px solid var(--line);border-radius:12px;padding:10px 10px 8px 40px;cursor:pointer;min-height:138px;font-size:20px;line-height:1.35}
+.mc .mn{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:13px;background:var(--gold);color:#1a1300;font-weight:900;font-size:17px;text-align:center;line-height:26px}.mc.sel{border-color:var(--gold);background:#2a2410}.mc.ok{border-color:var(--green);background:#63e6a314;cursor:default}.mc .ma{margin-top:6px;font-size:22px;color:var(--green)}
+.mitems{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px!important;font-size:18px!important;line-height:1.2;min-height:98px;justify-content:center}.mi .em{font-size:38px}.mi.used{opacity:.25;cursor:default}.mi.none{opacity:.85;border-color:var(--pink)!important}.mi small{font-size:13px;color:var(--pink)}
+.mi.shake{animation:mshk .4s}@keyframes mshk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .ttech{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .ttech .tc{background:#040812;border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;cursor:pointer;min-height:236px}
 .ttech .em{font-size:50px}.ttech .nm{font-size:21px;font-weight:700;line-height:1.2}.ttech .ex{font-size:16px;color:var(--muted);visibility:hidden;margin-top:6px;line-height:1.35}
@@ -1869,10 +1874,13 @@ const TEACHER_HASH='1fa58357';
 <section class="slide" data-title="활동 · 우리 주변의 우주 기술 찾기">
   <div class="sh"><span class="ph p3">활동</span><h2>우리 주변의 우주 기술을 찾아라!</h2></div>
   <div class="sb">
-    <div class="ttech" id="t6tech"></div>
-    <p class="sm muted" style="margin-top:6px">카드를 누르면 우주 탐사와의 관계가 나타나요. 먼저 학생들이 우주 기술이라고 생각하는 것을 손들게 하세요.</p>
+    <div class="mtch">
+      <div><div class="mh">🚀 우주 탐사에서 온 기술 — 설명을 읽고 물건을 찾아요</div><div class="mclues" id="t6clue"></div></div>
+      <div><div class="mh">🔎 어떤 물건일까?</div><div class="mitems" id="t6item"></div></div>
+    </div>
+    <div class="row" style="gap:10px;align-items:center;margin-top:8px"><span class="sm" id="t6mMsg" style="color:var(--muted)">① 설명 카드를 고르고 → ② 오른쪽에서 알맞은 물건을 눌러 짝을 지어요</span><button id="t6mR" style="margin-left:auto;font-size:20px;padding:5px 12px">처음부터</button></div>
   </div>
-  <aside class="notes" data-time="5분"><p>12개 중 연필·우산·자전거 3개는 우주 탐사와 관계없는 물건이에요.</p><p>⚠ 참고: 전자레인지의 원리는 1940년대(우주 탐사 이전)에 발견되었어요. 교과서는 ‘우주 비행선에서 음식을 조리할 수 있게 개발되어 일상에 널리 쓰이는 예’로 다루므로, 질문이 나오면 ‘우주 탐사를 위해 발전·활용된 기술’ 정도로 설명하세요.</p></aside>
+  <aside class="notes" data-time="5분"><p>짝 찾기: 학생이 설명 카드 번호를 고르면 교사가 카드를 누르고, 학생이 말한 물건을 누르면 짝이 지어져요. 맞으면 설명 카드에 물건이 붙고, 아니면 “다시 생각해 보기”만 잠깐 나와요(틀렸다는 표시는 없음). 9개를 모두 짝지으면 남은 연필·우산·자전거는 우주 탐사와 관계없는 물건으로 표시돼요.</p><p>⚠ 참고: 전자레인지의 원리는 1940년대(우주 탐사 이전)에 발견되었어요. 교과서는 ‘우주 비행선에서 음식을 조리할 수 있게 개발되어 일상에 널리 쓰이는 예’로 다루므로, 질문이 나오면 ‘우주 탐사를 위해 발전·활용된 기술’ 정도로 설명하세요.</p></aside>
 </section>
 
 <section class="slide" data-title="개념 · 일상 속 우주 탐사 기술">
@@ -2939,7 +2947,21 @@ document.addEventListener('click',e=>{const td=e.target.closest('td.clk');if(td)
  /* ----- 6차시 ----- */
  let i6=false;
  function init6(){if(i6)return;i6=true;const S=U.SPACE;
-  const tt=$('#t6tech');S.TK.forEach(t=>{const d=document.createElement('div');d.className='tc '+(t[2]?'y':'n');d.innerHTML=`<div class="em">${t[0]}</div><div class="nm">${t[1]}</div><div class="ex">${t[2]?'🚀 ':'✖ '}${t[3]}</div>`;d.onclick=()=>d.classList.toggle('on');tt.appendChild(d);});
+  {const CL={0:'우주의 인공위성이 보내는 신호로 지금 내 위치를 알아내요',1:'우주 장비를 위해 만든, 열에 강하고 단단한 플라스틱(폴리카보네이트)',2:'우주복을 위해 개발된 신소재 옷감',4:'우주선 안에서 음식을 데워 먹으려고 발전한 기술',5:'우주선이 찍은 영상을 처리하던 기술로 몸속을 들여다봐요',6:'우주선 안테나를 접었다 펴려고 만든, 모양을 기억하는 금속',8:'우주선에서 오염된 물을 다시 마실 수 있게 깨끗하게 만드는 장치',9:'우주에서 햇빛으로 전기를 만들기 위해 크게 발전한 장치',11:'우주의 통신 위성과 기상 위성이 보내 주는 정보'};
+   const cb=$('#t6clue'),ib=$('#t6item'),msg=$('#t6mMsg');let sel=null,done={};
+   const ids=Object.keys(CL).map(Number),ord=[4,0,9,6,11,2,8,1,5],iord=[3,7,0,10,5,1,8,4,11,6,2,9];
+   const M0='① 설명 카드를 고르고 → ② 오른쪽에서 알맞은 물건을 눌러 짝을 지어요';
+   function build(){cb.innerHTML='';ib.innerHTML='';sel=null;done={};msg.style.color='';msg.textContent=M0;
+    ord.forEach((k,n)=>{const d=document.createElement('div');d.className='mc';d.dataset.k=k;d.innerHTML=`<div class="mn">${n+1}</div><div class="mt">${CL[k]}</div><div class="ma"></div>`;
+     d.onclick=()=>{if(done[k])return;sel=k;$$('#t6clue .mc').forEach(x=>x.classList.toggle('sel',x===d));msg.style.color='';msg.textContent=`${n+1}번 설명 — 알맞은 물건을 오른쪽에서 눌러요`;};cb.appendChild(d);});
+    iord.forEach(k=>{const t=S.TK[k];const b=document.createElement('button');b.className='mi';b.dataset.k=k;b.innerHTML=`<span class="em">${t[0]}</span><span>${t[1]}</span>`;
+     b.onclick=()=>{if(b.classList.contains('used')||b.classList.contains('none'))return;if(sel==null){msg.style.color='#ffd166';msg.textContent='먼저 왼쪽 설명 카드를 골라요';return;}
+      if(sel===k){done[k]=1;const c=cb.querySelector(`.mc[data-k="${k}"]`);c.classList.remove('sel');c.classList.add('ok');c.querySelector('.ma').innerHTML=`${t[0]} <b>${t[1]}</b>`;b.classList.add('used');sel=null;
+       const left=ids.filter(q=>!done[q]).length;msg.style.color='#63e6a3';msg.textContent=left?`짝 완성! 남은 설명 ${left}개`:'🎉 모두 찾았어요! 남은 물건은 우주 탐사와 관계없는 물건이에요';
+       if(!left)$$('#t6item .mi:not(.used)').forEach(x=>{x.classList.add('none');x.insertAdjacentHTML('beforeend','<small>우주 탐사와 관계없음</small>');});}
+      else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg.style.color='#ffd166';msg.textContent='🤔 다시 생각해 볼까요?';}};ib.appendChild(b);});}
+   build();$('#t6mR').onclick=build;
+  }
   const tl=$('#t6tl');S.TL.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${t[0]}</b>${t[1]}`;b.onclick=()=>{$$('#t6tl button').forEach(x=>x.classList.toggle('on',x===b));
    $('#t6tlc').innerHTML=`<b class="gold" style="font-size:34px">${t[0]} · ${t[1]}</b> <span class="sm muted">${t[2]} · ${t[3]}</span><div style="margin-top:8px">🔭 ${t[4]}</div><div class="green" style="margin-top:6px">💡 ${t[5]}</div>`;};tl.appendChild(b);});
   const dd=$('#t6dest');S.DS.forEach(d=>{const b=document.createElement('button');b.innerHTML=`${d[0]} ${d[1]}`;b.onclick=()=>{$$('#t6dest button').forEach(x=>x.classList.toggle('on',x===b));
