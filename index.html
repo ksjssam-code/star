@@ -1149,15 +1149,15 @@ function faGrade(L,root,silent){const items=FA_DATA[L],st=FA[L];
  const miss=items.filter((it,i)=>!faAnswered(it,st.ans[i])).length;
  if(miss&&!silent){document.getElementById('faSt'+L).innerHTML=`<span style="color:#ff7a90">아직 풀지 않은 문제 ${miss}개</span>`;return;}
  const res=items.map((it,i)=>faCheck(it,st.ans[i]));
- if(!silent){st.attempts++;if(!st.first){st.first=res.slice(0,4).map(x=>x?'O':'X');st.firstScore=res.slice(0,4).filter(Boolean).length;}}
+ if(!silent){st.attempts++;if(!st.first){const au=res.filter((x,i)=>items[i].t!=='essay');st.first=au.map(x=>x?'O':'X');st.firstScore=au.filter(Boolean).length;}}
  root.querySelectorAll('.item.fa').forEach((d,i)=>{const it=items[i],ok=res[i],fb=d.querySelector('.fb');d.classList.toggle('ok',ok);d.classList.toggle('no',!ok);fb.classList.add('show');
   if(it.t==='essay')fb.innerHTML=ok?(st.passed||res.every(Boolean)?`✍ 작성 완료 · <b>예시 답</b>: ${it.model}`:'✍ 작성 완료 (선생님이 확인)'):'❗ 10자 이상 까닭까지 쓰기';
   else fb.innerHTML=ok?'⭕ 정답':`❌ 다시 생각해 보기 · 💡 ${it.h}`;});
  st.passed=res.every(Boolean);faSave(L);
- document.getElementById('faSt'+L).innerHTML=`<div class="chips"><div class="chip">첫 채점 <b>${st.firstScore} / 4</b></div><div class="chip">시도 <b>${st.attempts}</b>회</div>${st.passed?'<div class="chip" style="border-color:#63e6a3">🎉 <b style="color:#63e6a3">통과!</b></div>':'<div class="chip">통과까지 <b>'+res.filter(x=>!x).length+'</b>문제</div>'}</div>`+(st.passed?'<p class="small" style="color:#63e6a3;margin:4px 0">아래 [제출]을 눌러 선생님께 보내기</p>':'');
+ document.getElementById('faSt'+L).innerHTML=`<div class="chips"><div class="chip">첫 채점 <b>${st.firstScore} / ${FA_DATA[L].filter(it=>it.t!=='essay').length}</b></div><div class="chip">시도 <b>${st.attempts}</b>회</div>${st.passed?'<div class="chip" style="border-color:#63e6a3">🎉 <b style="color:#63e6a3">통과!</b></div>':'<div class="chip">통과까지 <b>'+res.filter(x=>!x).length+'</b>문제</div>'}</div>`+(st.passed?'<p class="small" style="color:#63e6a3;margin:4px 0">아래 [제출]을 눌러 선생님께 보내기</p>':'');
  if(st.passed)root.querySelectorAll('.item.fa').forEach((d,i)=>{const it=items[i];if(it.t==='essay'){d.querySelector('.fb').innerHTML='✍ 작성 완료 · <b>예시 답</b>: '+it.model;}});}
 function faFields(L){if(!FA_DATA[L])return [];const st=FA[L]||faLoad(L),items=FA_DATA[L];const ess=items.findIndex(it=>it.t==='essay');
- return [['형성평가 첫 채점(자동 4문항)',st.first?st.firstScore+' / 4':'미응시'],['형성평가 문항별 첫 결과',st.first?st.first.map((x,i)=>(i+1)+'번 '+x).join(', '):''],['형성평가 시도 횟수',String(st.attempts||0)],['형성평가 통과',st.passed?'통과':'미통과'],['형성평가 서술형',((st.ans||{})[ess]||{}).v||'']];}
+ return [['형성평가 첫 채점(자동 4문항)',st.first?st.firstScore+' / '+items.filter(it=>it.t!=='essay').length:'미응시'],['형성평가 문항별 첫 결과',st.first?st.first.map((x,i)=>(i+1)+'번 '+x).join(', '):''],['형성평가 시도 횟수',String(st.attempts||0)],['형성평가 통과',st.passed?'통과':'미통과'],['형성평가 서술형',((st.ans||{})[ess]||{}).v||'']];}
 /* ---------- 실험 그래프 ---------- */
 function luxRowHTML(){return `<td><input inputmode="decimal" maxlength="5"></td><td><input inputmode="decimal" maxlength="10"></td><td><input inputmode="decimal" maxlength="10"></td><td><input inputmode="decimal" maxlength="10"></td><td><input maxlength="10" placeholder="예: 1/?"></td>`;}
 function luxAddRow(){const tr=document.createElement('tr');tr.innerHTML=luxRowHTML();$('#luxIn').appendChild(tr);}
