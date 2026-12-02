@@ -52,6 +52,8 @@ function doGet(e) {
   if (p.action === 'ranks') return json_(teacherRanks_(String(p.key || '')));
   if (p.action === 'live') return json_(liveGet_(String(p.cls || '')));
   if (p.action === 'setlive') return json_(liveSet_(p));
+  if (p.action === 'setfocus') return json_(focusSet_(p));
+  if (p.action === 'focus') return json_({ ok: true, focus: focusFor_(String(p.cls || '')) });
   if (p.action === 'livestat') return json_(liveStat_(String(p.key || ''), String(p.cls || ''), String(p.lesson || '')));
   if (p.action === 'open') return json_({ ok: true, open: openLessons_() });
   if (p.action === 'setopen') return json_(setOpen_(String(p.key || ''), String(p.open || '')));
@@ -173,14 +175,43 @@ function liveSave_(st) {
   CacheService.getScriptCache().put('LIVE', t, 21600);
   PropertiesService.getScriptProperties().setProperty('LIVE', t);
 }
-// 학생: 지금 열린 문제 (정답은 공개 뒤에만)
+/* ================= 수업 집중 (교사가 켜면 학생 화면 잠금 · 한 차시만 열기) ================= */
+function focusAll_() {
+  const c = CacheService.getScriptCache().get('FOCUS');
+  let f = null;
+  if (c) { try { f = JSON.parse(c); } catch (e) { } }
+  if (!f) { try { f = JSON.parse(PropertiesService.getScriptProperties().getProperty('FOCUS') || '{}'); } catch (e) { f = {}; } }
+  return f || {};
+}
+function focusFor_(cls) {
+  const f = focusAll_(), o = f[cls] || f.all;
+  if (!o || Date.now() > Number(o.until)) return null;
+  return { mode: o.mode, L: o.L || '', msg: o.msg || '', until: o.until };
+}
+function focusSet_(p) {
+  if (!teacherOk_(String(p.key || ''))) return { ok: false, error: '비밀번호가 맞지 않음', badKey: true };
+  const cls = String(p.cls || ''), mode = String(p.mode || '');
+  if (cls !== 'all' && CLASSES.indexOf(cls) < 0) return { ok: false, error: '반 확인' };
+  const f = focusAll_();
+  Object.keys(f).forEach(function (k) { if (!f[k] || Date.now() > Number(f[k].until)) delete f[k]; });
+  if (mode === 'off') { if (cls === 'all') { Object.keys(f).forEach(function (k) { delete f[k]; }); } else delete f[cls]; }
+  else if (mode === 'lock' || mode === 'lesson') {
+    const m = Math.max(1, Math.min(120, Number(p.min) || 50));
+    f[cls] = { mode: mode, L: mode === 'lesson' ? String(p.L || '') : '', msg: clip_(String(p.msg || ''), 80), until: Date.now() + m * 60000 };
+  } else return { ok: false, error: '알 수 없는 명령' };
+  const t = JSON.stringify(f);
+  CacheService.getScriptCache().put('FOCUS', t, 21600);
+  PropertiesService.getScriptProperties().setProperty('FOCUS', t);
+  return { ok: true, focus: f };
+}
+// 학생: 지금 열린 문제 (정답은 공개 뒤에만) + 수업 집중 상태
 function liveGet_(cls) {
-  const st = liveState_(), now = Date.now();
-  if (!st || st.cls !== cls || now - st.openAt > 30 * 60000) return { ok: true, live: null };
+  const st = liveState_(), now = Date.now(), fo = focusFor_(cls);
+  if (!st || st.cls !== cls || now - st.openAt > 30 * 60000) return { ok: true, live: null, focus: fo };
   const end = st.openAt + st.dur * 1000;
   const o = { id: st.id, lesson: st.lesson, qi: st.qi, open: !st.closed && now < end, remain: Math.max(0, end - now), dur: st.dur * 1000, reveal: !!st.reveal };
   if (st.reveal) o.ans = st.ans;
-  return { ok: true, live: o };
+  return { ok: true, live: o, focus: fo };
 }
 // 교사: 문제 열기 / 닫기 / 정답 공개
 function liveSet_(p) {

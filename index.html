@@ -185,6 +185,9 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 .basebtn button,.basebtn .bbtn{font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid #c9cfe6;background:#f4f6fd;color:#2e3f8f;cursor:pointer;font-weight:700}
 @media print{.noprint{display:none!important}}
 .quiz{display:none!important}
+#focusOv{position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 40%,#1a2350,#050814 70%);display:none;align-items:center;justify-content:center;padding:20px;text-align:center}#focusOv.on{display:flex}
+.foCard h2{font-size:44px;margin:14px 0 6px;color:#ffd166}.foCard p{font-size:24px;margin:6px 0;color:#eef1ff}.foCard .small{font-size:16px}
+#foToast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:95;background:#2a1420;border:1px solid #ff7a90;color:#ffd6de;padding:10px 18px;border-radius:12px;font-size:17px;display:none}
 #liveOv{position:fixed;inset:0;z-index:90;background:#050814ee;display:none;align-items:center;justify-content:center;padding:14px}#liveOv.on{display:flex}
 .lvCard{background:var(--panel);border:2px solid #ff7a90;border-radius:20px;padding:20px 22px;width:min(720px,100%);max-height:94vh;overflow:auto;position:relative}
 .lvTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.lvTop b{color:#ffb3c0;font-size:18px}#lvTime{font-size:34px;font-weight:900;color:var(--gold);min-width:60px;text-align:right}
@@ -250,6 +253,8 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <div class="btns"><button class="au" id="lgGo" style="width:100%;font-size:18px">입장하기</button></div>
   <p class="small muted" style="margin:6px 0 0">※ 게시판에는 닉네임만 표시됨. PIN을 잊으면 선생님께 말하기.</p>
 </div></div>
+<div id="focusOv"><div class="foCard"><div style="font-size:84px;line-height:1">👀</div><h2 id="foTitle">수업 집중!</h2><p id="foMsg">선생님 화면을 봐 주세요</p><p class="small muted" id="foSub">선생님이 풀어 주면 다시 쓸 수 있어요</p></div></div>
+<div id="foToast"></div>
 <div id="liveOv"><div class="lvCard"><div class="lvTop"><b id="lvTitle">⚡ 실시간 평가</b><span id="lvTime">20</span></div><div class="lvBar"><i id="lvBarI"></i></div>
  <div id="lvQ" class="lvQ"></div><div id="lvOpts" class="lvOpts"></div><div id="lvShort" class="lvShort" style="display:none"><input id="lvIn" autocomplete="off" placeholder="답 쓰기"><button id="lvSend" class="pri">제출</button></div>
  <div id="lvState" class="lvState"></div><button id="lvClose" class="lvX" style="display:none">✕ 닫기</button></div></div>
@@ -1256,6 +1261,16 @@ function baseSVG(dest,text){const T=String(text||''),has=re=>re.test(T),W=560,H=
   if(want.robot){const x=want.ice?505:470,y=H-42;g+=`<rect x="${x-24}" y="${y-18}" width="48" height="16" rx="4" fill="#e6e9f2" stroke="#5a6c96"/><circle cx="${x-14}" cy="${y}" r="7" fill="#3a4766"/><circle cx="${x+14}" cy="${y}" r="7" fill="#3a4766"/><line x1="${x+12}" y1="${y-18}" x2="${x+20}" y2="${y-32}" stroke="#5a6c96" stroke-width="3"/><circle cx="${x+20}" cy="${y-34}" r="4" fill="#ff7a90"/>`;tag(x-10,y+26>H-6?y-48:y+24,'탐사 로봇');}
   if(want.rocket){g+=`<path d="M520 ${gy-60} q10 18 10 60 h-20 q0-42 10-60z" fill="#f1f3f8" stroke="#8090b0"/><path d="M510 ${gy} l-8 12 h8z M530 ${gy} l8 12 h-8z" fill="#ff7a90"/>`;tag(505,gy-80,'우주선');}}
  return g+L.join('')+'</svg>';}
+/* ---------- 수업 집중 (학생) ---------- */
+(function(){let F=null,tt=null;const ov=$('#focusOv');
+ function toast(t){const e=$('#foToast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600);}
+ function enforce(){if(!F)return;if(F.mode==='lock'){ov.classList.add('on');return;}ov.classList.remove('on');
+  if(F.mode==='lesson'){const want='t'+F.L,h=location.hash.replace('#','');if(typeof isOpen==='function'&&!isOpen(want))return;if(h!==want&&h!=='live'){location.hash='#'+want;if(h)toast(`지금은 ${F.L}차시 활동 시간이에요 📘`);}}}
+ window.__focusApply=f=>{const was=F;F=f||null;if(!F){ov.classList.remove('on');document.body.classList.remove('focusing');if(was)toast('🔓 선생님이 수업 집중을 풀었어요');return;}
+  document.body.classList.add('focusing');$('#foTitle').textContent='수업 집중!';$('#foMsg').textContent=F.msg||'선생님 화면을 봐 주세요';enforce();};
+ window.addEventListener('hashchange',()=>setTimeout(enforce,0));
+ document.addEventListener('click',e=>{if(!F||F.mode!=='lesson')return;const a=e.target.closest('nav a');if(a&&a.dataset.m!=='t'+F.L&&a.dataset.m!=='live'){e.preventDefault();e.stopPropagation();toast(`지금은 ${F.L}차시 활동 시간이에요 📘`);}},true);
+})();
 /* ---------- 실시간 평가 (학생) ---------- */
 (function(){const ov=$('#liveOv');if(!ov)return;
  const NUM=['①','②','③','④','⑤'];let cur=null,deadline=0,tick=null,polling=false;
@@ -1286,7 +1301,7 @@ function baseSVG(dest,text){const T=String(text||''),has=re=>re.test(T),W=560,H=
   else{$$('#lvOpts button').forEach((b,i)=>{if(i===a.a)b.classList.add('ok');else if(my&&my.v===i)b.classList.add('no');});ok=!!my&&my.v===a.a;state(my?(ok?'⭕ 맞혔어요!':'❌ 아쉬워요'):'제출하지 않았어요',ok?'#63e6a3':'#ffb3c0');}
   if(my&&my.res!==(ok?'O':'X')){my.res=ok?'O':'X';SV(o);mine();}$('#lvClose').style.display='';}
  async function poll(){if(polling)return;if(PREVIEW||!API_URL||!user||!user.pin||document.hidden)return;polling=true;
-  try{const j=await apiGet({action:'live',cls:user.cls});const lv=j&&j.live;
+  try{const j=await apiGet({action:'live',cls:user.cls});const lv=j&&j.live;if(window.__focusApply)window.__focusApply(j&&j.focus);
    if(!lv){if(cur&&ov.classList.contains('on')&&!$('#lvClose').style.display){ov.classList.remove('on');}$('#lvWait')&&($('#lvWait').textContent='⏳ 선생님이 문제를 열기를 기다리는 중…');return;}
    if(lv.reveal){if(!cur||cur.id!==lv.id||$('#lvClose').style.display==='none'||!ov.classList.contains('on'))reveal(lv);return;}
    if(lv.open){if(!cur||cur.id!==lv.id||!ov.classList.contains('on')){render(lv);}cur.dur=lv.dur||20000;deadline=Date.now()+lv.remain;countdown();$('#lvWait')&&($('#lvWait').textContent='⚡ 지금 문제가 열려 있어요!');return;}
