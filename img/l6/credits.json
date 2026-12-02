@@ -1,0 +1,77 @@
+{
+ "sputnik": {
+  "file": "File:Sputnik 1 satellite replica.png",
+  "license": "Public domain",
+  "artist": "Soyuz235"
+ },
+ "apollo11": {
+  "file": "File:Earth, Moon and Lunar Module, AS11-44-6643.jpg",
+  "license": "Public domain",
+  "artist": "NASA / Apollo 11"
+ },
+ "mariner10": {
+  "file": "File:Mariner 10 flight spare.jpg",
+  "license": "CC0",
+  "artist": "Smithsonian Institution"
+ },
+ "viking1": {
+  "file": "File:On the morning of July 20, 1976, roughly 40 minutes after mission controllers received word that the Viking 1 lander had successfully touched down on the surface of Mars, this photo gave us our (our-first-view-of-the-surface-of-mars).jpg",
+  "license": "Public domain",
+  "artist": "NASA/JPL"
+ },
+ "voyager1": {
+  "file": "File:Voyager spacecraft.jpg",
+  "license": "Public domain",
+  "artist": "NASA/JPL"
+ },
+ "cassini": {
+  "file": "File:Cassini Saturn Orbit Insertion.jpg",
+  "license": "Public domain",
+  "artist": "NASA/JPL"
+ },
+ "iss": {
+  "file": "File:International Space Station after undocking of STS-132.jpg",
+  "license": "Public domain",
+  "artist": "NASA/Crew of STS-132"
+ },
+ "philae": {
+  "file": "File:Rosetta's Philae on Comet 67P Churyumov-Gerasimenko.jpg",
+  "license": "CC BY 3.0 de",
+  "artist": "DLR, CC-BY 3.0"
+ },
+ "newhorizons": {
+  "file": "File:Pluto-01 Stern 03 Pluto Color TXT.jpg",
+  "license": "Public domain",
+  "artist": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research "
+ },
+ "perseverance": {
+  "file": "File:Mars 2020 selfie containing both perseverance rover and ingenuity.gif",
+  "license": "Public domain",
+  "artist": "NASA"
+ },
+ "nuri": {
+  "file": "File:KSLV-II Nuri First Launch 2021-10-21.jpg",
+  "license": "KOGL Type 1",
+  "artist": "Korea Aerospace Research Institute 한국항공우주연구원"
+ },
+ "naro": {
+  "file": "File:나로호(KSLV-I) 발사 장면 (12).jpg",
+  "license": "KOGL Type 1",
+  "artist": "한국항공우주연구원 (Korea Aerospace Research Institute)"
+ },
+ "danuri": {
+  "file": "File:Kplo rendered image.png",
+  "license": "KOGL Type 1",
+  "artist": "Ministry of Science and ICT\n\n과학기술정보통신부"
+ },
+ "fallen": {
+  "file": "File:Fallen Astronaut.jpg",
+  "license": "Public domain",
+  "artist": "NASA"
+ },
+ "golden": {
+  "file": "File:The Sounds of Earth Record Cover - GPN-2000-001978.jpg",
+  "license": "Public domain",
+  "artist": "NASA/JPL"
+ }
+}

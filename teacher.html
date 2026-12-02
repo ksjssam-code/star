@@ -166,6 +166,8 @@ table.tcat td{font-size:22px;padding:7px 10px;line-height:1.3}table.tcat th{font
 .ttech .em{font-size:50px}.ttech .nm{font-size:21px;font-weight:700;line-height:1.2}.ttech .ex{font-size:16px;color:var(--muted);visibility:hidden;margin-top:6px;line-height:1.35}
 .ttech .tc.on .ex{visibility:visible}.ttech .tc.on.y{border-color:var(--green);background:#63e6a314}.ttech .tc.on.n{border-color:var(--pink);background:#ff7a9014}
 .ttl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ttl button{font-size:18px;padding:5px 9px;line-height:1.2}.ttl button b{color:var(--gold);display:block}.ttl button.on{border-color:var(--gold);background:#ffd16618}
+.lnk{display:inline-block;margin-top:8px;font-size:19px;padding:5px 10px;border:1px solid var(--cyan);border-radius:8px;color:var(--cyan);text-decoration:none}
+.krtl>div{cursor:pointer}.krtl .kh{display:none}.krtl .on .kh{display:block}.krtl .on i{display:none}.krtl i{display:block;font-style:normal;font-size:22px;color:var(--muted);margin-top:30px}.kimg{height:170px;margin:8px 0;border-radius:10px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}.kimg img{max-width:100%;max-height:100%;object-fit:contain}.kimg span{font-size:80px}
 .krtl{display:flex;gap:14px;align-items:stretch}.krtl>div{flex:1;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--cyan);border-radius:12px;padding:12px;font-size:28px;font-weight:700;text-align:center}.krtl b{display:block;color:var(--gold);font-size:34px}.krtl small{display:block;font-size:21px;color:var(--muted);font-weight:500;margin-top:4px}
 .tdest{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}.tdest button{font-size:24px;padding:8px 14px}.tdest button.on{border-color:var(--gold);background:#ffd16618}
 .dt td,.dt th{font-size:24px}
@@ -1902,24 +1904,24 @@ const TEACHER_HASH='1fa58357';
   <div class="sh"><span class="ph p4">개념</span><h2>우주 탐사의 성과</h2><span class="pg">302~303쪽</span></div>
   <div class="sb">
     <div class="ttl" id="t6tl"></div>
-    <div class="box" id="t6tlc" style="min-height:190px;font-size:29px"><span class="muted">연표의 사례를 눌러 보세요.</span></div>
+    <div class="box" id="t6tlc" style="min-height:420px;font-size:29px;cursor:pointer"><span class="muted">연표의 사례를 눌러 보세요. (한 번: 이름과 사진 → 한 번 더: 설명)</span></div>
   </div>
-  <aside class="notes" data-time="5분"><p>학생 화면 ‘2 탐구하기’에도 같은 연표가 있어요(분야별 거르기 가능). 모둠별로 사례를 하나씩 맡겨 조사하게 하세요.</p><p>분야: 탐사선 · 로켓·인공위성 · 우주 망원경·우주 정거장 · 탐사 로봇 · 우리나라 (교과서 302~303쪽 구성)</p></aside>
+  <aside class="notes" data-time="5분"><p>사례를 한 번 누르면 연도·이름·사진만 나와요. “무엇을 한 탐사일까?” 생각할 시간을 준 뒤, 사례를 다시 누르거나 사진 상자를 누르면 설명이 나와요.</p><p>사진 출처: NASA, NASA/JPL, Smithsonian(매리너 10호 예비 기체), DLR(필레, CC BY 3.0), 한국항공우주연구원·과학기술정보통신부(나로호·누리호·다누리, 공공누리 제1유형), 스푸트니크 1호 복제품(퍼블릭 도메인). 우리별 1호와 2032 달 착륙선은 사진 없이 표시돼요.</p><p>학생 화면 ‘2 탐구하기’에도 같은 연표가 있어요(분야별 거르기 가능). 모둠별로 사례를 하나씩 맡겨 조사하게 하세요.</p><p>분야: 탐사선 · 로켓·인공위성 · 우주 망원경·우주 정거장 · 탐사 로봇 · 우리나라 (교과서 302~303쪽 구성)</p></aside>
 </section>
 
 <section class="slide" data-title="개념 · 우리나라의 우주 탐사">
   <div class="sh"><span class="ph p4">개념</span><h2>우리나라의 우주 탐사</h2><span class="pg">303쪽</span></div>
   <div class="sb">
-    <div class="krtl">
-      <div class="frag"><b>1992</b>우리별 1호<small>최초의 인공위성(과학 위성)</small></div>
-      <div class="frag"><b>2013</b>나로호<small>최초의 우주 발사체</small></div>
-      <div class="frag"><b>2021</b>누리호<small>한국형 우주 발사체</small></div>
-      <div class="frag"><b>2022</b>다누리호<small>달 궤도 진입</small></div>
-      <div class="frag"><b>2032</b>달 착륙선<small>탐사 계획</small></div>
+    <div class="krtl" id="t6kr">
+      <div class="frag"><b>1992</b><div class="kh"><div class="kimg"><span>🛰️</span></div>우리별 1호<small>최초의 인공위성(과학 위성)</small></div><i>🤔 무엇이었을까?</i></div>
+      <div class="frag"><b>2013</b><div class="kh"><div class="kimg"><img src="img/l6/naro.jpg" alt="나로호"></div>나로호<small>최초의 우주 발사체 (3차 발사 성공)</small></div><i>🤔 무엇이었을까?</i></div>
+      <div class="frag"><b>2021</b><div class="kh"><div class="kimg"><img src="img/l6/nuri.jpg" alt="누리호"></div>누리호<small>우리 기술로 만든 한국형 우주 발사체</small></div><i>🤔 무엇이었을까?</i></div>
+      <div class="frag"><b>2022</b><div class="kh"><div class="kimg"><img src="img/l6/danuri.jpg" alt="다누리호" style="background:#fff"></div>다누리호<small>달 궤도 진입 — 첫 달 탐사선</small></div><i>🤔 무엇이었을까?</i></div>
+      <div class="frag"><b>2032</b><div class="kh"><div class="kimg"><span>🌕</span></div>달 착륙선<small>달 착륙 계획</small></div><i>🤔 무엇일까?</i></div>
     </div>
     <div class="ans frag" style="margin-top:20px">다누리호로 우리나라는 세계 <b>7번째</b> 달 탐사국이 됨</div>
   </div>
-  <aside class="notes" data-time="2분"><p>누리호는 2021년 1차 발사 때 위성 모사체를 궤도에 올리지 못했고, 2022년 2차 발사에서 성공했어요. 다누리호는 2022년 8월 발사, 12월 달 궤도 진입.</p><p>교과서 부록(대단원 끝) ‘5대 장기 우주 개발 미션’ 읽기 자료와 연결할 수 있어요.</p></aside>
+  <aside class="notes" data-time="2분"><p>연도가 하나씩 나타나요(<kbd>→</kbd>). 연도 카드를 누르면 이름·사진·설명이 나와요. 먼저 “이 해에 우리나라는 무엇을 했을까?” 추측하게 해 주세요.</p><p>누리호는 2021년 1차 발사 때 위성 모사체를 궤도에 올리지 못했고, 2022년 2차 발사에서 성공했어요. 다누리호는 2022년 8월 발사, 12월 달 궤도 진입.</p><p>교과서 부록(대단원 끝) ‘5대 장기 우주 개발 미션’ 읽기 자료와 연결할 수 있어요.</p></aside>
 </section>
 
 <section class="slide" data-title="탐구 · 의의와 인류에게 미친 영향 조사">
@@ -2036,12 +2038,16 @@ const TEACHER_HASH='1fa58357';
 <section class="slide" data-title="창의+융합 · 우주로 보낸 예술 작품">
   <div class="sh"><span class="ph p5">창의 + 융합</span><h2>우주로 보낸 예술 작품</h2><span class="pg">305쪽</span></div>
   <div class="sb">
-    <div class="box frag" style="font-size:28px">🌕 <b class="gold">잊힌 우주인</b> (1971, 아폴로 15호): 우주 탐사 중 목숨을 잃은 14명의 우주 비행사를 기리는 작은 알루미늄 조각상과 명패를 달에 설치</div>
-    <div class="box frag" style="font-size:28px">💿 <b class="gold">골든 레코드</b> (1977, 보이저 1·2호): 혹시 있을지 모르는 외계 생명체에게 보내는 인류의 소리와 메시지</div>
-    <div class="box frag" style="font-size:28px">📜 <b class="gold">유로파를 위한 시</b> (2024, 유로파 클리퍼): 우주와 지구가 하나로 이어져 있다는 의미를 담은 시</div>
-    <div class="q c frag" style="font-size:32px">[과학 심미성] 우주로 보내고 싶은 예술 작품을 구상해 보자!</div>
+    <div class="row" style="gap:16px;align-items:stretch">
+      <div class="box frag" style="flex:1;margin:0;font-size:22px"><img src="img/l6/fallen.jpg" alt="달 표면의 잊힌 우주인 조각상과 명패" style="display:block;width:100%;height:230px;object-fit:cover;border-radius:10px;background:#000"><div style="margin-top:8px">🌕 <b class="gold" style="font-size:26px">잊힌 우주인</b> (1971, 아폴로 15호)<br>우주 탐사 중 목숨을 잃은 14명의 우주 비행사를 기리는 작은 알루미늄 조각상과 명패를 달에 놓았어요</div></div>
+      <div class="box frag" style="flex:1;margin:0;font-size:22px"><img src="img/l6/golden.jpg" alt="골든 레코드" style="display:block;width:100%;height:230px;object-fit:contain;border-radius:10px;background:#000"><div style="margin-top:8px">💿 <b class="gold" style="font-size:26px">골든 레코드</b> (1977, 보이저 1·2호)<br>55개 언어 인사말, 파도·천둥·새소리·심장 소리, 음악 27곡을 담은 금도금 음반</div>
+        <a class="lnk" href="https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/" target="_blank" rel="noopener">🔊 실제 소리 듣기 (NASA)</a> <a class="lnk" href="https://science.nasa.gov/mission/voyager/golden-record-contents/greetings/" target="_blank" rel="noopener">👋 인사말 듣기</a></div>
+      <div class="box frag" style="flex:1;margin:0;font-size:22px"><div style="height:230px;box-sizing:border-box;border-radius:10px;background:linear-gradient(160deg,#0d1b3d,#1e3a6e);display:flex;flex-direction:column;justify-content:center;padding:10px 12px;font-size:18px;line-height:1.45;color:#dfe8ff"><b>🌊 시의 흐름</b>① 밤하늘의 별과 행성을 읽는 우리<br>② 지구에도 고래·새 노래 같은 신비가 가득<br>③ 우리를 잇는 것은 어둠이 아니라 <b class="cyan">물</b><br>④ 우리도 물로 이루어졌다며 유로파에 건네는 인사</div><div style="margin-top:8px">📜 <b class="gold" style="font-size:26px">신비를 찬양하며: 유로파를 위한 시</b> (2024, 유로파 클리퍼)<br>미국 계관 시인 에이다 리몬이 쓴 21행 시를 시인의 손글씨로 탐사선에 새김</div>
+        <a class="lnk" href="https://science.nasa.gov/mission/europa-clipper/message-in-a-bottle-poem/" target="_blank" rel="noopener">📖 시 전문 · 시인 낭독 (NASA)</a></div>
+    </div>
+    <div class="q c frag" style="font-size:30px;margin-top:12px">[과학 심미성] 우주로 보내고 싶은 예술 작품을 구상해 보자!</div>
   </div>
-  <aside class="notes" data-time="3분"><p>선택 활동. 학생들이 구상한 작품을 호기심 은하 ‘해 보고 싶은 탐구’에 올리게 해도 좋아요.</p></aside>
+  <aside class="notes" data-time="3분"><p>사진: 잊힌 우주인(NASA, 아폴로 15호 AS15-88-11894 무렵 촬영), 골든 레코드 표지(NASA/JPL).</p><p>골든 레코드 소리와 유로파 시 전문은 저작권·용량 때문에 페이지에 직접 넣지 않고 NASA 공식 페이지로 연결했어요(새 탭). 소리 페이지에는 화산·천둥·귀뚜라미·심장 박동·웃음소리 등이 있고, 시 페이지에서는 시인의 낭독 영상과 전문(영어)을 볼 수 있어요. 시는 저작권이 있는 작품이라 화면에는 흐름만 우리말로 요약했어요.</p><p>선택 활동. 학생들이 구상한 작품을 호기심 은하 ‘해 보고 싶은 탐구’에 올리게 해도 좋아요.</p></aside>
 </section>
 
 <section class="slide" data-title="다시 생각하기 · 스스로 확인하기">
@@ -2962,8 +2968,17 @@ document.addEventListener('click',e=>{const td=e.target.closest('td.clk');if(td)
       else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg.style.color='#ffd166';msg.textContent='🤔 다시 생각해 볼까요?';}};ib.appendChild(b);});}
    build();$('#t6mR').onclick=build;
   }
-  const tl=$('#t6tl');S.TL.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${t[0]}</b>${t[1]}`;b.onclick=()=>{$$('#t6tl button').forEach(x=>x.classList.toggle('on',x===b));
-   $('#t6tlc').innerHTML=`<b class="gold" style="font-size:34px">${t[0]} · ${t[1]}</b> <span class="sm muted">${t[2]} · ${t[3]}</span><div style="margin-top:8px">🔭 ${t[4]}</div><div class="green" style="margin-top:6px">💡 ${t[5]}</div>`;};tl.appendChild(b);});
+  const IMG={'스푸트니크 1호':'img/l6/sputnik.jpg','아폴로 11호':'img/l6/apollo11.jpg','매리너 10호':'img/l6/mariner10.jpg','바이킹 1호':'img/l6/viking1.jpg','보이저 1호':'img/l6/voyager1.jpg','허블 우주 망원경':'img/l5/hubble_hi.jpg','카시니호':'img/l6/cassini.jpg','국제 우주 정거장(ISS)':'img/l6/iss.jpg','나로호':'img/l6/naro.jpg','필레':'img/l6/philae.jpg','뉴호라이즌스호':'img/l6/newhorizons.jpg','퍼서비어런스':'img/l6/perseverance.jpg','누리호':'img/l6/nuri.jpg','제임스 웹 우주 망원경':'img/l5/jwst_hi.jpg','다누리호':'img/l6/danuri.jpg'};
+  const CAP={'아폴로 11호':'달 궤도에서 본 착륙선과 지구','바이킹 1호':'바이킹 1호가 보낸 화성 표면 첫 사진','뉴호라이즌스호':'뉴호라이즌스호가 찍은 명왕성','퍼서비어런스':'퍼서비어런스의 화성 셀카','매리너 10호':'매리너 10호 예비 기체','스푸트니크 1호':'스푸트니크 1호 복제품','다누리호':'다누리호 상상도','필레':'혜성 위의 필레 상상도','카시니호':'토성에 도착하는 카시니호 상상도','보이저 1호':'보이저호 상상도'};
+  window.T6IMG=IMG;
+  const tl=$('#t6tl');let curT=null,step=0;const box=$('#t6tlc');
+  function paint(){const t=curT;if(!t)return;const im=IMG[t[1]];
+   box.innerHTML=`<div style="display:flex;gap:20px;align-items:stretch"><div style="width:520px;height:390px;flex:none;border-radius:12px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden">${im?`<img src="${im}" alt="${t[1]}" style="max-width:100%;max-height:100%;object-fit:contain">`:'<span style="font-size:120px">'+(t[1].includes('달')?'🌕':'🛰️')+'</span>'}</div>
+    <div style="flex:1"><b class="gold" style="font-size:46px">${t[0]}</b><div style="font-size:42px;font-weight:900;margin:4px 0 6px">${t[1]}</div><div class="sm muted">${t[2]} · ${t[3]}${CAP[t[1]]?' · 사진: '+CAP[t[1]]:''}</div>
+    ${step?`<div style="margin-top:14px;font-size:28px">🔭 ${t[4]}</div><div class="green" style="margin-top:10px;font-size:26px">💡 ${t[5]}</div>`:'<div style="margin-top:22px;font-size:30px;color:#ffd166">🤔 무엇을 한 탐사였을까? <span class="sm muted">(다시 누르면 설명)</span></div>'}</div></div>`;}
+  box.onclick=()=>{if(curT&&!step){step=1;paint();}};
+  S.TL.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${t[0]}</b>${t[1]}`;b.onclick=()=>{if(curT===t&&!step){step=1;}else{curT=t;step=0;}$$('#t6tl button').forEach(x=>x.classList.toggle('on',x===b));paint();};tl.appendChild(b);});
+  $$('#t6kr>div').forEach(d=>d.onclick=()=>d.classList.toggle('on'));
   const dd=$('#t6dest');S.DS.forEach(d=>{const b=document.createElement('button');b.innerHTML=`${d[0]} ${d[1]}`;b.onclick=()=>{$$('#t6dest button').forEach(x=>x.classList.toggle('on',x===b));
    $('#t6destI').innerHTML=`<table class="tsm dt"><tr><th>거리</th><td>${d[2]}</td><th>가는 시간</th><td>${d[3]}</td></tr><tr><th>통신 지연</th><td>${d[4]}</td><th>중력</th><td>${d[5]}</td></tr><tr><th>표면 온도</th><td>${d[6]}</td><th>대기</th><td>${d[7]}</td></tr></table><div style="margin-top:10px">📌 ${d[8]}</div>`;};dd.appendChild(b);});}
  window.addEventListener('slidechange',e=>{const l=e.detail.L;if(l==='L4')setTimeout(init4,20);if(l==='L5')init5();if(l==='L6')init6();});
