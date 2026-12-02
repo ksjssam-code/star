@@ -2133,7 +2133,8 @@ const TEACHER_HASH='1fa58357';
   <label style="color:#9ba6d4;font-size:14px">시간 <select id="lvDur"><option>10</option><option selected>20</option><option>30</option><option>45</option></select>초</label>
   <span id="lvMsg" style="color:#9ba6d4;font-size:14px"></span>
   <span id="lvKeyBox" style="display:none;align-items:center;gap:6px"><input id="lvKey" type="password" placeholder="교사용 페이지 비밀번호"><button id="lvKeyGo">확인</button></span>
-  <label style="color:#9ba6d4;font-size:14px;margin-left:auto">순위 <select id="lvTop"><option value="5">5위까지</option><option value="10" selected>10위까지</option><option value="99">전체</option></select></label>
+  <label style="color:#9ba6d4;font-size:14px;margin-left:auto">표시 <select id="lvNm"><option value="name">이름</option><option value="nick">닉네임</option></select></label>
+  <label style="color:#9ba6d4;font-size:14px">순위 <select id="lvTop"><option value="5">5위까지</option><option value="10" selected>10위까지</option><option value="99">전체</option></select></label>
   <button id="lvReset" title="이 반·이 차시의 점수를 0으로 하고 처음부터 다시 풀기">🔄 다시 풀기(초기화)</button>
   <button id="lvEnd">■ 평가 끝내기</button>
   <button id="lvX" style="background:#ffd166;color:#1a1300;border-color:#ffd166;font-weight:700">✕ 수업 화면으로</button>
@@ -3033,7 +3034,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
   const shown=l.filter(p=>p.score>0);let rk=0,prev=null;const rows=[];
   shown.forEach((p,i)=>{if(p.score!==prev){rk=i+1;prev=p.score;}if(rk<=top)rows.push([rk,p]);});
   box.innerHTML=`<p style="color:#9ba6d4;font-size:12px;margin:0 0 8px">점수 = 문제마다 빨리, 정확하게 낼수록 높아요 (최고 1000점)</p>`+(rows.map(([rk,p])=>{const md=rk===1?'🥇':rk===2?'🥈':rk===3?'🥉':rk;
-   return `<div class="lvRow${rk<=3?' top':''}" style="grid-template-columns:44px 1fr auto;padding:9px 10px"><div style="text-align:center;font-size:${rk<=3?26:18}px;font-weight:800">${md}</div><div><b style="font-size:19px">${esc(p.name)}</b> <small>${esc(p.nick||'')}</small></div><div style="text-align:right"><b class="p" style="font-size:22px">${p.score.toLocaleString()}</b><small> 점</small></div></div>`;}).join('')||'<p style="color:#9ba6d4">문제를 풀면 순위가 올라와요</p>');
+   return `<div class="lvRow${rk<=3?' top':''}" style="grid-template-columns:44px 1fr auto;padding:9px 10px"><div style="text-align:center;font-size:${rk<=3?26:18}px;font-weight:800">${md}</div><div><b style="font-size:19px">${esc($('#lvNm').value==='nick'?(p.nick||p.num+'번'):p.name)}</b></div><div style="text-align:right"><b class="p" style="font-size:22px">${p.score.toLocaleString()}</b><small> 점</small></div></div>`;}).join('')||'<p style="color:#9ba6d4">문제를 풀면 순위가 올라와요</p>');
   const not=(stat&&stat.list||[]).length-l.length;box.insertAdjacentHTML('beforeend',`<p style="color:#9ba6d4;font-size:13px;margin-top:8px">참여 ${l.length}명${not>0?` · 아직 참여 안 한 학생 ${not}명`:''}</p>`);}
  async function refresh(){if(busy)return;busy=true;try{const j=await call({action:'livestat',cls:$('#lvCls').value,lesson:$('#lvL').value});stat=j;
    if(j.live&&j.live.lesson===$('#lvL').value){st={lesson:j.live.lesson,qi:j.live.qi,open:j.live.open,reveal:j.live.reveal,end:Date.now()+j.live.remain};}else if(st&&Date.now()-openedAt>4000)st=null;
@@ -3049,6 +3050,8 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
  $('#lvCls').onchange=()=>{try{localStorage.setItem('starlab_lvcls',$('#lvCls').value);}catch(e){}stat=null;st=null;list();stage();refresh();};
  $('#lvL').onchange=()=>{stat=null;list();stage();refresh();};
  $('#lvTop').onchange=rank;
+ try{const v=localStorage.getItem('starlab_lvnm');if(v)$('#lvNm').value=v;}catch(e){}
+ $('#lvNm').onchange=()=>{try{localStorage.setItem('starlab_lvnm',$('#lvNm').value);}catch(e){}rank();};
  $('#lvReset').onclick=async()=>{if(!confirm(`${$('#lvCls').value}반 ${$('#lvL').value}차시 실시간 평가를 초기화할까요?\n순위 점수가 0이 되고 학생들이 처음부터 다시 풀 수 있어요. (시트 기록은 지워지지 않아요)`))return;
   try{await call({action:'setlive',cmd:'reset',cls:$('#lvCls').value,lesson:$('#lvL').value});st=null;stat=null;$('#lvMsg').textContent='초기화했어요 · 문항의 ▶ 보기로 다시 시작';list();stage();rank();setTimeout(refresh,600);}catch(e){}};
  $('#lvKeyGo').onclick=()=>{const v=$('#lvKey').value.trim();if(!v)return;try{localStorage.setItem('starlab_tkey',v);}catch(e){}refresh();};
