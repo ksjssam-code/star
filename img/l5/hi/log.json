@@ -1,0 +1,44 @@
+{
+ "glimpse_spec": [
+  [
+   "ok",
+   "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2026/06/STScI-01KTM7Y7M8E1TVXP5KDNQMWRNV.jpg/jcr:content/renditions/2000x1279.jpg",
+   551012
+  ]
+ ],
+ "glimpse_img": [
+  [
+   "ok",
+   "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2026/06/STScI-01KTM4PHQTQEBK0TWEFSNGHHMC.png/jcr:content/renditions/2000x2000.jpg",
+   1022609
+  ]
+ ],
+ "hubble": [
+  [
+   "ok",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/HST-SM4.jpeg?width=1400",
+   262554
+  ]
+ ],
+ "jwst": [
+  [
+   "ok",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/JWST_spacecraft_model_2.png?width=1600",
+   1460978
+  ]
+ ],
+ "hudf": [
+  [
+   "ok",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/Hubble_ultra_deep_field.jpg?width=1600",
+   761108
+  ]
+ ],
+ "webbdeep": [
+  [
+   "ok",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/Webb's_First_Deep_Field.jpg?width=1600",
+   492787
+  ]
+ ]
+}
