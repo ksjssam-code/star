@@ -3,7 +3,7 @@ OUT='img/l6';os.makedirs(OUT,exist_ok=True)
 UA={'User-Agent':'starlab-edu/1.0 (classroom; github ksjssam-code/star)'}
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60) as r:return r.read()
-Q={'naro':['Naro-1','KSLV-I Naro','Naro rocket Naro Space Center'],'uribyol':['Uribyol-1','KITSAT-1','KITSAT'],'danuri':['Danuri','KPLO lunar orbiter','Korea Pathfinder Lunar Orbiter'],'nuri2':['Nuri rocket second launch 2022','Nuri launch']}
+Q={'uribyol':['우리별 1호','우리별1호 인공위성','KITSAT-1 OSCAR 23'],'fallen':['Fallen Astronaut AS15-88-11894','Fallen Astronaut plaque Moon'],'golden':['Voyager Golden Record cover','Voyager Golden Record']}
 import time
 log={}
 for k,qs in Q.items():
@@ -22,4 +22,4 @@ for k,qs in Q.items():
       time.sleep(2)
       log[k].append({'q':q,'none':True})
     except Exception as e: log[k].append({'q':q,'err':str(e)[:150]})
-open(f'{OUT}/log2.json','w').write(json.dumps(log,ensure_ascii=False,indent=1))
+open(f'{OUT}/log3.json','w').write(json.dumps(log,ensure_ascii=False,indent=1))
