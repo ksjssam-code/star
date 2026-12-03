@@ -186,7 +186,7 @@ function focusAll_() {
 function focusFor_(cls) {
   const f = focusAll_(), o = f[cls] || f.all;
   if (!o || Date.now() > Number(o.until)) return null;
-  return { mode: o.mode, L: o.L || '', msg: o.msg || '', until: o.until };
+  return { mode: o.mode, L: o.L || '', S: o.S || '', msg: o.msg || '', until: o.until };
 }
 function focusSet_(p) {
   if (!teacherOk_(String(p.key || ''))) return { ok: false, error: '비밀번호가 맞지 않음', badKey: true };
@@ -195,9 +195,10 @@ function focusSet_(p) {
   const f = focusAll_();
   Object.keys(f).forEach(function (k) { if (!f[k] || Date.now() > Number(f[k].until)) delete f[k]; });
   if (mode === 'off') { if (cls === 'all') { Object.keys(f).forEach(function (k) { delete f[k]; }); } else delete f[cls]; }
-  else if (mode === 'lock' || mode === 'lesson') {
-    const m = Math.max(1, Math.min(120, Number(p.min) || 50));
-    f[cls] = { mode: mode, L: mode === 'lesson' ? String(p.L || '') : '', msg: clip_(String(p.msg || ''), 80), until: Date.now() + m * 60000 };
+  else if (mode === 'lock' || mode === 'lesson' || mode === 'slide') {
+    const m = Math.max(1, Math.min(120, Number(p.min) || 50)), S = String(p.S || '');
+    if (mode === 'slide' && !/^L[1-6]:\d{1,2}:\d{1,2}$/.test(S)) return { ok: false, error: '화면 정보 확인' };
+    f[cls] = { mode: mode, L: mode === 'lesson' ? String(p.L || '') : '', S: mode === 'slide' ? S : '', msg: clip_(String(p.msg || ''), 80), until: Date.now() + m * 60000 };
   } else return { ok: false, error: '알 수 없는 명령' };
   const t = JSON.stringify(f);
   CacheService.getScriptCache().put('FOCUS', t, 21600);

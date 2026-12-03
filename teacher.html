@@ -13,6 +13,7 @@
 html,body{margin:0;height:100%;background:#03060f;color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;overflow:hidden}
 button{font-family:inherit;cursor:pointer;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-weight:500}
 button:hover{border-color:var(--cyan)}
+body.stu #bar,body.stu #notes,body.stu #menu,body.stu #help,body.stu .vreset{display:none!important}body.stu #viewport{bottom:0!important;right:0!important}
 #viewport{position:fixed;left:0;top:0;right:0;bottom:52px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:right .25s}
 body.notes-on #viewport{right:400px}
 #stage{width:1280px;height:720px;position:relative;flex:none;transform-origin:center center;background:radial-gradient(900px 500px at 85% -10%,#1d2c63aa,transparent),radial-gradient(700px 420px at -10% 110%,#3b1d5c66,transparent),var(--bg);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #1a2448}
@@ -188,6 +189,7 @@ td.clk{cursor:pointer;position:relative}td.clk>span{visibility:hidden}td.clk::af
 const TEACHER_HASH='1fa58357';
 (function(){function h(s){let x=0x811c9dc5;for(const b of new TextEncoder().encode(s)){x^=b;x=Math.imul(x,0x01000193)>>>0;}return x.toString(16).padStart(8,'0');}
  const g=document.getElementById('gate');let ok=false;try{ok=sessionStorage.getItem('starlab_t')===TEACHER_HASH;}catch(e){}
+ const STU=new URLSearchParams(location.search).get('stu')==='1';if(STU){document.documentElement.classList.add('stu');ok=true;}
  if(ok)g.remove();else document.getElementById('gateF').onsubmit=e=>{e.preventDefault();const p=document.getElementById('gateP').value;if(h(p)===TEACHER_HASH){try{sessionStorage.setItem('starlab_t',TEACHER_HASH);localStorage.setItem('starlab_tkey',p);}catch(e){}g.remove();}else document.getElementById('gateM').textContent='비밀번호가 다름';};})();
 </script>
 <div id="viewport"><div id="stage">
@@ -2241,7 +2243,7 @@ function show(l,i,dir){if(l!==L){L=l;LESSONS.forEach(k=>$('#'+k).classList.toggl
  window.dispatchEvent(new CustomEvent('slidechange',{detail:{L,i,el:s}}));}
 function updCtr(){const ss=slides(),s=ss[idx],fs=frags(s),v=fs.filter(f=>f.classList.contains('vis')).length;
  $('#ctr').innerHTML=`<b>${idx+1}</b> / ${ss.length} · ${s.dataset.title}`+(fs.length?` <span style="color:var(--gold)">${'●'.repeat(v)}${'○'.repeat(fs.length-v)}</span>`:'');
- $('#prog').style.width=((idx+1)/ss.length*100)+'%';$('#notes .fragi')&&($('#notes .fragi').textContent=fs.length?`이 화면의 단계별 공개: ${v} / ${fs.length}`:'');}
+ $('#prog').style.width=((idx+1)/ss.length*100)+'%';if(window.__onStep)window.__onStep(L,idx,v);$('#notes .fragi')&&($('#notes .fragi').textContent=fs.length?`이 화면의 단계별 공개: ${v} / ${fs.length}`:'');}
 function next(){const s=slides()[idx],f=frags(s).find(f=>!f.classList.contains('vis'));if(f){setFrag(f,true);updCtr();return;}if(idx<slides().length-1)show(L,idx+1,'fwd');}
 function prev(){const s=slides()[idx],vis=frags(s).filter(f=>f.classList.contains('vis'));if(vis.length){setFrag(vis[vis.length-1],false);updCtr();return;}if(idx>0)show(L,idx-1,'back');}
 function renderNotes(){const s=slides()[idx],n=s.querySelector('aside.notes');const t=n?n.dataset.time:'';
@@ -2262,10 +2264,15 @@ function tToggle(){if(tRun){tAcc+=Date.now()-tStart;tRun=false;clearInterval(tIn
 let tPress;tb.addEventListener('pointerdown',()=>{tPress=setTimeout(()=>{tPress=null;tAcc=0;tStart=Date.now();tShow();},700);});
 tb.addEventListener('pointerup',()=>{if(tPress){clearTimeout(tPress);tToggle();}});
 
+/* 학생 화면에 띄우기: 학생용 보기(?stu=1) */
+if(document.documentElement.classList.contains('stu')){document.body.classList.add('stu');
+ window.__stuGo=(l,i,v)=>{if(l!==L||i!==idx)show(l,i,'fwd');const fs=frags(slides()[idx]);fs.forEach((f,k)=>setFrag(f,k<v));setTimeout(fit,30);};
+ window.addEventListener('message',e=>{const d=e.data;if(d&&d.stuGo)window.__stuGo(d.stuGo[0],+d.stuGo[1],+d.stuGo[2]);});
+ try{parent.postMessage({stuReady:1},'*');}catch(e){}}
 $('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bNotes').onclick=toggleNotes;$('#bMenu').onclick=toggleMenu;$('#bFull').onclick=full;
 $('#bHelp').onclick=()=>$('#help').classList.toggle('on');$('#helpClose').onclick=()=>$('#help').classList.remove('on');
 $$('#bar .les button').forEach(b=>b.onclick=()=>show(b.dataset.l,0,'fwd'));
-document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;const so=document.getElementById('stuOv');if(so&&so.style.display==='flex')return;const go=document.getElementById('grOv');if(go&&go.style.display==='flex')return;const ro=document.getElementById('rkOv');if(ro&&ro.style.display==='flex')return;const lo=document.getElementById('lvOv');if(lo&&lo.style.display==='flex')return;
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('stu'))return;const t=e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;const so=document.getElementById('stuOv');if(so&&so.style.display==='flex')return;const go=document.getElementById('grOv');if(go&&go.style.display==='flex')return;const ro=document.getElementById('rkOv');if(ro&&ro.style.display==='flex')return;const lo=document.getElementById('lvOv');if(lo&&lo.style.display==='flex')return;
  if(['ArrowRight','PageDown','Enter'].includes(e.key)||(e.key===' '&&t!=='BUTTON')){e.preventDefault();next();}
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
  else if(e.key==='n'||e.key==='N'||e.key==='ㅜ')toggleNotes();
@@ -3141,6 +3148,7 @@ document.getElementById('bGraph').onclick=()=>{ov.style.display='flex';if(!data.
   <div style="display:grid;gap:8px;margin-top:12px">
    <button class="foB" id="foLock" style="border-color:#ffd166">👀 <b>화면 잠그기</b> <span>학생 화면 전체를 가리고 문구만 보여 줌 · 다른 곳에 못 들어감</span></button>
    <button class="foB" id="foLesson" style="border-color:#6ecbff">📘 <b><select id="foL"><option value="1">1차시</option><option value="2">2차시</option><option value="3">3차시</option><option value="4">4차시</option><option value="5">5차시</option><option value="6">6차시</option><option value="7">총괄평가</option></select> 활동만 열기</b> <span>그 차시 탐구 화면으로 이동 · 다른 차시·게시판으로 못 감</span></button>
+   <button class="foB" id="foSlide" style="border-color:#c3a6ff">📡 <b>지금 보는 화면을 학생에게 띄우기</b> <span>선생님이 넘기는 쪽·공개 단계를 학생 화면이 따라와요 · 그림·시뮬레이션은 학생이 각자 조작 · 다른 곳에 못 감</span></button>
    <button class="foB" id="foOff" style="border-color:#63e6a3">🔓 <b>풀기</b> <span>학생들이 자유롭게 다시 이용</span></button>
   </div>
   <div style="display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap">
@@ -3155,17 +3163,20 @@ document.getElementById('bGraph').onclick=()=>{ov.style.display='flex';if(!data.
 <script>
 (function(){const API='https://script.google.com/macros/s/AKfycbwVO_lDia_o3fxS-EMlgSYQ-qIsqAYlu4HZzlGGnp0u9xTUz_CLxq8wp8zPSaR3stmY/exec';const $=s=>document.getElementById(s);const ov=$('foOv');
  const key=()=>{try{return localStorage.getItem('starlab_tkey')||'';}catch(e){return '';}};const msg=t=>$('foMsg2').innerHTML=t;
+ let bc=null,bcT=null,bcLast='';
+ window.__onStep=(l,i,v)=>{if(!bc)return;const S=l+':'+i+':'+v;if(S===bcLast)return;clearTimeout(bcT);bcT=setTimeout(()=>{bcLast=S;fetch(API+'?'+new URLSearchParams({action:'setfocus',key:key(),cls:bc,mode:'slide',S,min:$('foMin').value})).catch(()=>{});},350);};
  async function send(mode){const k=key();if(!k){$('foKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return;}
   const cls=$('foCls').value;msg('보내는 중…');
-  try{const j=await(await fetch(API+'?'+new URLSearchParams({action:'setfocus',key:k,cls,mode,L:$('foL').value,msg:$('foTxt').value.trim(),min:$('foMin').value}))).json();
+  try{const cur=(location.hash.match(/l(\d)-s(\d+)/)||[]);const vis=document.querySelectorAll('#L'+cur[1]+' > .slide.on .frag.vis').length;const S=cur[1]?'L'+cur[1]+':'+(cur[2]-1)+':'+vis:'';
+  const j=await(await fetch(API+'?'+new URLSearchParams({action:'setfocus',key:k,cls,mode,L:$('foL').value,S,msg:$('foTxt').value.trim(),min:$('foMin').value}))).json();
    if(!j.ok){if(j.badKey){try{localStorage.removeItem('starlab_tkey');}catch(e){}$('foKeyBox').style.display='inline-flex';}msg(j.error==='알 수 없는 요청'?'서버 업데이트가 필요해요 (Apps Script 새 버전 배포)':(j.error||'오류'));return;}
-   $('foKeyBox').style.display='none';const c=cls==='all'?'전체 반':cls+'반';
-   msg(mode==='off'?`🔓 ${c} 수업 집중을 풀었어요`:mode==='lock'?`<b style="color:#ffd166">👀 ${c} 화면 잠금 중</b> (${$('foMin').value}분 뒤 자동으로 풀림)`:`<b style="color:#6ecbff">📘 ${c} ${$('foL').selectedOptions[0].text} 활동만 열림</b> (${$('foMin').value}분 뒤 자동으로 풀림)`);
+   $('foKeyBox').style.display='none';const c=cls==='all'?'전체 반':cls+'반';bc=mode==='slide'?cls:null;bcLast=S;
+   msg(mode==='off'?`🔓 ${c} 수업 집중을 풀었어요`:mode==='slide'?`<b style="color:#c3a6ff">📡 ${c} 학생 화면에 띄우는 중</b> — 이 창을 닫고 수업을 진행하면 학생 화면이 따라와요`:mode==='lock'?`<b style="color:#ffd166">👀 ${c} 화면 잠금 중</b> (${$('foMin').value}분 뒤 자동으로 풀림)`:`<b style="color:#6ecbff">📘 ${c} ${$('foL').selectedOptions[0].text} 활동만 열림</b> (${$('foMin').value}분 뒤 자동으로 풀림)`);
    try{localStorage.setItem('starlab_lvcls',cls);}catch(e){}
-   $('bFocus').textContent=mode==='off'?'🎯 수업 집중':(mode==='lock'?'👀 잠금 중':'📘 '+$('foL').value+'차시만');}
+   $('bFocus').textContent=mode==='off'?'🎯 수업 집중':mode==='slide'?'📡 띄우는 중':(mode==='lock'?'👀 잠금 중':'📘 '+$('foL').value+'차시만');if(mode==='slide')setTimeout(()=>{ov.style.display='none';},900);}
   catch(e){msg('보내기 실패 (인터넷 연결 확인)');}}
  $('bFocus').onclick=()=>{try{const c=localStorage.getItem('starlab_lvcls');if(c)$('foCls').value=c;}catch(e){}const m=location.hash.match(/[Ll](\d)/);if(m)$('foL').value=m[1];ov.style.display='flex';};
- $('foClose').onclick=()=>{ov.style.display='none';};$('foLock').onclick=()=>send('lock');$('foOff').onclick=()=>send('off');
+ $('foClose').onclick=()=>{ov.style.display='none';};$('foLock').onclick=()=>send('lock');$('foSlide').onclick=()=>send('slide');$('foOff').onclick=()=>send('off');
  $('foLesson').onclick=e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='OPTION')return;send('lesson');};
  $('foKeyGo').onclick=()=>{const v=$('foKey').value.trim();if(!v)return;try{localStorage.setItem('starlab_tkey',v);}catch(e){}msg('비밀번호 저장됨 · 버튼을 다시 눌러 주세요');$('foKeyBox').style.display='none';};
 })();

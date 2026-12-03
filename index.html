@@ -187,6 +187,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 .quiz{display:none!important}
 #focusOv{position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 40%,#1a2350,#050814 70%);display:none;align-items:center;justify-content:center;padding:20px;text-align:center}#focusOv.on{display:flex}
 .foCard h2{font-size:44px;margin:14px 0 6px;color:#ffd166}.foCard p{font-size:24px;margin:6px 0;color:#eef1ff}.foCard .small{font-size:16px}
+#slideOv{position:fixed;inset:0;z-index:86;background:#03060f;display:none;flex-direction:column}#slideOv.on{display:flex}#slideBar{background:#2a1f4a;color:#e6dcff;font-size:14px;padding:6px 12px;text-align:center}#slideFr{flex:1;border:0;width:100%}
 #foToast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:95;background:#2a1420;border:1px solid #ff7a90;color:#ffd6de;padding:10px 18px;border-radius:12px;font-size:17px;display:none}
 #liveOv{position:fixed;inset:0;z-index:90;background:#050814ee;display:none;align-items:center;justify-content:center;padding:14px}#liveOv.on{display:flex}
 .lvCard{background:var(--panel);border:2px solid #ff7a90;border-radius:20px;padding:20px 22px;width:min(720px,100%);max-height:94vh;overflow:auto;position:relative}
@@ -255,6 +256,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 </div></div>
 <div id="focusOv"><div class="foCard"><div style="font-size:84px;line-height:1">👀</div><h2 id="foTitle">수업 집중!</h2><p id="foMsg">선생님 화면을 봐 주세요</p><p class="small muted" id="foSub">선생님이 풀어 주면 다시 쓸 수 있어요</p></div></div>
 <div id="foToast"></div>
+<div id="slideOv"><div id="slideBar">📡 선생님 화면 · 그림과 시뮬레이션은 직접 조작해 볼 수 있어요</div><iframe id="slideFr" title="선생님 화면"></iframe></div>
 <div id="liveOv"><div class="lvCard"><div class="lvTop"><b id="lvTitle">⚡ 실시간 평가</b><span id="lvTime">20</span></div><div class="lvBar"><i id="lvBarI"></i></div>
  <div id="lvQ" class="lvQ"></div><div id="lvOpts" class="lvOpts"></div><div id="lvShort" class="lvShort" style="display:none"><input id="lvIn" autocomplete="off" placeholder="답 쓰기"><button id="lvSend" class="pri">제출</button></div>
  <div id="lvState" class="lvState"></div><button id="lvClose" class="lvX" style="display:none">✕ 닫기</button></div></div>
@@ -1283,9 +1285,13 @@ function baseSVG(dest,text){const T=String(text||''),has=re=>re.test(T),W=560,H=
 /* ---------- 수업 집중 (학생) ---------- */
 (function(){let F=null,tt=null;const ov=$('#focusOv');
  function toast(t){const e=$('#foToast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600);}
- function enforce(){if(!F)return;if(F.mode==='lock'){ov.classList.add('on');return;}ov.classList.remove('on');
+ const so=$('#slideOv'),fr=$('#slideFr');let frReady=false,frLast='';
+ let frS='';function go(){if(!frReady||!frS)return;try{fr.contentWindow.postMessage({stuGo:frS.split(':')},'*');frLast=frS;}catch(e){}}
+ window.addEventListener('message',e=>{if(e.data&&e.data.stuReady&&e.source===fr.contentWindow){frReady=true;frLast='';go();}});
+ function slide(S){so.classList.add('on');frS=S;if(!fr.src){const [l,i]=S.split(':');fr.src='teacher.html?stu=1#'+l.toLowerCase()+'-s'+(+i+1);}else if(S!==frLast)go();}
+ function enforce(){if(!F)return;if(F.mode==='slide'){ov.classList.remove('on');if(F.S)slide(F.S);return;}so.classList.remove('on');if(F.mode==='lock'){ov.classList.add('on');return;}ov.classList.remove('on');
   if(F.mode==='lesson'){const want='t'+F.L,h=location.hash.replace('#','');if(typeof isOpen==='function'&&!isOpen(want))return;if(h!==want&&h!=='live'){location.hash='#'+want;if(h)toast(`지금은 ${F.L}차시 활동 시간이에요 📘`);}}}
- window.__focusApply=f=>{const was=F;F=f||null;if(!F){ov.classList.remove('on');document.body.classList.remove('focusing');if(was)toast('🔓 선생님이 수업 집중을 풀었어요');return;}
+ window.__focusApply=f=>{const was=F;F=f||null;if(!F){ov.classList.remove('on');so.classList.remove('on');document.body.classList.remove('focusing');if(was)toast('🔓 선생님이 수업 집중을 풀었어요');return;}
   document.body.classList.add('focusing');$('#foTitle').textContent='수업 집중!';$('#foMsg').textContent=F.msg||'선생님 화면을 봐 주세요';enforce();};
  window.addEventListener('hashchange',()=>setTimeout(enforce,0));
  document.addEventListener('click',e=>{if(!F||F.mode!=='lesson')return;const a=e.target.closest('nav a');if(a&&a.dataset.m!=='t'+F.L&&a.dataset.m!=='live'){e.preventDefault();e.stopPropagation();toast(`지금은 ${F.L}차시 활동 시간이에요 📘`);}},true);
