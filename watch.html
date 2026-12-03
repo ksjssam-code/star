@@ -73,13 +73,13 @@ const CLS=['2-1','2-2','2-3','2-4'];
 const VIEW={"t1": "1차시", "t2": "2차시", "t3": "3차시", "t4": "4차시", "t5": "5차시", "t6": "6차시", "qa": "호기심 은하"};
 let key='',cls='2-1',track={on:false},timer=null;
 function h(s){let x=0x811c9dc5;for(const b of new TextEncoder().encode(s)){x^=b;x=Math.imul(x,0x01000193)>>>0;}return x.toString(16).padStart(8,'0');}
-try{key=sessionStorage.getItem('aw_tkey')||'';cls=localStorage.getItem('aw_cls')||'2-1';}catch(e){}
+try{key=localStorage.getItem('starlab_tkey')||localStorage.getItem('aw_tkey')||sessionStorage.getItem('aw_tkey')||'';cls=localStorage.getItem('starlab_cls')||localStorage.getItem('aw_cls')||'2-1';}catch(e){}
 if(key&&h(key)===TEACHER_HASH)document.getElementById('gate').remove(),start();
-document.getElementById('gateF').onsubmit=e=>{e.preventDefault();const p=document.getElementById('gateP').value;if(h(p)===TEACHER_HASH){key=p;try{sessionStorage.setItem('aw_tkey',p);}catch(e){}document.getElementById('gate').remove();start();}else document.getElementById('gateM').textContent='비밀번호가 다름';};
+document.getElementById('gateF').onsubmit=e=>{e.preventDefault();const p=document.getElementById('gateP').value;if(h(p)===TEACHER_HASH){key=p;try{localStorage.setItem('starlab_tkey',p);localStorage.setItem('aw_tkey',p);}catch(e){}document.getElementById('gate').remove();start();}else document.getElementById('gateM').textContent='비밀번호가 다름';};
 const $=id=>document.getElementById(id);
 const t2=s=>s>=60?Math.floor(s/60)+'분 '+(s%60)+'초':s+'초';
 const hm=ms=>{const d=new Date(ms);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
-function drawCls(){$('clsRow').innerHTML='';CLS.forEach(c=>{const b=document.createElement('button');b.textContent=c+'반';if(c===cls)b.className='on';b.onclick=()=>{cls=c;try{localStorage.setItem('aw_cls',c);}catch(e){}drawCls();load();};$('clsRow').appendChild(b);});}
+function drawCls(){$('clsRow').innerHTML='';CLS.forEach(c=>{const b=document.createElement('button');b.textContent=c+'반';if(c===cls)b.className='on';b.onclick=()=>{cls=c;try{localStorage.setItem('aw_cls',c);localStorage.setItem('starlab_cls',c);}catch(e){}drawCls();load();};$('clsRow').appendChild(b);});}
 function showTrack(){const s=$('status');if(track.on){s.style.color='var(--green)';s.textContent='● 감지 중: '+(track.cls==='all'?'모든 반':track.cls+'반')+' · '+hm(track.until)+'까지';}else{s.style.color='';s.textContent='○ 꺼져 있음';}}
 async function call(q){const r=await fetch(API+'?'+q);return r.json();}
 async function load(){
