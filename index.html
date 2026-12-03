@@ -796,6 +796,25 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
           </tbody></table>
       </div>
     </div>
+    <div class="tlcard" id="bgBox" style="margin:14px 0">
+      <div class="q c" style="margin-top:0">🎈 실제 풍선으로 모둠 실험하기</div>
+      <p class="small muted" style="margin:4px 0 10px">풍선에 붙임딱지(은하) 1~4를 붙이고 ① 조금 분 상태에서 1~2, 1~3, 1~4 거리를 줄자로 재기 → ② 풍선을 더 크게 불어 다시 재기. 모둠원이 각자 재어 입력하고 <b>5차시 제출</b> → <b>모둠 자료 모으기</b>를 누르면 모둠원 측정값이 한 표로 모여요.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+        <div><div class="small" style="margin-bottom:4px">👥 우리 모둠 번호</div><div class="btns predict" data-f="풍선-모둠"><button>1모둠</button><button>2모둠</button><button>3모둠</button><button>4모둠</button><button>5모둠</button><button>6모둠</button><button>7모둠</button><button>8모둠</button></div></div>
+        <div><div class="small" style="margin-bottom:4px">모둠원 이름</div><textarea data-f="풍선-모둠원" placeholder="예: 김민준, 이서연, 박지호, 최유나" style="min-height:44px"></textarea></div>
+      </div>
+      <table class="intab" style="margin-top:10px"><thead><tr><th>붙임딱지(은하)</th><th>팽창 전 거리 (cm)</th><th>팽창 후 거리 (cm)</th><th>늘어난 거리 (cm)</th><th>몇 배?</th></tr></thead>
+        <tbody id="bgIn" data-f="풍선-내 측정(쌍/전/후)">
+          <tr><td>1 ~ 2</td><td><input inputmode="decimal" maxlength="6"></td><td><input inputmode="decimal" maxlength="6"></td><td class="calc"></td><td class="calc"></td></tr>
+          <tr><td>1 ~ 3</td><td><input inputmode="decimal" maxlength="6"></td><td><input inputmode="decimal" maxlength="6"></td><td class="calc"></td><td class="calc"></td></tr>
+          <tr><td>1 ~ 4</td><td><input inputmode="decimal" maxlength="6"></td><td><input inputmode="decimal" maxlength="6"></td><td class="calc"></td><td class="calc"></td></tr>
+        </tbody></table>
+      <p class="small muted" style="margin:4px 0">늘어난 거리와 몇 배는 자동으로 계산돼요.</p>
+      <div id="bgData" data-f="풍선-측정 데이터" hidden></div>
+      <div class="btns" style="align-items:center"><button id="bgLoad">👥 모둠 자료 모으기</button><span class="small muted" id="bgMsg"></span></div>
+      <div id="bgAll" style="margin-top:8px"></div>
+      <div id="bgSum" data-f="풍선-모둠 측정 모음" hidden></div>
+    </div>
     <div class="q g">① 풍선을 더 크게 불면 1~2, 1~3 사이 거리는 어떻게 변하나? 어느 쪽이 더 많이 늘어났나?</div>
     <textarea data-f="발견-붙임딱지 거리 변화" placeholder="측정 결과로 설명"></textarea>
     <div class="btns"><button class="rv" data-t="r51">정리 확인</button></div>
@@ -1106,7 +1125,7 @@ window.addEventListener('hashchange',route);
 /* ---------- predictions / reveal / autosave ---------- */
 function key(){if(PREVIEW)return 'starlab_ans_preview';return user?'starlab_ans_'+user.cls+'_'+user.num:'starlab_ans_guest';}
 function save(){const d={tbl:tableVals(),tbs:{},spPred:($('#spPred')||{}).value||''};$$('tbody[data-f]').forEach(tb=>{if(tb.id!=='pxIn')d.tbs[tb.id]=[...tb.querySelectorAll('input,select')].map(e=>e.value);});$$('textarea[data-f]').forEach(t=>d['t:'+t.dataset.f]=t.value);$$('.predict[data-f]').forEach(p=>{const s=p.querySelector('button.sel');if(s)d['p:'+p.dataset.f]=s.textContent;});try{localStorage.setItem(key(),JSON.stringify(d));}catch(e){}}
-function restore(){if(typeof faRender==='function'&&FA_DATA){['1','2','3','4','5','6'].forEach(L=>{if(document.getElementById('quiz'+L))faRender('quiz'+L,L);});}if(window.__objRender)window.__objRender();if(window.__questRender)window.__questRender();let d={};try{d=JSON.parse(localStorage.getItem(key())||'{}');}catch(e){}
+function restore(){if(typeof faRender==='function'&&FA_DATA){['1','2','3','4','5','6'].forEach(L=>{if(document.getElementById('quiz'+L))faRender('quiz'+L,L);});}if(window.__bgRender)window.__bgRender();if(window.__objRender)window.__objRender();if(window.__questRender)window.__questRender();let d={};try{d=JSON.parse(localStorage.getItem(key())||'{}');}catch(e){}
  $$('tbody[data-f]').forEach(tb=>{if(tb.id==='pxIn')return;const v=(d.tbs||{})[tb.id];if(!v)return;if(tb.id==='luxIn'&&typeof luxAddRow==='function'){while(tb.querySelectorAll('input').length<v.length)luxAddRow();}tb.querySelectorAll('input,select').forEach((e,i)=>{if(v[i]!=null)e.value=v[i];});});if($('#spPred'))$('#spPred').value=d.spPred||'';
  $('#pxIn').innerHTML='';const tv=(d.tbl&&d.tbl.length)?d.tbl:[['S','','',''],['T','','',''],['U','','',''],['S','','',''],['T','','',''],['U','','','']];tv.forEach(v=>addRow(v));
  $$('textarea[data-f]').forEach(t=>{t.value=d['t:'+t.dataset.f]||'';});
@@ -1856,6 +1875,39 @@ const GX=(function(){if(!U||!document.getElementById('gTop'))return null;let G=n
  window.__questRender=()=>{load();sync();draw();};window.__questRender();
 })();
 
+/* ---------- 5차시 실제 풍선 모둠 실험 ---------- */
+(function(){const box=$('#bgBox');if(!box)return;const tb=$('#bgIn'),PR=['1~2','1~3','1~4'];let G={};
+ const num=v=>{v=String(v||'').replace(',','.').trim();return v===''||isNaN(+v)?null:+v;};
+ const fmt=v=>v==null?'':String(Math.round(v*10)/10);
+ function mine(){return [...tb.querySelectorAll('tr')].map(tr=>{const i=tr.querySelectorAll('input');return [num(i[0].value),num(i[1].value)];});}
+ function calc(){const M=mine();[...tb.querySelectorAll('tr')].forEach((tr,k)=>{const [a,b]=M[k],c=tr.querySelectorAll('td.calc');c[0].textContent=a!=null&&b!=null?fmt(b-a):'';c[1].textContent=a&&b!=null?fmt(b/a)+'배':'';});
+  const D={};M.forEach((m,k)=>{if(m[0]!=null||m[1]!=null)D[PR[k]]=m;});$('#bgData').textContent=Object.keys(D).length?JSON.stringify(D):'';}
+ tb.addEventListener('input',calc);
+ const GK=()=>key()+'_bg';try{G=JSON.parse(localStorage.getItem(GK())||'{}');}catch(e){G={};}
+ function table(){const names=Object.keys(G);if(!names.length){$('#bgAll').innerHTML='';$('#bgSum').textContent='';return;}
+  const rows=[],avg=PR.map(()=>[[],[]]);
+  names.forEach(n=>{const d=G[n];rows.push(`<tr><td>${esc(n)}</td>`+PR.map((p,k)=>{const m=d[p]||[];if(m[0]!=null)avg[k][0].push(m[0]);if(m[1]!=null)avg[k][1].push(m[1]);return `<td>${m[0]!=null?fmt(m[0]):'-'} → ${m[1]!=null?fmt(m[1]):'-'}</td>`;}).join('')+'</tr>');});
+  const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const av=PR.map((p,k)=>[mean(avg[k][0]),mean(avg[k][1])]);
+  $('#bgAll').innerHTML=`<table class="intab"><thead><tr><th>측정한 사람</th>${PR.map(p=>`<th>${p} 전 → 후 (cm)</th>`).join('')}</tr></thead><tbody>${rows.join('')}
+   <tr style="background:#ffd16614"><td><b>모둠 평균</b></td>${av.map(a=>`<td><b>${a[0]!=null?fmt(a[0]):'-'} → ${a[1]!=null?fmt(a[1]):'-'}</b></td>`).join('')}</tr>
+   <tr style="background:#63e6a314"><td><b>늘어난 거리 · 몇 배</b></td>${av.map(a=>`<td><b>${a[0]!=null&&a[1]!=null?`+${fmt(a[1]-a[0])} cm · ${a[0]?fmt(a[1]/a[0])+'배':''}`:'-'}</b></td>`).join('')}</tr></tbody></table>
+   <p class="small muted" style="margin:4px 0">💡 처음 거리가 먼 쌍일수록 늘어난 거리는 어떻게 될까? 몇 배는 어떤가?</p>`;
+  $('#bgSum').textContent=names.map(n=>n+': '+PR.map(p=>{const m=G[n][p]||[];return `${p} ${m[0]!=null?fmt(m[0]):'-'}→${m[1]!=null?fmt(m[1]):'-'}`;}).join(', ')).join('\n')+'\n평균: '+PR.map((p,k)=>`${p} ${av[k][0]!=null?fmt(av[k][0]):'-'}→${av[k][1]!=null?fmt(av[k][1]):'-'}`).join(', ');}
+ $('#bgLoad').onclick=async()=>{const m=$('#bgMsg'),gb=box.querySelector('[data-f="풍선-모둠"] button.sel'),g=gb?gb.textContent:'';
+  if(!g){m.style.color='#ff7a90';m.textContent='먼저 모둠 번호를 고르기';return;}
+  calc();const my=$('#bgData').textContent;G={};if(my&&user)G[user.name||'나']=JSON.parse(my);
+  if(PREVIEW||!user||!user.pin){table();m.style.color='#ffd166';m.textContent='로그인한 학생 화면에서 모둠원 자료를 모을 수 있음';return;}
+  m.style.color='#9ba6d4';m.textContent='모으는 중…';
+  try{const j=await api({action:'groupAll',group:g,lesson:'5'});const ms=j.members||[];let n=0;
+   ms.forEach(mb=>{const f=mb.fields||{};const v=f['풍선-측정 데이터'];if(v){try{G[mb.name]=JSON.parse(v);n++;}catch(e){}}
+    const ta=box.querySelector('[data-f="풍선-모둠원"]'),t=f['풍선-모둠원'];if(t){const set=new Set(ta.value.split(/[,，、\s]+/).filter(Boolean));t.split(/[,，、\s]+/).filter(Boolean).forEach(x=>set.add(x));ta.value=[...set].join(', ');}});
+   try{localStorage.setItem(GK(),JSON.stringify(G));}catch(e){}table();save();
+   m.style.color=n?'#63e6a3':'#ffd166';m.textContent=n?`✔ 모둠원 ${n}명의 측정값을 모았어요`:`아직 ${g}에서 제출한 친구가 없어요. 모둠원이 먼저 5차시를 제출하기`;}
+  catch(e){table();m.style.color='#ff7a90';m.textContent=e.message==='알 수 없는 요청'?'선생님께: 서버 업데이트가 필요해요':'모으기 실패: 인터넷 연결 확인';}};
+ window.__bgRender=()=>{try{G=JSON.parse(localStorage.getItem(GK())||'{}');}catch(e){G={};}calc();table();};
+ setTimeout(window.__bgRender,50);
+})();
 /* ---------- 5차시 풍선 · 팽창 모형 ---------- */
 const BL=(function(){const c=document.getElementById('blC');if(!c||!U)return null;const B=U.Balloon(U.setup(c));
  const out=()=>{const k=B.R/8;$('#blRo').textContent=k===1?'처음 크기':k.toFixed(2).replace(/\.?0+$/,'')+'배';};

@@ -447,10 +447,10 @@ function mine_(d) {
   return { ok: true, data: out };
 }
 
-/* 모둠원 전원의 자료 (나는 빼고, 대표 먼저) — 6차시: 탐사 계획 / 4차시: 관측 퀘스트 */
+/* 모둠원 전원의 자료 (나는 빼고, 대표 먼저) — 6차시: 탐사 계획 / 4차시: 관측 퀘스트 / 5차시: 풍선 실험 */
 function groupAll_(d) {
-  const g = String(d.group || ''), L = String(d.lesson || '6') === '4' ? '4' : '6';
-  const P = L === '4' ? '퀘스트-' : '계획-';
+  const g = String(d.group || ''), L0 = String(d.lesson || '6'), L = (L0 === '4' || L0 === '5') ? L0 : '6';
+  const P = L === '4' ? '퀘스트-' : L === '5' ? '풍선-' : '계획-';
   const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(sheetName_(L));
   if (!g || !s || s.getLastRow() < 2) return { ok: true, members: [] };
   const v = s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues();
