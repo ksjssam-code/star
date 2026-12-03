@@ -1301,7 +1301,7 @@ function baseSVG(dest,text){const T=String(text||''),has=re=>re.test(T),W=560,H=
  const NUM=['①','②','③','④','⑤'];let cur=null,deadline=0,tick=null,polling=false;
  const ST=()=>{try{return JSON.parse(localStorage.getItem('starlab_live')||'{}');}catch(e){return {};}};
  const SV=o=>{try{localStorage.setItem('starlab_live',JSON.stringify(o));}catch(e){}};
- const q=(L,i)=>(window.FA_DATA&&FA_DATA[L]||[])[i];
+ const q=(L,i)=>i>=100?((window.FA_LIVE||{})[L]||[])[i-100]:(window.FA_DATA&&FA_DATA[L]||[])[i];
  function mine(){const o=ST(),ks=Object.keys(o).filter(k=>o[k].day===new Date().toDateString());const el=$('#lvMine');if(!el)return;
   if(!ks.length){el.textContent='아직 푼 문제가 없음';return;}
   const ok=ks.filter(k=>o[k].res==='O').length;el.innerHTML=`맞힌 문제 <b style="color:var(--gold)">${ok}</b> / ${ks.length} · `+ks.map(k=>`${o[k].L}차시 ${o[k].qi+1}번 ${o[k].res==='O'?'⭕':o[k].res==='X'?'❌':'⏳'}`).join(' · ');}
