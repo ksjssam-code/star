@@ -2130,7 +2130,7 @@ const TEACHER_HASH='1fa58357';
 <div id="lvOv" style="position:fixed;inset:0 0 52px 0;z-index:28;background:#0a0f1f;display:none;flex-direction:column;font-family:'Noto Sans KR',sans-serif;color:#eef1ff">
  <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid #2a3666;background:#0c1328;flex-wrap:wrap">
   <b style="color:#ff7a90;font-size:17px">⚡ 실시간 평가</b>
-  <select id="lvCls"><option>2-1</option><option>2-2</option><option>2-3</option><option>2-4</option></select>
+  <select id="lvCls"><option value="view">👁 미리보기</option><option>2-1</option><option>2-2</option><option>2-3</option><option>2-4</option></select>
   <select id="lvL"><option value="1">1차시 별까지의 거리</option><option value="2">2차시 별의 등급과 밝기</option><option value="3">3차시 별의 표면 온도와 색</option><option value="4">4차시 우리은하</option><option value="5">5차시 팽창하는 우주</option><option value="6">6차시 우주 탐사</option></select>
   <label style="color:#9ba6d4;font-size:14px">시간 <select id="lvDur"><option>10</option><option selected>20</option><option>30</option><option>45</option></select>초</label>
   <span id="lvMsg" style="color:#9ba6d4;font-size:14px"></span>
@@ -2199,7 +2199,7 @@ const TEACHER_HASH='1fa58357';
   <button id="bStu" style="color:#6ad1ff">🧑‍🎓 학생 탐구</button>
   <button id="bGraph" style="color:#63e6a3">📊 학생 그래프</button>
   <button id="bRank" style="color:#ffb86b">⭐ 학생 등급</button>
-  <select id="gCls" title="이 반에 수업 집중·화면 띄우기·실시간 평가·이탈 감지가 적용돼요" style="font-size:15px;padding:6px 8px;border-radius:10px;border:2px solid #ffd166;background:#1a1530;color:#ffd166;font-weight:800"><option value="2-1">2-1반</option><option value="2-2">2-2반</option><option value="2-3">2-3반</option><option value="2-4">2-4반</option></select>
+  <select id="gCls" title="이 반에 수업 집중·화면 띄우기·실시간 평가·이탈 감지가 적용돼요 · 👁 미리보기는 학생 화면에 아무것도 보내지 않아요" style="font-size:15px;padding:6px 8px;border-radius:10px;border:2px solid #ffd166;background:#1a1530;color:#ffd166;font-weight:800"><option value="2-1">2-1반</option><option value="2-2">2-2반</option><option value="2-3">2-3반</option><option value="2-4">2-4반</option><option value="view">👁 미리보기</option></select>
   <button id="bCast" style="color:#c3a6ff">📡 화면 띄우기</button>
   <button id="bFocus" style="color:#63e6a3">🎯 수업 집중</button>
   <button id="bTrack" style="color:#ff7a90">🚨 이탈 감지</button>
@@ -3028,7 +3028,8 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
  const items=L=>(window.FA_DATA&&FA_DATA[L]||[]).map((it,i)=>({it,i})).filter(x=>TYPES.includes(x.it.t)).concat(((window.FA_LIVE||{})[L]||[]).map((it,k)=>({it,i:100+k})));
  const strip=h=>String(h).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
  function ansOf(it){return it.t==='short'?{t:'short',acc:it.acc}:{t:it.t,a:it.a};}
- async function call(p){const k=key();if(!k){$('#lvKeyBox').style.display='inline-flex';$('#lvMsg').textContent='교사용 페이지 비밀번호 입력';throw new Error('key');}
+ const PV=()=>$('#lvCls').value==='view';
+ async function call(p){if(PV()){$('#lvKeyBox').style.display='none';return p.action==='livestat'?{ok:true,list:[],cur:{submitted:0,correct:0},total:0,live:null}:{ok:true};}const k=key();if(!k){$('#lvKeyBox').style.display='inline-flex';$('#lvMsg').textContent='교사용 페이지 비밀번호 입력';throw new Error('key');}
   const j=await (await fetch(API_URL+'?'+new URLSearchParams(Object.assign({key:k},p)))).json();
   if(!j.ok){if(j.badKey){try{localStorage.removeItem('starlab_tkey');}catch(e){}$('#lvKeyBox').style.display='inline-flex';}$('#lvMsg').textContent=j.error==='알 수 없는 요청'?'서버 업데이트가 필요해요':(j.error||'오류');throw new Error(j.error);}
   $('#lvKeyBox').style.display='none';return j;}
@@ -3037,26 +3038,26 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
   box.innerHTML=items(L).map(({it,i},n)=>{const c=st&&st.lesson===L&&st.qi===i,pq=per[i+1];
    return `<div class="lvItem${c?' cur':''}"><div class="t"><b>${n+1}.</b> ${esc(strip(it.q))}</div><div class="r">${it.t==='short'?'단답형':'객관식'}${pq?` · 제출 ${pq.n}명`:''}<button data-qi="${i}">▶ 보기</button></div></div>`;}).join('')||'<p style="color:#9ba6d4">이 차시에는 문항이 없어요</p>';
   box.querySelectorAll('button[data-qi]').forEach(b=>b.onclick=()=>openQ(+b.dataset.qi));}
- function stage(){const box=$('#lvStage');if(!st||st.lesson!==$('#lvL').value){box.innerHTML='<div style="color:#9ba6d4;font-size:20px;margin:auto;text-align:center">왼쪽에서 문항의 <b style="color:#ffd166">▶ 보기</b>를 누르면<br>선택한 반 학생 화면에 문제가 동시에 열려요</div>';return;}
+ function stage(){const box=$('#lvStage');if(!st||st.lesson!==$('#lvL').value){box.innerHTML='<div style="color:#9ba6d4;font-size:20px;margin:auto;text-align:center">왼쪽에서 문항의 <b style="color:#ffd166">▶ 보기</b>를 누르면<br>'+(PV()?'<b style="color:#6ecbff">👁 미리보기</b> — 나만 보고, 학생 화면에는 열리지 않아요':'선택한 반 학생 화면에 문제가 동시에 열려요')+'</div>';return;}
   const it=QG(st.lesson,st.qi);if(!it)return;const rem=Math.max(0,st.end-Date.now()),open=st.open&&rem>0;
   const cur=stat&&stat.cur||{submitted:0,correct:0},tot=stat&&stat.total||0;
   const opts=it.t==='short'?`<div class="lvOpt" style="color:#9ba6d4">✍ 학생이 답을 직접 써요${st.reveal?` · 정답: <b style="color:#63e6a3">${esc(it.acc[0])}</b>`:''}</div>`:(it.o||[]).map((t,i)=>`<div class="lvOpt${st.reveal&&i===it.a?' ok':''}"><b>${NUM[i]}</b> ${t}</div>`).join('');
-  box.innerHTML=`<div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1;color:#ff7a90;font-weight:700">${st.lesson}차시 ${items(st.lesson).findIndex(x=>x.i===st.qi)+1}번 · ${$('#lvCls').value}반</div><div class="lvTimer">${open?Math.ceil(rem/1000):(st.reveal?'✅':'⏹')}</div></div>
+  box.innerHTML=`<div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1;color:#ff7a90;font-weight:700">${st.lesson}차시 ${items(st.lesson).findIndex(x=>x.i===st.qi)+1}번 · ${PV()?'👁 미리보기 (학생 화면에 안 열림)':$('#lvCls').value+'반'}</div><div class="lvTimer">${open?Math.ceil(rem/1000):(st.reveal?'✅':'⏹')}</div></div>
    <div class="lvBig">${it.q}</div>${opts}
    <div class="lvNums"><div><b>${cur.submitted}<small style="font-size:20px;color:#9ba6d4"> / ${tot}</small></b><span>제출한 학생</span></div><div><b>${open?'?':cur.correct}</b><span>맞힌 학생${open?' (시간이 끝나면 공개)':''}</span></div></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">${open?'<button id="lvStop">⏹ 지금 닫기</button>':''}${!st.reveal?'<button id="lvRev" style="background:#63e6a3;color:#04210f;border-color:#63e6a3;font-weight:700">✅ 정답 공개</button>':''}<button id="lvNext">⏭ 다음 문항 보기</button></div>`;
   const b1=$('#lvStop'),b2=$('#lvRev');if(b1)b1.onclick=()=>cmd('close');if(b2)b2.onclick=()=>cmd('reveal');
   $('#lvNext').onclick=()=>{const its=items(st.lesson),k=its.findIndex(x=>x.i===st.qi);if(its[k+1])openQ(its[k+1].i);else $('#lvMsg').textContent='마지막 문항이에요';};}
  function rank(){const box=$('#lvRank');const l=(stat&&stat.list||[]).filter(p=>p.answered>0);const top=+$('#lvTop').value;
-  $('#lvRankSub').textContent=`${$('#lvCls').value}반 · ${$('#lvL').value}차시`;
+  $('#lvRankSub').textContent=PV()?'👁 미리보기 · 학생 화면에 안 보내요':`${$('#lvCls').value}반 · ${$('#lvL').value}차시`;
   const shown=l.filter(p=>p.score>0);let rk=0,prev=null;const rows=[];
   shown.forEach((p,i)=>{if(p.score!==prev){rk=i+1;prev=p.score;}if(rk<=top)rows.push([rk,p]);});
   box.innerHTML=`<p style="color:#9ba6d4;font-size:12px;margin:0 0 8px">점수 = 문제마다 빨리, 정확하게 낼수록 높아요 (최고 1000점)</p>`+(rows.map(([rk,p])=>{const md=rk===1?'🥇':rk===2?'🥈':rk===3?'🥉':rk;
    return `<div class="lvRow${rk<=3?' top':''}" style="grid-template-columns:44px 1fr auto;padding:9px 10px"><div style="text-align:center;font-size:${rk<=3?26:18}px;font-weight:800">${md}</div><div><b style="font-size:19px">${esc($('#lvNm').value==='nick'?(p.nick||p.num+'번'):p.name)}</b></div><div style="text-align:right"><b class="p" style="font-size:22px">${p.score.toLocaleString()}</b><small> 점</small></div></div>`;}).join('')||'<p style="color:#9ba6d4">문제를 풀면 순위가 올라와요</p>');
   const not=(stat&&stat.list||[]).length-l.length;box.insertAdjacentHTML('beforeend',`<p style="color:#9ba6d4;font-size:13px;margin-top:8px">참여 ${l.length}명${not>0?` · 아직 참여 안 한 학생 ${not}명`:''}</p>`);}
  async function refresh(){if(busy)return;busy=true;try{const j=await call({action:'livestat',cls:$('#lvCls').value,lesson:$('#lvL').value});stat=j;
-   if(j.live&&j.live.lesson===$('#lvL').value){st={lesson:j.live.lesson,qi:j.live.qi,open:j.live.open,reveal:j.live.reveal,end:Date.now()+j.live.remain};}else if(st&&Date.now()-openedAt>4000)st=null;
-   $('#lvMsg').textContent='실시간 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});list();stage();rank();}catch(e){}finally{busy=false;}}
+   if(PV()){}else if(j.live&&j.live.lesson===$('#lvL').value){st={lesson:j.live.lesson,qi:j.live.qi,open:j.live.open,reveal:j.live.reveal,end:Date.now()+j.live.remain};}else if(st&&Date.now()-openedAt>4000)st=null;
+   $('#lvMsg').textContent=PV()?'👁 미리보기 중':'실시간 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});list();stage();rank();}catch(e){}finally{busy=false;}}
  async function openQ(i){const L=$('#lvL').value,it=QG(L,i);try{await call({action:'setlive',cmd:'open',cls:$('#lvCls').value,lesson:L,qi:i,dur:$('#lvDur').value,ans:JSON.stringify(ansOf(it))});
    openedAt=Date.now();st={lesson:L,qi:i,open:true,reveal:false,end:Date.now()+(+$('#lvDur').value)*1000};list();stage();setTimeout(refresh,800);}catch(e){}}
  async function cmd(c){try{await call({action:'setlive',cmd:c});if(st){if(c!=='open')st.open=false;if(c==='reveal')st.reveal=true;}stage();setTimeout(refresh,500);}catch(e){}}
@@ -3176,7 +3177,7 @@ document.getElementById('bGraph').onclick=()=>{ov.style.display='flex';if(!data.
  const key=()=>{try{return localStorage.getItem('starlab_tkey')||'';}catch(e){return '';}};const msg=t=>$('foMsg2').innerHTML=t;
  let bc=null,bcT=null,bcLast='';
  window.__onStep=(l,i,v)=>{if(!bc)return;const S=l+':'+i+':'+v;if(S===bcLast)return;clearTimeout(bcT);bcT=setTimeout(()=>{bcLast=S;fetch(API+'?'+new URLSearchParams({action:'setfocus',key:key(),cls:bc,mode:'slide',S,min:$('foMin').value})).catch(()=>{});},350);};
- async function send(mode,co){const k=key();if(!k){$('foKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return;}
+ async function send(mode,co){if((co||$('foCls').value)==='view'||(!co&&G.value==='view')){alert('👁 미리보기 상태예요.\n아래 버튼 줄에서 반(2-1~2-4)을 먼저 골라 주세요.');return;}const k=key();if(!k){$('foKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return;}
   const cls=co||$('foCls').value;msg('보내는 중…');
   try{const cur=(location.hash.match(/l(\d)-s(\d+)/)||[]);const vis=document.querySelectorAll('#L'+cur[1]+' > .slide.on .frag.vis').length;const S=cur[1]?'L'+cur[1]+':'+(cur[2]-1)+':'+vis:'';
   const j=await(await fetch(API+'?'+new URLSearchParams({action:'setfocus',key:k,cls,mode,L:$('foL').value,S,msg:$('foTxt').value.trim(),min:$('foMin').value}))).json();
@@ -3188,16 +3189,16 @@ document.getElementById('bGraph').onclick=()=>{ov.style.display='flex';if(!data.
   catch(e){msg('보내기 실패 (인터넷 연결 확인)');}}
  const G=$('gCls');const gget=()=>{try{return localStorage.getItem('starlab_cls')||localStorage.getItem('starlab_lvcls')||'2-1';}catch(e){return '2-1';}};
  G.value=gget();window.__gCls=()=>G.value;
- G.onchange=()=>{try{localStorage.setItem('starlab_cls',G.value);localStorage.setItem('starlab_lvcls',G.value);localStorage.setItem('aw_cls',G.value);}catch(e){}$('foCls').value=G.value;const lc=document.getElementById('lvCls');if(lc&&lc.value!==G.value){lc.value=G.value;lc.dispatchEvent(new Event('change'));}
-  if(bc){send('off',bc).then(()=>send('slide'));}};
+ G.onchange=()=>{try{localStorage.setItem('starlab_cls',G.value);localStorage.setItem('starlab_lvcls',G.value);if(G.value!=='view')localStorage.setItem('aw_cls',G.value);}catch(e){}if(G.value!=='view')$('foCls').value=G.value;const lc=document.getElementById('lvCls');if(lc&&lc.value!==G.value){lc.value=G.value;lc.dispatchEvent(new Event('change'));}
+  if(bc){send('off',bc).then(()=>{if(G.value!=='view')send('slide');});}};
  $('foCls').onchange=()=>{if($('foCls').value!=='all'){G.value=$('foCls').value;G.onchange();}};
  $('bCast').onclick=()=>{if(bc)send('off',bc);else send('slide',G.value);};
  let trackOn=false;const trackShow=()=>{$('bTrack').textContent=trackOn?'🚨 감지 중 ('+trackOn+')':'🚨 이탈 감지';$('bTrack').style.background=trackOn?'#ff7a9033':'';};
- $('bTrack').onclick=async()=>{const k=key();if(!k){ov.style.display='flex';$('foKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return;}
+ $('bTrack').onclick=async()=>{if(!trackOn&&G.value==='view'){alert('👁 미리보기 상태예요.\n아래 버튼 줄에서 반을 먼저 골라 주세요.');return;}const k=key();if(!k){ov.style.display='flex';$('foKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return;}
   try{const j=await(await fetch(API+'?'+new URLSearchParams(trackOn?{action:'settrack',on:'0',key:k}:{action:'settrack',on:'1',cls:G.value,min:'50',key:k}))).json();
    if(j.ok){trackOn=trackOn?false:G.value+'반';trackShow();}else alert(j.error||'오류');}catch(e){alert('연결 실패');}};
  fetch(API+'?action=track').then(r=>r.json()).then(j=>{if(j&&j.track&&j.track.on){trackOn=(j.track.cls==='all'?'모든 ':j.track.cls)+'반';trackShow();}}).catch(()=>{});
- $('bFocus').onclick=()=>{$('foCls').value=G.value;const m=location.hash.match(/[Ll](\d)/);if(m)$('foL').value=m[1];ov.style.display='flex';};
+ $('bFocus').onclick=()=>{if(G.value!=='view')$('foCls').value=G.value;const m=location.hash.match(/[Ll](\d)/);if(m)$('foL').value=m[1];ov.style.display='flex';};
  $('foClose').onclick=()=>{ov.style.display='none';};$('foLock').onclick=()=>send('lock');$('foSlide').onclick=()=>send('slide');$('foOff').onclick=()=>send('off');
  $('foLesson').onclick=e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='OPTION')return;send('lesson');};
  $('foKeyGo').onclick=()=>{const v=$('foKey').value.trim();if(!v)return;try{localStorage.setItem('starlab_tkey',v);}catch(e){}msg('비밀번호 저장됨 · 버튼을 다시 눌러 주세요');$('foKeyBox').style.display='none';};
