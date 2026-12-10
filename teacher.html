@@ -2148,7 +2148,7 @@ const TEACHER_HASH='1fa58357';
   <button id="lvX" style="background:#ffd166;color:#1a1300;border-color:#ffd166;font-weight:700">✕ 수업 화면으로</button>
  </div>
  <div style="flex:1;display:grid;grid-template-columns:300px 1fr 340px;gap:12px;padding:12px;min-height:0">
-  <div class="lvPane"><h3>문항 <small>보기를 누르면 학생 화면에 열림</small></h3><div id="lvList"></div></div>
+  <div class="lvPane"><h3>문항 <small>보기를 누르면 학생 화면에 열림</small> <button id="lvPeek" title="열지 않은 문항 내용은 숨겨져 있어요 (TV에 띄울 때 미리보기 방지)" style="font-size:12px;padding:2px 8px;margin-left:4px">🙈 내용 숨김</button></h3><div id="lvList"></div></div>
   <div class="lvPane" id="lvStage"><div style="color:#9ba6d4;font-size:20px;margin:auto;text-align:center">왼쪽에서 문항의 <b style="color:#ffd166">▶ 보기</b>를 누르면<br>선택한 반 학생 화면에 문제가 동시에 열려요</div></div>
   <div class="lvPane"><h3>🏆 순위 <small id="lvRankSub"></small></h3><div class="lvGift"><span>🎁 간식</span><input id="lvGift" placeholder="예: 1,3,7" autocomplete="off"><span>등</span><button id="lvGiftR" title="참여한 학생 순위 중에서 무작위로 3개 뽑기">🎲</button><button id="lvGiftC" title="지우기">✕</button></div><div id="lvRank"></div></div>
  </div>
@@ -3040,7 +3040,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
 <script>
 /* ---------- 교사용: 실시간 평가 ---------- */
 (function(){const API_URL='https://script.google.com/macros/s/AKfycbwVO_lDia_o3fxS-EMlgSYQ-qIsqAYlu4HZzlGGnp0u9xTUz_CLxq8wp8zPSaR3stmY/exec';const $=s=>document.querySelector(s);const ov=$('#lvOv');if(!ov)return;
- const NUM=['①','②','③','④','⑤'],TYPES=['mc','two','short'];let st=null,stat=null,timer=null,busy=false,openedAt=0;
+ const NUM=['①','②','③','④','⑤'],TYPES=['mc','two','short'];let st=null,stat=null,timer=null,busy=false,openedAt=0,peek=false;const seen=new Set();
  const key=()=>{try{return localStorage.getItem('starlab_tkey')||'';}catch(e){return '';}};
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const QG=(L,i)=>i>=100?((window.FA_LIVE||{})[L]||[])[i-100]:((window.FA_DATA||{})[L]||[])[i];
@@ -3055,7 +3055,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
  function list(){const L=$('#lvL').value,box=$('#lvList'),per={};
   (stat&&stat.list||[]).forEach(p=>Object.keys(p.q||{}).forEach(k=>{per[k]=per[k]||{n:0,c:0};per[k].n++;if(p.q[k]==='O')per[k].c++;}));
   box.innerHTML=items(L).map(({it,i},n)=>{const c=st&&st.lesson===L&&st.qi===i,pq=per[i+1];
-   return `<div class="lvItem${c?' cur':''}"><div class="t"><b>${n+1}.</b> ${esc(strip(it.q))}</div><div class="r">${it.t==='short'?'단답형':'객관식'}${pq?` · 제출 ${pq.n}명`:''}<button data-qi="${i}">▶ 보기</button></div></div>`;}).join('')||'<p style="color:#9ba6d4">이 차시에는 문항이 없어요</p>';
+   const show=peek||PV()||c||!!pq||seen.has(L+':'+i);return `<div class="lvItem${c?' cur':''}"><div class="t"><b>${n+1}.</b> ${show?esc(strip(it.q)):'<span style="color:#6b7499">🔒 열기 전까지 내용 숨김</span>'}</div><div class="r">${it.t==='short'?'단답형':'객관식'}${pq?` · 제출 ${pq.n}명`:''}<button data-qi="${i}">▶ 보기</button></div></div>`;}).join('')||'<p style="color:#9ba6d4">이 차시에는 문항이 없어요</p>';
   box.querySelectorAll('button[data-qi]').forEach(b=>b.onclick=()=>openQ(+b.dataset.qi));}
  function stage(){const box=$('#lvStage');if(!st||st.lesson!==$('#lvL').value){box.innerHTML='<div style="color:#9ba6d4;font-size:20px;margin:auto;text-align:center">왼쪽에서 문항의 <b style="color:#ffd166">▶ 보기</b>를 누르면<br>'+(PV()?'<b style="color:#6ecbff">👁 미리보기</b> — 나만 보고, 학생 화면에는 열리지 않아요':'선택한 반 학생 화면에 문제가 동시에 열려요')+'</div>';return;}
   const it=QG(st.lesson,st.qi);if(!it)return;const rem=Math.max(0,st.end-Date.now()),open=st.open&&rem>0;
@@ -3079,7 +3079,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
    if(PV()){}else if(j.live&&j.live.lesson===$('#lvL').value){st={lesson:j.live.lesson,qi:j.live.qi,open:j.live.open,reveal:j.live.reveal,end:Date.now()+j.live.remain};}else if(st&&Date.now()-openedAt>4000)st=null;
    $('#lvMsg').textContent=PV()?'👁 미리보기 중':'실시간 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});list();stage();rank();}catch(e){}finally{busy=false;}}
  async function openQ(i){const L=$('#lvL').value,it=QG(L,i);try{await call({action:'setlive',cmd:'open',cls:$('#lvCls').value,lesson:L,qi:i,dur:$('#lvDur').value,ans:JSON.stringify(ansOf(it))});
-   openedAt=Date.now();st={lesson:L,qi:i,open:true,reveal:false,end:Date.now()+(+$('#lvDur').value)*1000};list();stage();setTimeout(refresh,800);}catch(e){}}
+   seen.add(L+':'+i);openedAt=Date.now();st={lesson:L,qi:i,open:true,reveal:false,end:Date.now()+(+$('#lvDur').value)*1000};list();stage();setTimeout(refresh,800);}catch(e){}}
  async function cmd(c){try{await call({action:'setlive',cmd:c});if(st){if(c!=='open')st.open=false;if(c==='reveal')st.reveal=true;}stage();setTimeout(refresh,500);}catch(e){}}
  function tickF(){if(st&&st.open){const r=st.end-Date.now();const t=document.querySelector('.lvTimer');if(t)t.textContent=r>0?Math.ceil(r/1000):'⏹';if(r<=0){st.open=false;stage();}}}
  $('#bLive').onclick=()=>{const m=location.hash.match(/[Ll](\d)/);if(m&&+m[1]<=6)$('#lvL').value=m[1];try{const c=window.__gCls?window.__gCls():localStorage.getItem('starlab_lvcls');if(c)$('#lvCls').value=c;}catch(e){}
@@ -3089,6 +3089,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
  $('#lvCls').onchange=()=>{try{localStorage.setItem('starlab_lvcls',$('#lvCls').value);localStorage.setItem('starlab_cls',$('#lvCls').value);}catch(e){}const g=document.getElementById('gCls');if(g)g.value=$('#lvCls').value;stat=null;st=null;list();stage();refresh();};
  $('#lvL').onchange=()=>{stat=null;list();stage();refresh();};
  $('#lvTop').onchange=rank;
+ $('#lvPeek').onclick=()=>{peek=!peek;$('#lvPeek').textContent=peek?'👀 내용 보이는 중':'🙈 내용 숨김';$('#lvPeek').style.background=peek?'#ffd166':'';$('#lvPeek').style.color=peek?'#111':'';list();};
  try{const g=localStorage.getItem('starlab_gift');if(g!=null)$('#lvGift').value=g;}catch(e){}
  $('#lvGift').oninput=()=>{try{localStorage.setItem('starlab_gift',$('#lvGift').value);}catch(e){}rank();};
  $('#lvGiftC').onclick=()=>{$('#lvGift').value='';$('#lvGift').oninput();};
